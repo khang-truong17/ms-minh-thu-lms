@@ -1,0 +1,90 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--v-button-min-height, 44px);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--duration-micro) var(--ease-exit),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  transition:
+    transform var(--duration-fast) var(--ease-smooth-out),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(var(--scale-small));
+}
+
+.primary {
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+}
+
+.primary:hover {
+  background: var(--color-semantic-action-primary-hover);
+  color: var(--color-semantic-text-on-primary);
+}
+
+.secondary {
+  background: var(--color-semantic-action-secondary-bg);
+  color: var(--color-semantic-action-secondary-text);
+}
+
+.accent {
+  background: var(--color-semantic-action-accent-bg);
+  color: var(--color-semantic-action-accent-text);
+}
+
+.accent:hover:not(:disabled) {
+  background: var(--color-semantic-bg-subtle-mint);
+  color: var(--color-semantic-action-accent-text);
+}
+
+.accentSky {
+  background: var(--color-semantic-action-accent-sky-bg);
+  color: var(--color-semantic-action-accent-sky-text);
+}
+
+.accentSky:hover:not(:disabled) {
+  background: var(--color-semantic-bg-subtle-sky);
+  color: var(--color-semantic-action-accent-sky-text);
+}
+
+.outline {
+  background: var(--color-semantic-bg-card);
+  border-color: var(--color-semantic-text-brand-strong);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-semantic-text-brand);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,140 @@
+.stat[data-tone="pink"], .avatar[data-tone="pink"] { --tone: var(--color-semantic-bg-card-pastel-pink); }
+.stat[data-tone="lavender"], .avatar[data-tone="lavender"] { --tone: var(--color-semantic-bg-card-lavender); }
+.stat[data-tone="mint"], .avatar[data-tone="mint"] { --tone: var(--color-semantic-bg-card-mint); }
+.stat[data-tone="peach"], .avatar[data-tone="peach"] { --tone: var(--color-semantic-bg-card-peach); }
+.stat[data-tone="sky"], .avatar[data-tone="sky"] { --tone: var(--color-semantic-bg-card-sky); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-text-primary) 8%, transparent);
+}
+
+/* The tile's hue lives in the icon square only; text stays in text tokens */
+.statIcon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--tone);
+  color: var(--color-semantic-text-primary);
+}
+
+.statLabel {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.statValue {
+  grid-column: 1;
+  grid-row: 2;
+  white-space: nowrap;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-semantic-text-primary);
+}
+
+.statHint {
+  grid-column: 1 / -1;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--tone);
+  color: var(--color-semantic-text-primary);
+  font-size: var(--text-xs-size);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.personText {
+  display: grid;
+  min-width: 0;
+}
+
+.personSub {
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.progress {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 72px;
+}
+
+.progressText {
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-semantic-text-primary) 10%, transparent);
+  overflow: hidden;
+}
+
+.progressBar {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-text-brand-strong);
+}
+
+/* Phones: two tiles per row; the number takes the full tile width under the icon */
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .stat {
+    padding: var(--space-3);
+  }
+
+  .statIcon {
+    grid-row: 1;
+    width: 32px;
+    height: 32px;
+  }
+
+  .statValue {
+    grid-column: 1 / -1;
+    font-size: 1.25rem;
+  }
+}

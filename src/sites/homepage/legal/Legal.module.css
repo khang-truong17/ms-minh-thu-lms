@@ -1,0 +1,111 @@
+/* T-082 /legal/privacy & /legal/terms — Read mode, semantic tokens only */
+
+.pageWrap {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.updated {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-semantic-text-secondary);
+}
+
+.summaryBox {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 68ch;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-subtle);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+}
+
+.summaryTitle {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.summaryList {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm-size);
+  line-height: 1.55;
+  color: var(--color-semantic-text-secondary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.tocDesktop {
+  display: none;
+}
+
+.tocMobile {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .tocDesktop {
+    display: block;
+    position: sticky;
+    top: 96px;
+  }
+
+  .tocMobile {
+    display: none;
+  }
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 68ch;
+  min-width: 0;
+}
+
+.clauseSection {
+  scroll-margin-top: 96px;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.clauseTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-xl-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.clauseBody {
+  margin: 0;
+  font-size: var(--text-base-size);
+  line-height: 1.7;
+  color: var(--color-semantic-text-secondary);
+}
+
+.footerNote {
+  padding-top: var(--space-4);
+  border-top: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
+}

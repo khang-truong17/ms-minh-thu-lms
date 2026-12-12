@@ -1,0 +1,351 @@
+/* HS-MOT rail (D-43): weekly streak, badges, class goal. Tokens only; three tones per ADR-010. */
+.pink { --tone-card: var(--color-semantic-bg-card-pastel-pink); --tone-deco: var(--color-semantic-decorative-blush); --tone-ink: var(--color-semantic-text-brand-strong); }
+.mint { --tone-card: var(--color-semantic-bg-card-mint); --tone-deco: var(--color-semantic-decorative-mint); --tone-ink: var(--color-semantic-text-accent-mint); }
+.sky { --tone-card: var(--color-semantic-bg-card-sky); --tone-deco: var(--color-semantic-decorative-sky); --tone-ink: var(--color-semantic-text-accent-sky); }
+
+/* below 1200px: inline after the hero, cards side by side when there is room */
+.rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 720px) and (max-width: 1199px) {
+  .rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .head,
+  .rail > section:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ≥1200px: a right rail that stays in view under the sticky header (72px + 3px rule), like the header itself.
+   No inner scrollbar: on short screens the rail gets compact instead (below). */
+@media (min-width: 1200px) {
+  .rail {
+    position: sticky;
+    top: calc(75px + var(--space-4));
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl-size);
+  line-height: var(--text-xl-line-height);
+  color: var(--color-semantic-text-primary);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: var(--tone-card);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-base-size);
+  color: var(--tone-ink);
+}
+
+.count {
+  margin-left: auto;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-ink);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-xs-size);
+  line-height: var(--text-xs-line-height);
+  color: var(--color-semantic-text-secondary);
+}
+
+/* ---------- streak ---------- */
+.streak {
+  border: 2px solid var(--tone-deco);
+}
+
+.big {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.bigNum {
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-5xl-size, var(--text-4xl-size));
+  line-height: 0.9;
+  font-weight: var(--weight-extrabold);
+  color: var(--tone-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.bigUnit {
+  padding-bottom: var(--space-1);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-primary);
+}
+
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.weekDot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px dashed var(--tone-deco);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-secondary);
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+}
+
+.week[data-state="done"] .weekDot {
+  border-style: solid;
+  border-color: var(--tone-ink);
+  background: var(--tone-ink);
+  color: var(--color-semantic-bg-card);
+}
+.week[data-state="done"] .weekDot svg { fill: currentColor; }
+.week[data-state="rest"] .weekDot { border-style: solid; color: var(--color-semantic-text-accent-sky); }
+.week[data-state="current"] .weekDot { border-style: solid; border-color: var(--tone-ink); color: var(--tone-ink); }
+
+.weekLabel {
+  font-size: 11px;
+  color: var(--color-semantic-text-secondary);
+}
+
+.demoBtn {
+  align-self: flex-start;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status {
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  color: var(--tone-ink);
+}
+
+/* ---------- badges ---------- */
+.medals {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-md);
+}
+
+.medal[data-next] {
+  background: var(--color-semantic-bg-card);
+  box-shadow: inset 0 0 0 2px var(--tone-ink);
+}
+
+/* locked = the same art, greyed (T-050: shapes stay readable in grayscale) */
+.medalArt {
+  width: 100%;
+  max-width: 42px;
+  height: auto;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.medal[data-earned] .medalArt,
+.medal[data-next] .medalArt {
+  filter: none;
+  opacity: 1;
+}
+
+.medal[data-next]:not([data-earned]) .medalArt {
+  opacity: 0.8;
+}
+
+.lock {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+  color: var(--color-semantic-text-secondary);
+}
+
+.next {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+}
+
+.nextHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.nextHead svg {
+  flex: none;
+  color: var(--tone-ink);
+}
+
+.nextNum {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-ink);
+}
+
+.bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--tone-card);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tone-ink);
+}
+
+.nextHow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- class goal ---------- */
+.track {
+  position: relative;
+  height: 14px;
+  margin: var(--space-2) 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--tone-ink);
+}
+
+.flag {
+  position: absolute;
+  left: var(--at);
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--color-semantic-bg-card);
+  border: 2px solid var(--tone-deco);
+  color: var(--color-semantic-text-secondary);
+}
+.flag:last-child { transform: translate(-100%, -50%); }
+.flag[data-reached] { border-color: var(--tone-ink); color: var(--tone-ink); }
+.flag[data-reached] svg { fill: currentColor; }
+
+.linkBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.linkBtn:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* short screens (laptops ~720–880px tall): drop the helper lines and tighten so the whole rail still fits */
+@media (min-width: 1200px) and (max-height: 879px) {
+  .rail { gap: var(--space-3); }
+  .title { font-size: var(--text-lg-size); }
+  .card { padding: var(--space-3) var(--space-4); }
+  .rail .note,
+  .weekLabel,
+  .howText { display: none; }
+  .bigNum { font-size: var(--text-4xl-size); }
+  .medalArt { max-width: 34px; }
+  .next { padding: var(--space-2) var(--space-3); gap: var(--space-1); }
+  .track { margin: var(--space-1) 0; }
+}
+
+@media (min-width: 1200px) and (max-height: 739px) {
+  .streak .demoBtn { min-height: 36px; padding-block: 0; }
+}

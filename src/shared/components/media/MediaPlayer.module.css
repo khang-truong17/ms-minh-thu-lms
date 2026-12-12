@@ -1,0 +1,104 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-decorative-blush);
+  border-radius: var(--v-card-radius, var(--radius-lg));
+  color: var(--color-semantic-text-primary);
+}
+
+.player:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.kindBadge {
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+  background: var(--color-semantic-bg-subtle);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+}
+
+.mediaElement {
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-subtle);
+}
+
+.audioHidden {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.seekGroup {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.range {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--color-semantic-action-primary-bg);
+  cursor: pointer;
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+  white-space: nowrap;
+}
+
+.volumeGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.volumeRange {
+  width: 72px;
+  accent-color: var(--color-semantic-action-primary-bg);
+  cursor: pointer;
+}
+
+.retryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}

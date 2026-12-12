@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" width="120" height="150" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round" data-origin="60 140">
+<g id="flame-outer"><path d="M60 140C26 140 17 118 25 92C29 77 40 71 40 54C49 60 51 66 50 75C68 58 80 40 75 22C96 41 95 66 88 81C100 79 100 69 100 66C116 98 100 140 60 140Z" fill="#F2803A" stroke="#493244" stroke-width="4"/></g>
+<g id="flame-mid"><path d="M60 138C36 136 31 121 38 105C43 93 58 83 70 56C78 81 66 90 77 103C82 111 85 115 85 120C83 132 73 139 60 138Z" fill="#FFC94A"/></g>
+<g id="flame-core"><path d="M60 137C45 136 44 125 50 117C55 111 61 104 61 96C77 111 80 130 68 136Z" fill="#FFEDB3"/></g>
+<g id="embers"><circle cx="47" cy="29" r="4" fill="#FFC94A" stroke="#B23A1E" stroke-width="2"/><circle cx="65" cy="7" r="4" fill="#FFC94A" stroke="#B23A1E" stroke-width="2"/><circle cx="95" cy="22" r="4" fill="#FFC94A" stroke="#B23A1E" stroke-width="2"/></g>
+</svg>

@@ -1,0 +1,311 @@
+/* LS-03 landing story: prologue, three chapters beside a sticky storybook page, epilogue with the numbers. Tokens only. */
+.section {
+  padding: var(--space-12) 0;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(var(--space-4), 4vw, var(--space-10));
+}
+
+/* ---------- tones (ADR-010) ---------- */
+.tonePink {
+  --tone-card: var(--color-semantic-bg-card-pastel-pink);
+  --tone-deco: var(--color-semantic-decorative-blush);
+  --tone-ink: var(--color-semantic-text-brand-strong);
+}
+
+.toneMint {
+  --tone-card: var(--color-semantic-bg-card-mint);
+  --tone-deco: var(--color-semantic-decorative-mint);
+  --tone-ink: var(--color-semantic-text-accent-mint);
+}
+
+.toneSky {
+  --tone-card: var(--color-semantic-bg-card-sky);
+  --tone-deco: var(--color-semantic-decorative-sky);
+  --tone-ink: var(--color-semantic-text-accent-sky);
+}
+
+/* ---------- prologue ---------- */
+.prologue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 64ch;
+  margin: 0 auto var(--space-10);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(var(--text-2xl-size), 3vw, var(--text-3xl-size));
+  color: var(--color-semantic-text-primary);
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--text-base-size);
+  line-height: var(--text-base-line-height);
+  color: var(--color-semantic-text-secondary);
+  text-wrap: pretty;
+}
+
+.draftNote {
+  margin: 0;
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+/* ---------- book: sticky page + chapters ---------- */
+.book {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+.stage {
+  display: none;
+}
+
+.chapters {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 var(--space-12);
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* the dotted path that links the chapters */
+.chapters::before {
+  content: "";
+  position: absolute;
+  top: var(--space-6);
+  bottom: var(--space-6);
+  left: 19px;
+  border-left: 3px dashed var(--color-semantic-border-default);
+}
+
+.chapter {
+  position: relative;
+}
+
+.node {
+  position: absolute;
+  top: var(--space-6);
+  left: calc(-1 * var(--space-12));
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--tone-deco);
+  background: var(--color-semantic-bg-card);
+  font-weight: var(--weight-extrabold);
+  color: var(--tone-ink);
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    color var(--duration-normal) var(--ease-standard);
+}
+
+.chapter[data-active] .node {
+  background: var(--tone-ink);
+  border-color: var(--tone-ink);
+  color: var(--color-semantic-bg-card);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-2xl);
+  border: 2px solid var(--tone-deco);
+  background: var(--tone-card);
+  transition:
+    box-shadow var(--duration-normal) var(--ease-standard),
+    translate var(--duration-normal) var(--ease-standard);
+}
+
+.chapter[data-active] .card {
+  box-shadow: var(--shadow-md);
+}
+
+.inlineMascot {
+  justify-self: start;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--tone-ink);
+}
+
+.chapterTitle {
+  margin: 0;
+  font-size: var(--text-xl-size);
+  color: var(--color-semantic-text-primary);
+  text-wrap: balance;
+}
+
+.body {
+  margin: 0;
+  color: var(--color-semantic-text-secondary);
+  line-height: var(--text-base-line-height);
+  max-width: 56ch;
+}
+
+.fact {
+  justify-self: start;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  color: var(--tone-ink);
+}
+
+/* desktop: storybook page on the left stays in view while the chapters scroll past */
+@media (min-width: 960px) {
+  .book {
+    grid-template-columns: minmax(280px, 5fr) 7fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .stage {
+    position: sticky;
+    top: 112px;
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+  }
+
+  .page {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 380px;
+    border-radius: 40% 40% var(--radius-2xl) var(--radius-2xl);
+    border: 3px solid var(--tone-deco);
+    background: var(--tone-card);
+    transition:
+      background-color var(--duration-slow) var(--ease-standard),
+      border-color var(--duration-slow) var(--ease-standard);
+  }
+
+  .stageMascot {
+    grid-area: 1 / 1;
+    display: flex;
+    opacity: 0;
+    scale: 0.85;
+    transition:
+      opacity var(--duration-normal) var(--ease-standard),
+      scale var(--duration-slow) var(--ease-bounce-soft);
+  }
+
+  .stageMascot[data-active] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .pageNumber {
+    position: absolute;
+    bottom: var(--space-4);
+    font-size: var(--text-sm-size);
+    font-weight: var(--weight-bold);
+    color: var(--tone-ink);
+  }
+
+  .dots {
+    list-style: none;
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+  }
+
+  .dots > li {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background: var(--tone-deco);
+    transition: width var(--duration-normal) var(--ease-standard);
+  }
+
+  .dots > li[data-active] {
+    width: 28px;
+    background: var(--tone-ink);
+  }
+
+  /* chapters get room to scroll past the sticky page */
+  .chapter {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+  }
+
+  .node {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .inlineMascot {
+    display: none;
+  }
+}
+
+/* ---------- epilogue: the numbers ---------- */
+.epilogue {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  margin-top: var(--space-12);
+  padding-top: var(--space-10);
+  border-top: 2px dashed var(--color-semantic-border-default);
+  text-align: center;
+}
+
+.epilogue > ul {
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.epilogueTitle {
+  margin: 0;
+  font-size: var(--text-2xl-size);
+  color: var(--color-semantic-text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .card,
+  .page,
+  .stageMascot,
+  .dots > li {
+    transition: none;
+  }
+}

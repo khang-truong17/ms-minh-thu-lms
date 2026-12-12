@@ -1,0 +1,498 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  transition: grid-template-columns 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--color-semantic-bg-page);
+  background-image:
+    radial-gradient(circle at 8% 8%, var(--color-semantic-bg-subtle) 0%, transparent 42%),
+    radial-gradient(circle at 12% 92%, var(--color-semantic-bg-subtle-mint) 0%, transparent 42%),
+    radial-gradient(circle at 92% 28%, var(--color-semantic-bg-subtle-sky) 0%, transparent 44%);
+  color: var(--color-semantic-text-primary);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  /* Pink → mint → pastel navy, each step its own evening colour in dark mode */
+  --rail-pink: var(--color-semantic-bg-card-pastel-pink);
+  --rail-mint: color-mix(in srgb, var(--color-semantic-bg-card-mint) 92%, var(--color-semantic-text-accent-mint) 8%);
+  --rail-navy: #c3cfec;
+  background: linear-gradient(180deg, var(--rail-pink) 0%, var(--rail-mint) 55%, var(--rail-navy) 100%);
+  border-right: 1px solid color-mix(in srgb, var(--color-semantic-text-primary) 8%, transparent);
+  box-shadow: 4px 0 20px rgba(73, 50, 68, 0.05);
+  z-index: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-semantic-text-primary) 22%, transparent) transparent;
+}
+
+:global(:root[data-theme="dark"]) .sidebar {
+  --rail-navy: #1b2340;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .sidebar {
+    --rail-navy: #1b2340;
+  }
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: var(--weight-extrabold);
+  font-size: var(--text-lg-size);
+  color: var(--color-semantic-text-brand-strong);
+  text-decoration: none;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.navGroupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-1);
+  padding: 0 var(--space-3);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--color-semantic-text-secondary) 85%, transparent);
+}
+
+/* Hairline after the group name: groups read as sections without boxes */
+.navGroupTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-semantic-text-primary) 12%, transparent);
+}
+
+.navGroup:first-child .navGroupTitle {
+  margin-top: var(--space-1);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  line-height: 1.25;
+  text-decoration: none;
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-medium);
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover lifts the item off the tinted rail like a card */
+.navLink:hover {
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.navLink:focus-visible {
+  background: var(--color-semantic-bg-card);
+  box-shadow: var(--shadow-md);
+}
+
+/* Waiting items (admissions, grading, tuition, messages) */
+.navCount {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  position: relative;
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-brand-strong);
+  font-weight: var(--weight-bold);
+  box-shadow: var(--shadow-soft-pink);
+  transform: none;
+}
+
+.navLinkActive::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-2));
+  top: 10px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-text-brand-strong);
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-semantic-decorative-blush);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card-lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--weight-bold);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.userName {
+  display: block;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm-size);
+}
+
+.userRole {
+  display: block;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.contentCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktopTopbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3) clamp(var(--space-4), 3vw, var(--space-8));
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: color-mix(in srgb, var(--color-semantic-bg-page) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-semantic-text-primary) 8%, transparent);
+}
+
+.drawerControls {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-semantic-decorative-blush);
+  display: flex;
+  justify-content: center;
+}
+
+.mobileHeader {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-semantic-bg-card);
+}
+
+.mobileHeader::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-semantic-decorative-blush) 0%,
+    var(--color-semantic-decorative-mint) 50%,
+    var(--color-semantic-decorative-sky) 100%
+  );
+}
+
+.menuBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  cursor: pointer;
+}
+
+.main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-6) clamp(var(--space-4), 3vw, var(--space-8)) var(--space-12);
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(73, 50, 68, 0.45);
+  display: flex;
+  animation: studioFadeIn 200ms ease-out both;
+}
+
+.drawerPanel {
+  width: 280px;
+  max-width: 85vw;
+  height: 100%;
+  background: var(--color-semantic-bg-card);
+  padding: var(--space-4);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: studioDrawerLeft 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes studioFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes studioDrawerLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink {
+    transition: none;
+  }
+
+  .navLink:hover {
+    transform: none;
+  }
+
+  .drawerBackdrop,
+  .drawerPanel {
+    animation: none;
+  }
+}
+
+.drawerCloseRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobileHeader {
+    display: flex;
+  }
+
+  .desktopTopbar {
+    display: none;
+  }
+
+  .main {
+    padding: var(--space-4) var(--space-4) var(--space-10);
+  }
+}
+
+/* Mobile header: brand + sample badge stacked so the bell and avatar fit beside them */
+.mobileBrand {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  margin-right: auto;
+}
+
+/* Icon chip: quiet on the rail, filled with the brand colour on the open page */
+.navIcon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-semantic-bg-card) 55%, transparent);
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navLabel {
+  min-width: 0;
+}
+
+.navLink {
+  padding-left: var(--space-1);
+}
+
+.navLink:hover .navIcon {
+  background: var(--color-semantic-bg-card-pastel-pink);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.navLinkActive .navIcon,
+.navLinkActive:hover .navIcon {
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+}
+
+/* Keyboard focus stays visible but sits inside the item instead of a thick ring around it */
+.navLink:focus-visible {
+  outline-width: 2px;
+  outline-offset: -2px;
+}
+
+/* Collapse toggle (desktop only; the phone uses the drawer) */
+.collapseBtn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-semantic-bg-card) 55%, transparent);
+  color: var(--color-semantic-text-secondary);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.collapseBtn:hover {
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+@media (min-width: 961px) {
+  /* Collapsed rail: icons only; labels stay in the accessibility tree */
+  .shell[data-sidebar="collapsed"] {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  
+  .shell[data-sidebar="collapsed"] .sidebar {
+    padding-inline: var(--space-3);
+    overflow-x: hidden;
+  }
+  
+  .shell[data-sidebar="collapsed"] .brandRow {
+    justify-content: center;
+  }
+  
+  .shell[data-sidebar="collapsed"] .brand,
+  .shell[data-sidebar="collapsed"] .sampleRow,
+  .shell[data-sidebar="collapsed"] .userName,
+  .shell[data-sidebar="collapsed"] .userRole {
+    display: none;
+  }
+  
+  .shell[data-sidebar="collapsed"] .navGroupTitle {
+    font-size: 0;
+    padding: 0 var(--space-2);
+  }
+  
+  .shell[data-sidebar="collapsed"] .navLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  
+  .shell[data-sidebar="collapsed"] .navLink {
+    position: relative;
+    justify-content: center;
+    padding: var(--space-1) 0;
+  }
+  
+  .shell[data-sidebar="collapsed"] .navLink:hover {
+    transform: none;
+  }
+  
+  .shell[data-sidebar="collapsed"] .navCount {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 0.6875rem;
+    line-height: 18px;
+  }
+  
+  .shell[data-sidebar="collapsed"] .user {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .collapseBtn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell {
+    transition: none;
+  }
+}

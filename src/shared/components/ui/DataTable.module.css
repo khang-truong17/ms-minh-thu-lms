@@ -1,0 +1,141 @@
+.wrapper {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tableWrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-semantic-decorative-blush);
+  border-radius: var(--v-card-radius, var(--radius-lg));
+  background: var(--color-semantic-bg-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line-height);
+  color: var(--color-semantic-text-primary);
+}
+
+.caption {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+  border-bottom: 1px solid var(--color-semantic-bg-subtle);
+}
+
+.th,
+.td {
+  min-height: 44px;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-semantic-bg-subtle);
+  vertical-align: middle;
+}
+
+.th {
+  background: var(--color-semantic-bg-subtle);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+  white-space: nowrap;
+}
+
+.row:last-child .td {
+  border-bottom: none;
+}
+
+.rowClickable {
+  cursor: pointer;
+}
+
+.rowClickable:hover {
+  background: var(--color-semantic-bg-subtle);
+}
+
+.alignCenter {
+  text-align: center;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 36px;
+  padding: 0 var(--space-1);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.sortBtn:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.cardList {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mobileCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-semantic-decorative-blush);
+  border-radius: var(--v-card-radius, var(--radius-lg));
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+}
+
+.mobileRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 28px;
+}
+
+.mobileLabel {
+  font-size: var(--text-xs-size);
+  line-height: var(--text-xs-line-height);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+}
+
+.mobileValue {
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line-height);
+  text-align: right;
+}
+
+.empty {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--color-semantic-text-secondary);
+}
+
+@media (max-width: 640px) {
+  .tableWrap {
+    display: none;
+  }
+
+  .cardList {
+    display: flex;
+  }
+}

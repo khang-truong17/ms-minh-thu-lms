@@ -1,0 +1,161 @@
+/* T-079 /achievements — Persuade mode, semantic tokens only */
+
+.pageWrap {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+/* ---------- Featured testimonial ---------- */
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-decorative-blush);
+}
+
+@media (min-width: 768px) {
+  .featured {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: var(--space-8);
+  }
+}
+
+.featuredQuote {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-2xl-size);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+  color: var(--color-semantic-text-primary);
+}
+
+.quoteMeta {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+}
+
+.featuredArt {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .featuredArt {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .featuredArt img {
+    width: auto;
+    height: auto;
+    max-height: 180px;
+    object-fit: contain;
+  }
+}
+
+/* ---------- Filter chips ---------- */
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 32%, transparent);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-semantic-action-primary-bg);
+  border-color: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+}
+
+/* ---------- CSS columns masonry ---------- */
+.masonry {
+  columns: 1;
+  column-gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    columns: 3;
+  }
+}
+
+.masonryCard {
+  break-inside: avoid;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+}
+
+.quoteBody {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  line-height: 1.65;
+  color: var(--color-semantic-text-primary);
+}
+
+/* ---------- Pending achievements dashed box ---------- */
+.pendingBox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  border: 2px dashed color-mix(in srgb, var(--color-semantic-border-default) 42%, transparent);
+  background: var(--color-semantic-bg-subtle);
+}
+
+@media (min-width: 640px) {
+  .pendingBox {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}
+
+.pendingArt {
+  width: auto;
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-xl-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.mutedText {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  line-height: 1.6;
+  color: var(--color-semantic-text-secondary);
+}

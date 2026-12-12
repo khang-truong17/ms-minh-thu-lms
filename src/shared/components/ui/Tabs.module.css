@@ -1,0 +1,116 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.vertical {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--color-semantic-decorative-blush);
+  padding-bottom: var(--space-2);
+}
+
+.vertical .tablist {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  border-bottom: none;
+  border-right: 1px solid var(--color-semantic-decorative-blush);
+  padding-bottom: 0;
+  padding-right: var(--space-3);
+  min-width: 180px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--v-button-min-height, 44px);
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-semantic-text-secondary);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition:
+    transform var(--duration-normal) var(--ease-smooth-out),
+    background-color var(--duration-normal) var(--ease-smooth-out),
+    color var(--duration-normal) var(--ease-smooth-out),
+    border-color var(--duration-normal) var(--ease-smooth-out);
+}
+
+.tab:active:not(:disabled) {
+  transform: scale(var(--scale-small));
+}
+
+.tab:hover:not(:disabled) {
+  background: var(--color-semantic-bg-subtle);
+  color: var(--color-semantic-text-primary);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-semantic-action-secondary-bg);
+  border-color: var(--color-semantic-decorative-pink);
+  color: var(--color-semantic-text-brand-strong);
+  font-weight: var(--weight-bold);
+}
+
+.tab:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-semantic-text-primary);
+}
+
+.panel:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+  border-radius: var(--radius-md);
+}
+
+.panel:not([hidden]) {
+  animation: tabPanelIn var(--duration-normal) var(--ease-smooth-out) both;
+}
+
+@keyframes tabPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-micro));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab:active:not(:disabled) {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+
+  .panel:not([hidden]) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

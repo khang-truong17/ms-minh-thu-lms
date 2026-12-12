@@ -1,0 +1,122 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.readOnlyTag {
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+  background: var(--color-semantic-bg-subtle);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.itemRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.itemMain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.typeBadge {
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-brand-strong);
+  background: var(--color-semantic-bg-card-pastel-pink);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.statusBadge {
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-semantic-border-default);
+}
+
+.itemTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base-size);
+  font-weight: var(--weight-bold);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.metaPiece {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.meetingLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--v-button-min-height, 44px);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.meetingLink:hover {
+  background: var(--color-semantic-action-primary-hover);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}

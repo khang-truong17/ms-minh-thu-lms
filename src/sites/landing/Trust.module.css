@@ -1,0 +1,485 @@
+/* LS-16 credentials, LS-17 feedback wall. Tokens only (ADR-010 three tones). */
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.marqueeToggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.marqueeToggle:hover {
+  background: var(--color-semantic-bg-subtle);
+  border-color: var(--color-semantic-text-brand-strong);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+/* ---------- credentials marquee (right -> left) ---------- */
+.certMarqueeViewport {
+  overflow: hidden;
+  padding: var(--space-2) 0;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.certMarqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: certMarqueeScroll 36s linear infinite;
+}
+
+.certMarqueeViewport:hover .certMarqueeTrack,
+.certMarqueeViewport:focus-within .certMarqueeTrack,
+.certMarqueePaused .certMarqueeTrack {
+  animation-play-state: paused;
+}
+
+.certMarqueeGroup {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-6) 0 0;
+  display: flex;
+  gap: var(--space-6);
+}
+
+.certCard {
+  flex: 0 0 clamp(300px, 34vw, 400px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-decorative-sky);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+@keyframes certMarqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.certCard:not(.frame):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.certImage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.414 / 1;
+  padding: var(--space-3);
+  border: 0;
+  background: var(--color-semantic-bg-subtle-sky);
+  cursor: zoom-in;
+}
+
+/* absolute so the 4:3 box never grows with the scan's own size */
+.certImage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  object-fit: contain;
+}
+
+/* certificate matte (after MOS CertificatePreviewModal): double rule + corner ornaments */
+.certFrame {
+  position: relative;
+  margin: var(--space-3) var(--space-3) var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card);
+  box-shadow: inset 0 0 0 2px var(--color-semantic-text-accent-sky), inset 0 0 0 5px var(--color-semantic-bg-card),
+    inset 0 0 0 6px var(--color-semantic-decorative-sky);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform var(--duration-fast) var(--ease-standard);
+  overflow: hidden;
+}
+
+.certFrame .certImage {
+  border-radius: var(--radius-sm);
+}
+
+.corners > span {
+  position: absolute;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--color-semantic-decorative-mint);
+  pointer-events: none;
+}
+
+.corners > span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: var(--radius-md); }
+.corners > span:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: var(--radius-md); }
+.corners > span:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: var(--radius-md); }
+.corners > span:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: var(--radius-md); }
+
+/* cursor-tracked glare (after MOS InteractiveCert3DPreview); invisible until hover */
+.glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.55), transparent 60%);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.certFrameLive:hover .glare {
+  opacity: 1;
+}
+
+.verifyStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-semantic-border-default);
+}
+
+.codeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-semantic-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-semantic-bg-subtle-sky);
+  color: var(--color-semantic-text-accent-sky);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  cursor: copy;
+}
+
+.code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.verifyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  color: var(--color-semantic-text-accent-sky);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+}
+
+.certBody {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.certTitle {
+  font-size: var(--text-lg-size);
+  margin-bottom: var(--space-1);
+}
+
+.certMeta {
+  margin: 0 0 var(--space-3);
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+}
+
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-text);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------- feedback wall (masonry by CSS columns) ---------- */
+.tabs {
+  margin-top: var(--space-2);
+}
+
+.wall {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  columns: 3 280px;
+  column-gap: var(--space-5);
+}
+
+.note {
+  break-inside: avoid;
+  overflow-x: visible;
+  overflow-y: clip;
+  margin-bottom: var(--space-5);
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  box-shadow: var(--shadow-sm);
+  border-top: 4px solid var(--note-tone);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+/* washi tape on each note (after MOS review cards' clip) */
+.note {
+  position: relative;
+}
+
+/* Washi tape: two strips taped across the top corners, holding the screenshot to the card.
+   CSS only (no matching asset in Atlas or the project). Zig-zag torn ends via clip-path, faint paper stripes,
+   translucent tone colour. Kept below the note's top edge: an upward overhang is painted at the foot of the
+   previous column in a multi-column wall, so the note clips vertically and only overhangs sideways. */
+.tapeCorners::before,
+.tapeCorners::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  width: 72px;
+  height: 22px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.35), transparent 40%, rgb(0 0 0 / 0.06)),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 6px),
+    color-mix(in srgb, var(--note-tone) 88%, transparent);
+  /* torn zig-zag ends */
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 17%, calc(100% - 4px) 33%, 100% 50%, calc(100% - 4px) 67%, 100% 83%, calc(100% - 4px) 100%, 4px 100%, 0 83%, 4px 67%, 0 50%, 4px 33%, 0 17%);
+  pointer-events: none;
+}
+.tapeCorners::before {
+  left: -22px;
+  rotate: -32deg;
+}
+.tapeCorners::after {
+  right: -22px;
+  rotate: 32deg;
+}
+/* even notes tilt their tape a touch differently, so the wall does not look stamped */
+.tapeCorners:nth-child(even)::before { rotate: -26deg; }
+.tapeCorners:nth-child(even)::after { rotate: 36deg; }
+
+/* centre strip across the top edge (inside the note, see the column note above) */
+.tapeCenter {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  translate: -50% 0;
+  rotate: -2deg;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.35), transparent 40%, rgb(0 0 0 / 0.06)),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 6px),
+    color-mix(in srgb, var(--note-tone) 88%, transparent);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 17%, calc(100% - 4px) 33%, 100% 50%, calc(100% - 4px) 67%, 100% 83%, calc(100% - 4px) 100%, 4px 100%, 0 83%, 4px 67%, 0 50%, 4px 33%, 0 17%);
+  pointer-events: none;
+}
+.note:nth-child(4n + 2) .tapeCenter { rotate: 2deg; }
+
+/* push pin: domed head with a highlight and a cast shadow */
+.pin {
+  position: absolute;
+  z-index: 3;
+  /* pinned through the top edge of the screenshot, centred: the head straddles the image's top edge
+     (note padding = --space-3, head 20px), so it sits on the margin and never covers message text */
+  top: calc(var(--space-3) - 10px);
+  left: 50%;
+  translate: -50% 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.85) 0 2px, transparent 4px),
+    radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--color-semantic-action-primary-bg) 70%, white) 0, var(--color-semantic-action-primary-bg) 55%, color-mix(in srgb, var(--color-semantic-action-primary-bg) 70%, black) 100%);
+  box-shadow:
+    3px 5px 4px -1px rgb(0 0 0 / 0.28),
+    inset -2px -2px 3px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+
+.note:not(.frame):hover {
+  transform: rotate(-0.6deg) translateY(-2px);
+}
+
+/* pink -> mint -> blue rotation (ADR-010) */
+.noteTone0 { --note-tone: var(--color-semantic-decorative-blush); --note-soft: var(--color-semantic-bg-subtle); }
+.noteTone1 { --note-tone: var(--color-semantic-decorative-mint); --note-soft: var(--color-semantic-bg-subtle-mint); }
+.noteTone2 { --note-tone: var(--color-semantic-decorative-sky); --note-soft: var(--color-semantic-bg-subtle-sky); }
+
+.noteImage {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--note-soft);
+  cursor: zoom-in;
+}
+
+/* long chat screenshots are capped here; the zoom dialog shows the whole image */
+.noteImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.zoomHint {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  display: inline-flex;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.quote {
+  margin: var(--space-3) var(--space-1) 0;
+  font-size: var(--text-base-size);
+  line-height: var(--text-base-line-height);
+  color: var(--color-semantic-text-primary);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) var(--space-1) var(--space-1);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+}
+
+/* ---------- labelled empty frames (draft only) ---------- */
+.frame {
+  box-shadow: none;
+  border-style: dashed;
+  border-width: 2px;
+  border-color: var(--color-semantic-border-default);
+}
+
+.note.frame {
+  border-top-width: 2px;
+  border-top-color: var(--note-tone);
+  background: color-mix(in srgb, var(--color-semantic-bg-card) 70%, transparent);
+}
+
+.frameImage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--note-soft, var(--color-semantic-bg-subtle-sky));
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  cursor: default;
+}
+
+.frameLine {
+  height: 12px;
+  margin: var(--space-3) 0 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-subtle);
+}
+
+.frameShort {
+  width: 55%;
+}
+
+.frameNote {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+  max-width: 72ch;
+}
+
+/* ---------- zoom dialog ---------- */
+.zoom {
+  width: min(92vw, 900px);
+}
+
+.zoomImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certMarqueeViewport {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .certMarqueeTrack {
+    width: auto;
+    animation: none;
+  }
+
+  .certMarqueeGroup {
+    padding-right: 0;
+    flex-wrap: wrap;
+  }
+
+  .certMarqueeGroup[data-marquee-clone="true"] {
+    display: none;
+  }
+
+  .certCard,
+  .note,
+  .certFrame,
+  .glare,
+  .marqueeToggle {
+    transition: none;
+  }
+
+  .certFrame {
+    transform: none;
+  }
+
+  .glare {
+    display: none;
+  }
+
+  .certCard:not(.frame):hover,
+  .note:not(.frame):hover {
+    transform: none;
+  }
+}

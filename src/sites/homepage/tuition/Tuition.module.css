@@ -1,0 +1,540 @@
+/* T-074 /tuition — unslop quiet chrome, one focal point (fee figure), semantic tokens only */
+
+.pageStack {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+/* ---------- Header + optional storybook accent ---------- */
+.heroRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 64ch;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  font-weight: var(--weight-extrabold);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-semantic-text-primary);
+}
+
+.heroLead {
+  margin: 0;
+  font-size: var(--text-base-size);
+  line-height: 1.7;
+  color: var(--color-semantic-text-secondary);
+}
+
+.heroSide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.heroArt {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .heroArt {
+    display: block;
+    width: 112px;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ---------- 3-fact strip (§3.1) ---------- */
+.factsStrip {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-subtle-sky);
+  border: 1px solid var(--color-semantic-decorative-sky);
+}
+
+@media (min-width: 768px) {
+  .factsStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.factItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-primary);
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.factIcon {
+  flex-shrink: 0;
+  color: var(--color-semantic-text-accent-sky);
+}
+
+/* ---------- Tabs label stack ---------- */
+.tabLabelStack {
+  display: grid;
+  gap: 2px;
+  text-align: start;
+}
+
+.tabName {
+  font-weight: var(--weight-bold);
+}
+
+.tabSub {
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.panelFade {
+  display: grid;
+  gap: var(--space-6);
+  animation: panelEnter 120ms var(--ease-standard) both;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelFade {
+    animation: none;
+  }
+}
+
+/* ---------- Plan cards (§3.3) ---------- */
+.plansGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .plansGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+}
+
+.plansGridSingle {
+  max-width: 520px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.planCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 24%, transparent);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.planStrip {
+  height: 8px;
+  background: var(--fmt-bg);
+  border-bottom: 2px var(--fmt-border-style, solid) var(--fmt-line);
+}
+
+.planBody {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.planMain {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.planPriceBlock {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.priceValue {
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.priceQuote {
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.priceUnit {
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+}
+
+.sampleChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-subtle);
+  color: var(--color-semantic-text-secondary);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 26%, transparent);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+}
+
+.perLessonLine {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-semantic-bg-subtle);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-semantic-text-primary);
+}
+
+.benefitsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.benefitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm-size);
+  line-height: 1.65;
+  color: var(--color-semantic-text-primary);
+}
+
+.benefitIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-semantic-text-accent-mint);
+}
+
+.planActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.secondaryLink {
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-accent-sky);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.secondaryLink:hover {
+  color: var(--color-semantic-text-primary);
+}
+
+/* ---------- Shared benefits (§3.4) ---------- */
+.sharedBox {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-subtle-mint);
+  border: 1px solid var(--color-semantic-decorative-mint);
+}
+
+.sharedTitle {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.sharedList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+/* ---------- Scenarios table (§3.5) ---------- */
+.sectionBlock {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-xl-size);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.02em;
+  color: var(--color-semantic-text-primary);
+}
+
+.sectionNote {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.miniTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm-size);
+  background: var(--color-semantic-bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
+}
+
+.miniTable th,
+.miniTable td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 18%, transparent);
+  text-align: start;
+  line-height: 1.5;
+}
+
+.miniTable th {
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-secondary);
+  background: var(--color-semantic-bg-subtle);
+}
+
+.miniTable td.numCol,
+.miniTable th.numCol {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-bold);
+}
+
+.miniTable td.numCol {
+  color: var(--color-semantic-text-brand-strong);
+}
+
+/* ---------- Payment steps (§3.6) ---------- */
+.payStepsGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .payStepsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.payStepCard {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+}
+
+.payStepHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.payStepNum {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+  background: var(--color-semantic-text-brand-strong);
+  color: var(--color-semantic-text-on-primary);
+}
+
+.payStepLink {
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.payStepLink:hover {
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.payStepSummary {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  line-height: 1.65;
+  color: var(--color-semantic-text-secondary);
+}
+
+/* ---------- Full comparison <details> (§3.7) ---------- */
+.detailsBox {
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 24%, transparent);
+  padding: var(--space-3) var(--space-4);
+}
+
+.detailsSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  font-size: var(--text-base-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.detailsSummary::-webkit-details-marker {
+  display: none;
+}
+
+.detailsChevron {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.detailsBox[open] .detailsChevron {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailsChevron {
+    transition: none;
+  }
+}
+
+.tableScroll {
+  margin-top: var(--space-3);
+  overflow-x: auto;
+  max-height: 420px;
+}
+
+.compareTable {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: var(--text-sm-size);
+}
+
+.compareTable th,
+.compareTable td {
+  padding: var(--space-3) var(--space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
+  text-align: start;
+}
+
+.compareTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-semantic-bg-subtle);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-secondary);
+}
+
+.compareTable td.numCol,
+.compareTable th.numCol {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.compareTable td.numCol {
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- FAQ + bottom CTA (§3.8) ---------- */
+.faqAnswer {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm-size);
+  line-height: 1.7;
+  color: var(--color-semantic-text-secondary);
+}
+
+.bottomCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

@@ -1,0 +1,1349 @@
+APEKS  /  PRODUCT DISCOVERY & ENGINEERING
+MS. MINH THƯ
+English Learning World
+HỒ SƠ YÊU CẦU & PHƯƠNG ÁN PHÁT TRIỂN HỆ THỐNG
+V2.1  |  APEKS-ELMS-001  |  04.12.2026
+Tài liệu tổng hợp từ khảo sát khách hàng, poster tuyển sinh và các quyết định cập nhật V1.0–V2.1.
+Nguồn: poster do khách hàng cung cấp. Màu sắc hệ thống mới là hồng phấn pastel, không sử dụng bảng màu poster làm nhận diện mặc định.
+TRẠNG THÁI: Chờ xác nhận các quyết định còn mở; chưa phải hợp đồng hoặc đặc tả kỹ thuật đã đóng băng.
+Mục lục & cách đọc tài liệu
+01. Tuyên bố dự án & tầm nhìn
+02. Phân tích khảo sát & thay đổi
+03. Benchmark & định vị sản phẩm
+04. Nhận diện & Design System
+05. Character Universe & trải nghiệm
+06. Kiến trúc site & tài khoản
+07. S01 — Website tuyển sinh
+08. S02 — Account Center
+09. S03 — Student Mode
+10. S03 — Parent Mode
+11. S04 — Teacher Studio
+12. Workflow soạn bài & công cụ học liệu
+13. Ba chương trình đào tạo
+14. IELTS & công cụ bốn kỹ năng
+15. Interactive Learning & Game Library
+16. Workflow tuyển sinh & cấp tài khoản
+17. Trạng thái & quy tắc tài khoản
+18. Ma trận quyền truy cập
+19. Workflow học tập & chấm điểm
+20. Lịch học, thông báo & học phí
+21. Module dùng chung & kiến trúc
+22. Technology Stack & dữ liệu
+23. MVP & phạm vi phát triển
+24. Roadmap & Quality Gates
+25. NFR, rủi ro & bảo vệ dữ liệu
+26. Tiêu chí nghiệm thu MVP
+27. Quyết định còn mở & bàn giao
+28. Cấu trúc Project Documentation
+Phụ lục A — 223 yêu cầu gốc theo nhóm S01–E10Phụ lục B — 17 mục khảo sát bổ sungPhụ lục C — Changelog và xác nhận phạm vi
+Quy ước: Xác nhận = khách hàng đã cung cấp/chọn; Đề xuất = giải pháp phân tích; Mở = cần làm rõ. Phiếu ban đầu và phiếu bổ sung được bảo tồn theo nhóm ở phụ lục. Các quyết định mới hơn thay thế nội dung mâu thuẫn, nhưng không xóa yêu cầu gốc.
+Nguồn nội bộ: poster tuyển sinh, phiếu LMS F00, phiếu bổ sung đã tích chọn, các trao đổi V1.0, V2.0 và V2.1 trong cuộc trò chuyện. Các website tham chiếu do khách hàng cung cấp; tài liệu này không tuyên bố đã kiểm thử toàn bộ các nền tảng đó.
+01. Tuyên bố dự án & tầm nhìn
+Thuộc tính
+Nội dung
+Thương hiệu
+MS. MINH THƯ
+Mã dự án
+APEKS-ELMS-001 (đề xuất)
+Mô hình
+Lớp dạy cá nhân; cô Thư đồng thời là giáo viên và quản trị viên
+Quy mô lớp
+1–1 hoặc nhóm 5–10 học sinh; tổng số học viên chưa rõ
+Chương trình
+Thiếu nhi; THCS lớp 6–9; IELTS Foundation, Academic, General Training; triển khai đồng thời
+Mục tiêu
+Tuyển sinh, hỗ trợ lớp hiện có, tự học tại nhà, quản lý hoạt động lớp
+Thiết bị
+Web trên máy tính, điện thoại, máy tính bảng; không chọn app riêng
+Nhận diện
+Hồng phấn pastel, hoạt hình thiếu nhi, bộ nhận diện mới; song ngữ Việt–Anh
+Không thuộc phạm vi
+AI, bán khóa học trực tuyến, app Android/iOS riêng; đa trường không cần ở hiện tại
+Trạng thái
+Discovery; chưa có ngân sách, thời hạn, tổng số học viên
+Giá trị & nguyên tắc
+Học sinh: học tập tập trung, luyện bốn kỹ năng, trò chơi và theo dõi tiến độ.
+Phụ huynh: theo dõi con, học phí, báo cáo và trao đổi với cô Thư.
+Cô Thư: một không gian quản lý, giảm thao tác lặp lại, tái sử dụng học liệu.
+Sản phẩm: CMS + tuyển sinh CRM + LMS + Assessment + Class Management; không tách thành nhiều hệ thống độc lập.
+02. Phân tích khảo sát & thay đổi
+Phiếu F00 có 223 lựa chọn ở 15/16 nhóm, bao gồm yêu cầu trùng lặp giữa site và module. 6 site gốc và 10 nhóm chuyên biệt. Không chọn 15 chức năng AI. Toàn bộ mức ưu tiên ban đầu chưa xác định; phiếu bổ sung sau đó chọn đủ 11 nhóm cần có ngay.
+Thay đổi
+V1.0 → V2.0 → V2.1
+Định hướng
+LMS phổ thông → lớp cá nhân, một giáo viên quản lý
+Site
+6 site → 5 site → 4 site; S05 phụ huynh chuyển thành chế độ trong S03; S06 nhập vào S04
+Thương hiệu
+Xanh/cam đề xuất cũ → hồng phấn pastel theo khách hàng
+Tài khoản
+Cấp bởi cô Thư; không đăng ký tự do; tạo sau đăng ký và thanh toán xác nhận
+Học phí
+Tiền mặt, chuyển khoản, QR; nhu cầu xác nhận tự động
+Thiết bị
+Responsive web; không chọn app riêng ở phiếu bổ sung
+AI
+Không được chọn; loại khỏi phạm vi hiện tại
+Học liệu
+Đã có giáo án, Word/PDF, PPT, video, audio, flashcard, ngân hàng câu hỏi, đề thi
+Phân bố lựa chọn
+Nhóm
+Số
+Nhóm
+Số
+S01
+15
+E01
+13
+S02
+5
+E02
+16
+S03
+20
+E03
+20
+S04
+21
+E04
+14
+S05
+13
+E05
+19
+S06
+16
+E06
+15
+E07
+14
+E08
+0
+E09
+11
+E10
+11
+Lưu ý: “To” ở yêu cầu khác của phiếu gốc là nội dung dang dở, không suy diễn. Số giáo viên ở phiếu bổ sung ghi “1-1, 5-10 học sinh/lớp”; thông tin mới xác nhận cô Thư là giáo viên kiêm quản trị.
+03. Benchmark & định vị sản phẩm
+Nguồn tham chiếu
+Định hướng kế thừa (đề xuất)
+Talkpal — https://talkpal.ai/
+Cách giới thiệu lợi ích, phân chia kỹ năng, hành trình; không kế thừa AI
+Parroto — https://parroto.app/vi/vocabulary
+Kho từ vựng, Flashcard, ôn lặp lại ngắt quãng, dictation, shadowing
+Duolingo — https://vi.duolingo.com/
+Mascot, bài học ngắn, lộ trình, phản hồi đáp án và phần thưởng
+IOE — https://ioe.vn/trang-chu
+Vòng luyện tập, phân cấp, kiểm tra, ghi nhận thành tích
+Các đường dẫn gốc được rút gọn để bỏ tham số quảng cáo. Đây là hướng tham khảo, không phải ma trận tính năng đã kiểm thử. Không sao chép nhân vật, đề thi hoặc tài sản có bản quyền.
+Hình 01. Định vị sản phẩm đề xuất
+Concept
+The Little English World — Little Steps, Big Dreams. Hệ thống học theo chương trình, lớp, Unit và nhiệm vụ, gắn hoạt động trên lớp với tự học tại nhà. Các tên concept và slogan chưa được duyệt.
+04. Nhận diện & Design System
+Phong cách Kawaii Cartoon, Soft UI, minh họa 2D kết hợp Soft 3D có chọn lọc. Hình khối mềm, bo tròn, chữ dễ đọc hỗ trợ tiếng Việt. Icon Lucide và icon minh họa riêng. Bảng màu đề xuất, cần duyệt trước khi áp dụng.
+Phối màu gợi ý: 60% nền sáng, 30% pastel, 10% điểm nhấn. Kiểm tra tương phản, không dùng màu làm tín hiệu duy nhất.
+Biến thể
+Định hướng
+Kids World
+Nhiều mascot, chữ và nút lớn, hoạt động ngắn, chỉ dẫn trực quan
+Teen Academy
+Trẻ trung, nhiệm vụ, Unit, ngữ pháp, từ vựng, thử thách
+IELTS Academy
+Tối giản trưởng thành, giảm hoạt hình trong bài thi
+Teacher Studio
+SaaS chuyên nghiệp, mật độ thông tin hợp lý
+Parent Mode
+Dễ đọc, báo cáo rõ, thao tác ít
+Motion & accessibility
+Floating Characters, Parallax Clouds, GSAP ScrollTrigger, Morphing Shapes, Character Reveal, Animated Learning Path, Card Hover, Celebration, Page Transition. Ưu tiên landing page; hỗ trợ reduced motion, không cản trở học tập, bàn phím và đọc màn hình.
+05. Character Universe & trải nghiệm
+Nhân vật đề xuất
+Vai trò
+Mimi — Learning Bunny
+Mascot đại diện, chào đón và hướng dẫn
+Bobo — Listening Bear
+Luyện nghe
+Pipi — Speaking Parrot
+Luyện nói
+Lulu — Reading Owl
+Đọc hiểu
+Fifi — Writing Fox
+Luyện viết
+Coco — Vocabulary Cat
+Từ vựng, Flashcard
+Character Bible cần có tỷ lệ, nét vẽ, màu, biểu cảm, trạng thái chào mừng/hướng dẫn/suy nghĩ/động viên/chúc mừng/nhắc nhở/hoàn thành. Tất cả phải là thiết kế nguyên bản; chưa có mascot chính thức.
+Hình 02. Phác thảo biểu tượng mascot nguyên bản để thảo luận (không phải bộ artwork hoàn chỉnh).
+Nguyên tắc học tập
+Hành trình, ngôi sao, phản hồi tích cực và huy hiệu hỗ trợ mục tiêu học tập; tránh ép chuỗi ngày học hoặc cạnh tranh gây áp lực. Trẻ em không công khai dữ liệu thành tích mặc định.
+06. Kiến trúc site & tài khoản
+Hình 03. Bốn site chức năng, hai chế độ trong tài khoản học sinh
+Các site là không gian chức năng, không nhất thiết là các website hoặc deployment độc lập. Cô Thư dùng một tài khoản Teacher & Admin. Học sinh có một hồ sơ/tài khoản chính, hai chế độ; không cần tài khoản LMS độc lập cho phụ huynh. Parent Mode phải được xác thực riêng phía máy chủ.
+Site
+Đường dẫn gợi ý
+S01 Public Website
+/ ; /courses ; /registration
+S02 Account Center
+/login ; /activate ; /reset-password ; /choose-mode
+S03 Student Account
+/student/* ; /parent/* (cùng hồ sơ học sinh)
+S04 Teacher Studio
+/studio/*
+07. S01 — Website tuyển sinh
+Trang
+Nội dung / route gợi ý
+Trang chủ
+/ — thương hiệu, CTA, chương trình
+Giới thiệu cô Thư
+/about — ảnh, chứng chỉ, kinh nghiệm
+Chương trình
+/courses — thiếu nhi, THCS, IELTS; /courses/kids, /secondary, /ielts
+Phương pháp / hình thức
+/learning-formats — offline, online, 1–1; hành trình học
+Lịch khai giảng
+/schedule
+Học phí
+/tuition
+Hình ảnh lớp
+/gallery
+Thành tích / phản hồi
+/achievements — có quyền công bố
+Bài viết
+/blog
+Tư vấn / đăng ký
+/registration
+Học thử
+/trial-class
+Kiểm tra đầu vào
+/placement-test — đăng ký, kiểm tra theo quy trình
+Thanh toán
+/payment — thông tin khoản phí đã duyệt
+Liên hệ
+/contact — Zalo, Facebook, điện thoại
+Landing page — thứ tự trải nghiệm
+01 Welcome to My English World → 02 Meet Your Teacher → 03 Choose Your Adventure → 04 Learn Your Way → 05 Play & Learn → 06 Small Steps, Big Dreams → 07 Our Little Stars → 08 Join Our World.
+MVP: trang chủ, chương trình, giới thiệu, lịch, học phí, form tư vấn/học thử, liên hệ và luồng đăng ký. Blog, gallery nâng cao và phân tích chuyển đổi có thể chia giai đoạn.
+08. S02 — Account Center
+Yêu cầu xác nhận: tài khoản học sinh chỉ được tạo sau đăng ký học và thanh toán. Không đăng ký tự do. Đăng nhập bằng tài khoản/mật khẩu, quên mật khẩu, cô Thư cấp tài khoản, hồ sơ cá nhân, quyền phụ huynh. Google login không được chọn.
+Hình 04. Đăng nhập và lựa chọn chế độ
+Quy tắc bảo mật
+Không dùng chung quyền truy cập giữa hai chế độ; quyền Parent Mode phải do máy chủ cấp và kiểm tra ở mọi API.
+PIN cần băm, giới hạn thử sai, thời hạn phiên; OTP gửi kênh liên hệ đã xác minh. Chọn phương thức sau khi khách hàng duyệt.
+Không lưu mật khẩu dạng rõ, không gửi mật khẩu cố định qua kênh công khai; dùng liên kết kích hoạt một lần.
+Thao tác tài chính, thay đổi liên hệ và khôi phục quyền cần xác thực bổ sung; ghi nhật ký.
+09. S03 — Student Mode
+Menu
+Chức năng
+My World
+Dashboard, tiến độ, bài chờ, lịch gần nhất, phần thưởng
+My Classes
+Lớp đang học và lịch sử
+Learning Adventure
+Bản đồ hành trình theo Unit / Lesson
+Lessons
+Nội dung từng buổi, video, audio, tài liệu, bản ghi
+Homework
+Bài giao, hạn nộp, nộp hình/tệp/văn bản/ghi âm
+Practice
+Luyện bốn kỹ năng
+Vocabulary
+Flashcard, sổ tay, ôn từ
+Mini Games
+Trò chơi theo học liệu
+Exam Center
+Kiểm tra, luyện đề và IELTS
+My Progress
+Điểm, đáp án, nhận xét, tiến độ
+My Rewards
+Ngôi sao, huy hiệu, chứng nhận
+Schedule
+Lịch học, lịch kiểm tra
+Messages / Notifications
+Trao đổi với cô Thư, thông báo
+Profile
+Hồ sơ, mục tiêu cá nhân
+Hành trình bài học
+Hình 05. Lộ trình học minh họa; các bước do giáo viên cấu hình
+MVP: lớp, bài giảng, lịch, bài tập và bài thi, bài ghi âm, kết quả, tiến độ, trò chơi cơ bản. Sổ từ nâng cao, chứng nhận, mục tiêu, tin nhắn realtime có thể mở rộng.
+10. S03 — Parent Mode
+Phụ huynh không có tài khoản độc lập; truy cập chế độ phụ huynh của hồ sơ học sinh qua xác thực riêng. Khách hàng xác nhận hai chế độ nhưng chưa chọn PIN hay OTP, và chưa xác định cách xử lý nhiều con.
+Trang
+Chức năng
+Parent Dashboard
+Tổng quan tình hình học tập
+Lịch học
+Lịch học, lịch thi, thay đổi lịch
+Điểm danh
+Có mặt, vắng, trễ
+Bài tập
+Đã giao, hoàn thành, chưa hoàn thành
+Kết quả
+Điểm và nhận xét
+Tiến độ
+Biểu đồ qua các giai đoạn
+Báo cáo
+Tuần, tháng
+Học phí
+Khoản phí, thanh toán, lịch sử
+Trao đổi
+Tin nhắn website, liên hệ Zalo
+Yêu cầu lịch
+Xin nghỉ, đổi lịch (đề xuất)
+Ví dụ báo cáo (dữ liệu giả định)
+Chỉ số
+Minh họa
+Chuyên cần
+95%
+Bài tập
+18/20
+Điểm trung bình
+8,5/10
+Số buổi còn lại
+4
+Nhận xét ví dụ: Con tham gia tích cực và có tiến bộ về từ vựng; cần luyện phát âm thêm tại nhà. Số liệu chỉ minh họa UI, không phải dữ liệu thật.
+Không cho Parent Mode làm bài, thi, sửa điểm hoặc truy cập dữ liệu học sinh khác. Việc xem nhiều con cần cơ chế xác minh liên kết, không chia sẻ dữ liệu bằng đường dẫn công khai.
+11. S04 — Teacher Studio
+Nhóm menu
+Chức năng
+Dashboard
+Việc trong ngày, lớp, học viên, bài chờ chấm, doanh thu
+Tuyển sinh
+Đăng ký, tư vấn, học thử, kiểm tra đầu vào, xếp lớp
+Học viên / tài khoản
+Hồ sơ, ghi danh, cấp/khóa/khôi phục tài khoản
+Lớp học
+Lớp nhóm, 1–1, phòng học, danh sách
+Lịch dạy
+Buổi học, lịch thi, đổi lịch, học bù
+Chương trình
+Thiếu nhi, THCS, IELTS, Unit
+Bài giảng / học liệu
+Lesson Builder, thư viện, tải tệp, sao chép
+Bài tập / câu hỏi
+Exercise Builder, Question Bank
+Kiểm tra
+Exam Builder, thời gian, cấu hình đề
+Trò chơi / từ vựng
+Game Builder, Flashcard Builder
+Chấm điểm / sổ điểm
+Bài nộp, sửa lỗi, nhận xét, điểm số
+Điểm danh
+Chuyên cần theo buổi
+Học phí
+Khoản thu, giao dịch, xác nhận, doanh thu
+Phụ huynh
+Liên kết, quyền truy cập, báo cáo, trao đổi
+Thông báo
+Lớp, học viên, phụ huynh
+Website
+CMS, lịch khai giảng, nội dung tuyển sinh
+Báo cáo
+Học tập, tài chính, xuất Excel/PDF
+Cài đặt
+Vai trò, thương hiệu, dữ liệu, sao lưu
+Mục tiêu: một người vận hành toàn bộ hệ thống. Giáo viên có thể tạo nội dung và dùng lại giữa các lớp, không cần lập trình. Duy trì chức năng quản trị của S06 gốc trong S04 mới.
+12. Workflow soạn bài & công cụ học liệu
+Hình 06. Quy trình Lesson Builder
+Builder
+Trách nhiệm
+Lesson Builder
+Các khối văn bản, video, audio, hình ảnh, tài liệu
+Exercise Builder
+Loại câu hỏi, đáp án, điểm, lời giải
+Exam Builder
+Đề, thời gian, điều kiện mở/đóng, số lần làm
+Game Builder
+Cấu hình trò chơi từ mẫu, bộ từ vựng
+Flashcard Builder
+Từ, nghĩa, hình, âm thanh
+Report Builder
+Tổng hợp điểm, chuyên cần, nhận xét
+Tải Word/PDF/PPT không đồng nghĩa tự động chuyển thành nội dung tương tác. Chưa chọn tính năng chuyển đổi tự động; cô Thư có học liệu số và có nhu cầu hỗ trợ nhập ban đầu.
+13. Ba chương trình đào tạo
+Chương trình
+Cấu trúc / nội dung
+English Kids
+Alphabet, Phonics, từ vựng qua hình, Flashcard, bài hát, truyện, nghe chọn, nói theo hình, kéo thả, ghép nối, tô màu, phần thưởng
+Secondary English
+Khối 6–9, bộ sách, Unit, từ vựng, ngữ pháp, chia động từ, viết lại câu, đọc/nghe hiểu, phát âm, giữa kỳ/cuối kỳ, thi lớp 10, ôn câu sai
+IELTS
+Foundation, Academic, General Training; đầu vào, mục tiêu band, lộ trình, Listening/Reading/Writing/Speaking, thi thử, kho từ và đề, biểu đồ band
+Một nền tảng — ba biến thể
+Hình 07. Tái sử dụng nền tảng, tùy biến nội dung và giao diện
+Khách hàng yêu cầu triển khai đồng thời cả ba chương trình. Điều này không mặc định toàn bộ kho học liệu phải được nhập ở MVP; cần xác định số Unit, đề thi và bài giảng ban đầu. Bộ sách, tuổi, band mục tiêu còn mở.
+14. IELTS & công cụ bốn kỹ năng
+Kỹ năng
+Yêu cầu
+Listening
+Audio, điều tốc trong luyện tập, câu hỏi/điền từ, lời thoại sau bài, chấm tự động theo đáp án
+Reading
+Bài đọc và câu hỏi, tra từ trong luyện tập, chấm tự động theo đáp án
+Writing
+Task 1/2, trình soạn thảo, đếm từ, thời gian, nhận xét theo tiêu chí, đánh dấu lỗi, lịch sử sửa
+Speaking
+Part 1/2/3, ghi âm và nghe lại, gửi giáo viên, chấm theo tiêu chí IELTS
+Vocabulary
+Kho từ theo chủ đề, từ điển Anh–Việt, sổ tay, ôn ngắt quãng
+Assessment
+Đầu vào, luyện từng kỹ năng, thi thử đủ bốn kỹ năng, mục tiêu band, theo dõi band theo thời gian
+Thi thử cần phân biệt chế độ practice và exam: trong bài thi không mặc định tra từ, xem transcript, điều tốc hoặc xem đáp án. Speaking/Writing do cô Thư chấm; không sử dụng AI. Band nội bộ chỉ là kết quả luyện tập, không phải chứng chỉ IELTS chính thức.
+Wireframe đề xuất
+Hình 08. Bốn giao diện luyện kỹ năng dạng wireframe.
+15. Interactive Learning & Game Library
+Mã
+Trò chơi đề xuất
+Mục tiêu
+GAME-01
+Memory Match
+Ghi nhớ từ
+GAME-02
+Word Puzzle
+Ghép chữ
+GAME-03
+Picture Match
+Nhận diện từ/hình
+GAME-04
+Sentence Train
+Sắp xếp câu
+GAME-05
+Listening Adventure
+Luyện nghe
+GAME-06
+Missing Letters
+Chính tả
+GAME-07
+Grammar Challenge
+Ngữ pháp
+GAME-08
+Vocabulary Garden
+Ôn từ vựng
+GAME-09
+Treasure Quiz
+Câu hỏi
+GAME-10
+English Story Quest
+Đọc hiểu
+Exercise Engine
+Trắc nghiệm một/nhiều đáp án, đúng/sai, điền từ, ghép nối, sắp xếp câu, kéo thả, nghe điền, tự luận, nộp bài viết/ghi âm/hình. Chấm tự động câu có đáp án và chấm tay; giới hạn thời gian, trộn câu, lời giải, làm lại, lưu lịch sử.
+MVP đề xuất: Flashcard, Picture Match, Quick Quiz và Sentence Builder đơn giản; các mẫu dùng chung dữ liệu, không tạo từng game riêng cho từng Unit. Chốt số lượng mẫu với khách hàng.
+16. Workflow tuyển sinh & cấp tài khoản
+Hình 09. Điều kiện cấp tài khoản và ghi danh
+Tài khoản mới chỉ được tạo khi đăng ký đã xác nhận và khoản thanh toán đạt điều kiện. Nếu học sinh đã có tài khoản thì tái sử dụng; đăng ký lớp mới không tạo tài khoản mới. Giao dịch trùng không sinh tài khoản/ghi danh trùng. Học phí đủ điều kiện (toàn bộ hoặc khoản đầu) chưa chốt.
+17. Trạng thái & quy tắc tài khoản
+Trạng thái
+Ý nghĩa
+REG-01
+Đăng ký mới — chưa có tài khoản
+REG-02
+Đang tư vấn
+REG-03
+Đã kiểm tra đầu vào
+REG-04
+Đã xác nhận lớp
+REG-05
+Chờ thanh toán — chưa tạo tài khoản
+REG-06
+Đã xác nhận thanh toán — đủ điều kiện tạo
+REG-07
+Đã ghi danh
+REG-08
+Đang học
+REG-09
+Bảo lưu — theo chính sách
+REG-10
+Hoàn thành — theo chính sách
+Business Rules (V2.1)
+BR-ACC-001 cô Thư là giáo viên kiêm admin; 002 không tự đăng ký LMS; 003 một hồ sơ chính mỗi học sinh; 004 hai chế độ; 005 tạo sau xác nhận đăng ký và thanh toán; 006 chỉ truy cập lớp ghi danh; 007 Parent Mode xác thực riêng; 008 phụ huynh không làm bài thay; 009 đăng ký thêm lớp dùng lại tài khoản; 010 chống trùng giao dịch; 011 giữ lịch sử học tập; 012 cô Thư khóa/khôi phục; 013 quyền lớp độc lập trạng thái tài khoản; 014 lưu nhật ký quản trị và thanh toán.
+Tách trạng thái tuyển sinh, thanh toán, tài khoản và ghi danh trong triển khai. Các trạng thái hủy, hoàn tiền, thanh toán thiếu/thừa, cấp tài khoản lỗi cần thiết kế và xác nhận chi tiết.
+18. Ma trận quyền truy cập
+Chức năng
+Khách
+Học sinh
+Phụ huynh
+Cô Thư
+Website / tư vấn
+Có
+Có
+Có
+Có
+Học bài / luyện tập
+—
+Có
+—
+Quản lý
+Nộp bài / thi / ghi âm
+—
+Có
+—
+Chấm
+Xem lịch / điểm / tiến độ
+—
+Của mình
+Của con
+Quản lý
+Nhận xét / điểm danh
+—
+Xem
+Xem
+Tạo / sửa
+Báo cáo tuần / tháng
+—
+—
+Xem
+Tạo / gửi
+Học phí / giao dịch
+Đăng ký đã duyệt
+—
+Xem / trả
+Quản lý
+Trao đổi bài học
+—
+Có
+—
+Có
+Trao đổi tình hình con
+—
+—
+Có
+Có
+Xin nghỉ / đổi lịch
+—
+—
+Đề xuất
+Duyệt
+Quản lý lớp / người dùng
+—
+—
+—
+Có
+Soạn bài / đề / game
+—
+—
+—
+Có
+CMS / sao lưu
+—
+—
+—
+Có
+Quản lý khóa phụ huynh
+—
+—
+Có giới hạn
+Khôi phục
+Ma trận đề xuất; quyền được kiểm tra phía máy chủ theo chế độ và phạm vi hồ sơ/lớp. Cô Thư là chủ thể vận hành duy nhất, nhưng quyền quản trị vẫn tách về logic khỏi quyền học tập. Không dựa vào ẩn menu để bảo mật.
+19. Workflow học tập & chấm điểm
+Hình 10. Chấm điểm và công bố kết quả
+Bài nộp cần lưu lần làm, thời gian, trạng thái, phiên bản đề và đáp án. Hỗ trợ lưu nháp hoặc phục hồi khi mất kết nối; không công bố lời giải trước khi chính sách đề cho phép. Giáo viên có thể sửa điểm có nhật ký.
+20. Lịch học, thông báo & học phí
+Hỗ trợ lớp offline, online, 1–1 và kết hợp theo phiếu gốc; hình thức triển khai cụ thể ở phiếu bổ sung chưa được tích. Lịch tuần, đặt/đổi lịch, học bù, nghỉ học, điểm danh, số buổi còn lại; Meet/Zoom và bản ghi tùy điều kiện tích hợp.
+Hình 11. Hai phương thức xác nhận thanh toán
+Tự động xác nhận là yêu cầu đã chọn, nhưng cần ngân hàng/nhà cung cấp, tài khoản, chi phí và chính sách đối soát. QR đơn thuần không xác minh giao dịch. Hỗ trợ xác nhận tay cho tiền mặt; khoản thu, lịch sử, công nợ, nhắc phí, phiếu xác nhận và doanh thu.
+Thông báo: trong web, email, Zalo; nhắc lịch, hạn bài, thi, điểm, học phí, đổi lịch; tin nhắn riêng và nhóm lớp. Phụ thuộc quyền tích hợp và đồng ý nhận thông báo.
+21. Module dùng chung & kiến trúc
+Module
+Trách nhiệm
+CORE-01 Identity & Access
+Tài khoản, xác thực, chế độ
+CORE-02 Course Engine
+Program, Course, Unit, Lesson
+CORE-03 Content Builder / 04 Media Library
+Soạn bài, tệp, video, audio
+CORE-05 Exercise / 06 Exam Engine
+Bài tập và kiểm tra
+CORE-07 Grading
+Chấm điểm, nhận xét
+CORE-08 Class / 09 Scheduling / 10 Attendance
+Lớp, lịch, điểm danh
+CORE-11 Progress Tracking
+Tiến độ
+CORE-12 Tuition
+Học phí, thanh toán
+CORE-13 Admission CRM
+Tuyển sinh, cấp tài khoản
+CORE-14 Communication
+Thông báo và tin nhắn
+CORE-15 Gamification
+Trò chơi, phần thưởng
+CORE-16 Reporting
+Báo cáo
+CORE-17 CMS
+Website
+CORE-18 Governance
+Bảo mật, sao lưu, audit
+Hình 12. Kiến trúc modular monolith đề xuất
+22. Technology Stack & dữ liệu
+Thành phần
+Ứng viên (chưa chốt)
+Fullstack
+Next.js + TypeScript; backend tích hợp hoặc FastAPI nếu cần
+UI / Motion
+Tailwind, shadcn/ui, Lucide, GSAP, Motion
+Mascot / Game
+Rive hoặc Lottie; React components; Phaser nếu cần
+Data / Auth
+PostgreSQL; Supabase hoặc backend/auth phù hợp
+Media
+Object Storage tương thích S3; kiểm soát truy cập
+Editor / Charts / i18n
+TipTap, Recharts, next-intl
+Testing / Deploy
+Vitest, Playwright, GitHub, Docker hoặc Managed Hosting
+Hình 13. Quan hệ dữ liệu nghiệp vụ sơ bộ, chưa phải ERD vật lý
+Course là nội dung tái sử dụng; Class là lớp thực tế; Session là buổi học; Enrollment ghi danh; Assignment là bài giao; Submission là bài nộp. Tách hồ sơ đăng ký, giao dịch và tài khoản.
+23. MVP & phạm vi phát triển
+Khách hàng chọn cả 11 nhóm cần có ngay. MVP phải bao phủ đủ nhóm, giới hạn chiều sâu; mọi phân loại bên dưới là đề xuất, không phải quyết định đã chốt.
+Nhóm
+MVP / Must Have
+Should / Could
+Tuyển sinh
+Website, đăng ký, xếp lớp, thanh toán trước cấp tài khoản
+Blog, gallery và phân tích nâng cao
+Quản lý lớp/học viên
+1–1, nhóm, lịch, ghi danh, điểm danh
+Đổi lịch tự động, học bù nâng cao
+Bài giảng
+Builder, tệp, video, audio
+Mẫu nâng cao, tái sử dụng mở rộng
+Bài tập/chấm
+Câu hỏi cơ bản, tự luận, ghi âm, điểm
+Ghép nối, kéo thả, lịch sử sửa
+Kiểm tra / IELTS
+Bốn kỹ năng, thi thử đầy đủ ở mức cơ bản, timer, chấm tay/đáp án
+Mô phỏng chuyên sâu, phân tích band
+Thiếu nhi / THCS
+Một số game, flashcard; lớp 6–9, Unit
+Game World, kho đề lớn, ôn ngắt quãng
+Phụ huynh
+Parent Mode bảo mật, điểm, lịch, học phí
+Báo cáo tự động, nhiều con
+Học phí
+Tháng/khóa/buổi, QR, xác nhận tay; xác nhận tự động cần chốt tích hợp
+Đối soát nâng cao, ưu đãi
+Báo cáo
+Điểm, chuyên cần, tiến độ
+Excel/PDF, phân tích sâu
+Giao diện
+Responsive, song ngữ, theme chung + biến thể
+Motion và cá nhân hóa nâng cao
+Won’t Have hiện tại: AI, marketplace, đa trường, app mobile riêng. Các yêu cầu không chọn trong phiếu bổ sung được giữ ở backlog lịch sử, không tự động đưa vào phạm vi.
+24. Roadmap & Quality Gates
+Giai đoạn
+Kết quả
+P01 Brand & Creative
+Logo, palette, mascot, Character Bible, Design System
+P02 UX & Product
+Sitemap 4 site, flow, wireframe, prototype
+P03 Public Experience
+Website tuyển sinh, motion, đăng ký
+P04 Core Management
+Tài khoản, Teacher Studio, lớp, học viên
+P05 Learning Engine
+Bài giảng, học liệu, bài tập, flashcard
+P06 English Specialization
+Thiếu nhi, THCS, IELTS, 4 kỹ năng
+P07 Game & Adventure
+Game mẫu, bản đồ học tập, phần thưởng
+P08 Operation
+Học phí, Parent Mode, báo cáo, thông báo
+P09 Quality & Release
+Kiểm thử, bảo mật, nhập học liệu, bàn giao
+P10 Maintenance & R&D
+Bảo trì, hỗ trợ, mở rộng
+Gate đề xuất
+G0 xác nhận ý tưởng → G1 nghiên cứu/khả thi → G2 yêu cầu/phạm vi → G3 thiết kế/kiến trúc → G4 triển khai → G5 QA → G6 bảo mật/pháp lý → G7 release → G8 vận hành → G9 cải tiến. Roadmap không phải lịch ngày; chưa chốt ngân sách và nguồn lực.
+Mức trưởng thành nội bộ APEKS: M1 ý tưởng → M2 đặc tả → M3 prototype → M4 MVP → M5 production-ready → M6 quản trị/cải tiến. Hiện M1→M2, chưa có kiểm thử sản phẩm.
+25. NFR, rủi ro & bảo vệ dữ liệu
+Mã
+Yêu cầu phi chức năng đề xuất
+NFR-01/02
+Hiệu năng, responsive đa thiết bị
+NFR-03/04
+TLS, bảo mật tài khoản, phân quyền máy chủ
+NFR-05
+Bảo vệ dữ liệu trẻ em, hình ảnh, âm thanh, kết quả học
+NFR-06
+Sao lưu định kỳ, thử khôi phục
+NFR-07
+Accessibility, bàn phím, tương phản, giảm chuyển động
+NFR-08/09
+Kiểm soát tệp, lưu nháp và phục hồi bài
+NFR-10/11
+Dễ bảo trì, có khả năng mở rộng
+NFR-12/13
+Nhật ký quản trị và quyền sử dụng học liệu
+Rủi ro
+Ứng phó
+R1 Phạm vi lớn / R2 ngân sách mở
+Chia chiều sâu chức năng, duyệt MVP trước báo giá
+R3 dữ liệu trẻ em
+Xác thực phụ huynh, tối thiểu hóa dữ liệu, kiểm soát quyền
+R4 chi phí media / R5 học liệu
+Kiểm kê, quota, lưu trữ và quyền sử dụng
+R6 quá tải nhập liệu
+Tái sử dụng nội dung, nhập Excel, hỗ trợ ban đầu
+R7 bản quyền
+Xác minh quyền sử dụng đề, sách, hình ảnh, mascot
+R8 phụ thuộc tích hợp
+Phương án thủ công, đối soát, retry và audit
+Các yêu cầu pháp lý cụ thể cần được rà soát theo phạm vi triển khai thực tế; tài liệu này chưa phải đánh giá tuân thủ pháp luật. Không công khai hình ảnh/điểm số học sinh mặc định.
+26. Tiêu chí nghiệm thu MVP
+Mã
+Tiêu chí
+AC-01
+Khách gửi đăng ký thành công; cô Thư tiếp nhận và duyệt.
+AC-02
+Không tạo tài khoản trước khi đăng ký và thanh toán được xác nhận.
+AC-03
+Tạo một tài khoản và ghi danh đúng lớp; thanh toán trùng không tạo bản ghi trùng.
+AC-04
+Cô Thư tạo lớp, lịch và điểm danh từng buổi.
+AC-05
+Cô Thư xuất bản bài giảng có video, audio, tài liệu.
+AC-06
+Học sinh chỉ truy cập lớp đã ghi danh.
+AC-07
+Học sinh làm, lưu và nộp bài tập, bài kiểm tra.
+AC-08
+Học sinh ghi âm và nộp bài nói.
+AC-09
+Câu có đáp án được chấm đúng theo quy tắc.
+AC-10
+Cô Thư chấm Writing/Speaking, nhận xét và công bố điểm.
+AC-11
+Học sinh xem điểm, lịch và tiến độ.
+AC-12
+Parent Mode xác thực riêng, chỉ xem dữ liệu của con được cấp quyền.
+AC-13
+Parent Mode không thể làm bài thi hoặc sửa điểm.
+AC-14
+Cô Thư ghi nhận học phí; giao dịch xác minh đúng, có nhật ký.
+AC-15
+Hỗ trợ 3 chương trình và tối thiểu một luồng IELTS đủ kỹ năng.
+AC-16
+Trò chơi thiếu nhi cơ bản hoạt động với nội dung do cô Thư tạo.
+AC-17
+Các site responsive và giao diện Việt–Anh theo phạm vi duyệt.
+AC-18
+Sao lưu/phục hồi, kiểm thử phân quyền và bảo mật hoàn tất.
+Các tiêu chí cần chuyển thành test case chi tiết có dữ liệu, điều kiện đầu vào và kết quả mong đợi. Chưa có bằng chứng triển khai hoặc kiểm thử thực tế.
+27. Quyết định còn mở & bàn giao
+Nội dung
+Cần làm rõ
+Quy mô
+Tổng học viên hiện tại/dự kiến, lưu lượng đồng thời
+Chương trình
+Giáo trình THCS, độ tuổi thiếu nhi, band IELTS
+Hình thức
+Offline/Meet/Zoom/1–1/video; phiếu bổ sung chưa chọn
+Phụ huynh
+PIN hay OTP; nhiều con; kênh xác minh và khôi phục
+Thanh toán
+Ngân hàng, dịch vụ tự xác nhận, khoản đầu hay toàn bộ, hoàn tiền
+Quyền học
+Hết hạn học phí, bảo lưu, hoàn thành, học thử
+Học liệu
+Số tệp/video/đề/Unit, quyền sử dụng, dung lượng
+Game
+Số mẫu MVP, luật thưởng, thiết kế mascot/logo
+Ngân sách / thời hạn
+Chưa xác định, cần tư vấn và chốt
+Vận hành
+Tên miền, hosting, bảo trì, chi phí dịch vụ, hỗ trợ
+Bàn giao đã chọn
+Hướng dẫn sử dụng; hỗ trợ nhập học liệu ban đầu; bảo trì; hỗ trợ kỹ thuật định kỳ; phát triển thêm chức năng. Cần xác định thời hạn bảo hành, phạm vi hỗ trợ, quyền sở hữu mã nguồn/tài sản, chi phí định kỳ, SLA và quy trình thay đổi.
+Tài liệu hiện đủ để phát triển prototype và PRD sơ bộ; không đủ để cam kết giá, thời gian, công nghệ hoặc phạm vi cuối cùng.
+28. Cấu trúc Project Documentation
+00_CLIENT_INPUT/ — Original_Client_Survey, Client_Poster, Supplementary_Survey
+01_DISCOVERY/ — Project_Charter, Requirement_Analysis, Gap_Analysis, Feasibility_Study
+02_PRODUCT/ — Product_Vision, BRD, PRD, MVP_Scope, Feature_Backlog
+03_UX_UI/ — Sitemap, User_Flows, Wireframes, Design_System, Prototypes, Character_Bible
+04_ARCHITECTURE/ — System_Architecture, Database_ERD, API_Specification, Permission_Matrix
+05_DEVELOPMENT/ — Public_Site, Account_Center, Student_Mode, Parent_Mode, Teacher_Studio
+06_QUALITY_SECURITY/ — Test_Plan, Security_Checklist
+07_DEPLOYMENT/ — Deployment, Release
+08_OPERATIONS/ — Backup, Maintenance, Support
+09_LEGAL_IP/ — Privacy, Copyright, Asset_Licenses
+10_RND/ — Research, Experiments
+11_AI_AGENT_WORKSPACE/ — Development agents (không phải tính năng AI của LMS)
+MASTER_CONTEXT.md · AGENTS.md · ROADMAP.md · GOVERNANCE.md · CHANGELOG.md · README.md
+Master context
+MS. MINH THƯ, APEKS-ELMS-001, V2.1: nền tảng lớp dạy cá nhân, cô Thư quản trị và giảng dạy; tài khoản học sinh chỉ tạo sau đăng ký và thanh toán xác nhận, có hai chế độ; 4 site, 3 chương trình, hồng pastel hoạt hình, song ngữ responsive web; không AI, không marketplace, không app riêng. Ưu tiên giảm công việc quản lý, tái sử dụng module, bảo vệ trẻ em, trải nghiệm nguyên bản và xác nhận yêu cầu trước triển khai.
+Phụ lục A — S01 Website giới thiệu và tuyển sinh
+Bản ghi F00: tên, người phụ trách, học viên hiện tại/dự kiến, giáo viên, ngân sách và thời hạn đều chưa xác định; chương trình/hình thức để trống. Yêu cầu khác: To. Tất cả 223 mục đã chọn chưa xác định ưu tiên; ghi chú từng nhóm trống. Mã bên dưới được bổ sung để truy vết.
+ID
+Yêu cầu gốc đã chọn
+S01-01
+Trang chủ
+S01-02
+Giới thiệu giáo viên, kinh nghiệm và chứng chỉ
+S01-03
+Giới thiệu chương trình tiếng Anh THCS
+S01-04
+Giới thiệu chương trình tiếng Anh thiếu nhi
+S01-05
+Giới thiệu chương trình IELTS
+S01-06
+Thông tin lớp học Online, Offline và 1–1
+S01-07
+Lịch khai giảng
+S01-08
+Thông tin học phí
+S01-09
+Hình ảnh lớp học
+S01-10
+Thành tích và phản hồi của học viên
+S01-11
+Bài viết chia sẻ kiến thức tiếng Anh
+S01-12
+Đăng ký tư vấn
+S01-13
+Đăng ký học thử
+S01-14
+Đăng ký kiểm tra đầu vào
+S01-15
+Liên hệ qua Zalo, Facebook và điện thoại
+S02 — Đăng nhập và tài khoản
+ID
+Yêu cầu gốc đã chọn
+S02-01
+Đăng nhập bằng tài khoản và mật khẩu
+S02-02
+Quên mật khẩu
+S02-03
+Giáo viên tạo tài khoản cho học viên
+S02-04
+Quản lý thông tin cá nhân
+S02-05
+Liên kết tài khoản học viên với phụ huynh
+Phụ lục A — S03 Cổng học viên
+ID
+Yêu cầu gốc đã chọn
+S03-01
+Trang tổng quan học tập
+S03-02
+Danh sách lớp đang học
+S03-03
+Xem lịch học và lịch kiểm tra
+S03-04
+Xem bài giảng theo từng buổi học
+S03-05
+Xem video bài giảng
+S03-06
+Nghe audio tiếng Anh
+S03-07
+Xem và tải tài liệu học tập
+S03-08
+Làm bài tập trực tuyến
+S03-09
+Nộp bài tập bằng hình ảnh hoặc tệp
+S03-10
+Ghi âm bài tập nói
+S03-11
+Làm bài kiểm tra trực tuyến
+S03-12
+Xem điểm và nhận xét của giáo viên
+S03-13
+Xem đáp án và giải thích bài tập
+S03-14
+Theo dõi tiến độ học tập
+S03-15
+Xem những bài tập chưa hoàn thành
+S03-16
+Xem lại buổi học đã ghi hình
+S03-17
+Nhắn tin với giáo viên
+S03-18
+Sổ tay từ vựng cá nhân
+S03-19
+Đặt mục tiêu học tập
+S03-20
+Nhận chứng nhận hoàn thành khóa học
+Phụ lục A — S04 Cổng giáo viên
+ID
+Yêu cầu gốc đã chọn
+S04-01
+Trang tổng quan giảng dạy
+S04-02
+Tạo và quản lý lớp học
+S04-03
+Quản lý lớp nhóm và lớp 1–1
+S04-04
+Quản lý danh sách học viên
+S04-05
+Tạo chương trình và lộ trình học
+S04-06
+Soạn bài giảng theo từng buổi
+S04-07
+Đăng tải tài liệu, video và audio
+S04-08
+Sao chép bài giảng giữa các lớp
+S04-09
+Quản lý lịch dạy
+S04-10
+Điểm danh học viên
+S04-11
+Giao bài tập cho cả lớp
+S04-12
+Giao bài tập riêng cho từng học viên
+S04-13
+Tạo đề kiểm tra
+S04-14
+Quản lý ngân hàng câu hỏi
+S04-15
+Chấm bài và sửa lỗi
+S04-16
+Nhận xét bài nói và bài viết
+S04-17
+Quản lý điểm số
+S04-18
+Theo dõi tiến bộ từng học viên
+S04-19
+Gửi thông báo cho lớp
+S04-20
+Gửi nhận xét học tập cho phụ huynh
+S04-21
+Xuất báo cáo học tập
+Phụ lục A — S05 Cổng phụ huynh
+ID
+Yêu cầu gốc đã chọn
+S05-01
+Trang tổng quan của con
+S05-02
+Theo dõi nhiều con cùng lúc
+S05-03
+Xem lịch học
+S05-04
+Xem tình hình điểm danh
+S05-05
+Xem bài tập đã giao
+S05-06
+Xem bài tập chưa hoàn thành
+S05-07
+Xem điểm kiểm tra
+S05-08
+Xem nhận xét của giáo viên
+S05-09
+Xem biểu đồ tiến bộ của con
+S05-10
+Nhận báo cáo học tập định kỳ
+S05-11
+Xem thông tin học phí
+S05-12
+Nhận thông báo từ giáo viên
+S05-13
+Trao đổi với giáo viên
+V2.1: chuyển cổng này vào S03 Parent Mode, không tạo tài khoản LMS riêng.
+Phụ lục A — S06 Cổng quản trị
+ID
+Yêu cầu gốc đã chọn
+S06-01
+Trang tổng quan quản lý
+S06-02
+Quản lý tài khoản học viên
+S06-03
+Quản lý tài khoản giáo viên
+S06-04
+Quản lý tài khoản phụ huynh
+S06-05
+Quản lý chương trình đào tạo
+S06-06
+Quản lý tất cả lớp học
+S06-07
+Quản lý phòng học
+S06-08
+Quản lý lịch học và lịch dạy
+S06-09
+Quản lý học viên đăng ký mới
+S06-10
+Quản lý thông tin khách hàng cần tư vấn
+S06-11
+Quản lý học phí và doanh thu
+S06-12
+Quản lý nội dung website
+S06-13
+Phân quyền người sử dụng
+S06-14
+Nhập danh sách học viên từ Excel
+S06-15
+Xuất báo cáo Excel hoặc PDF
+S06-16
+Sao lưu dữ liệu
+V2.0–V2.1: nhập các chức năng quản trị vào Teacher Studio.
+Phụ lục A — E01 Học tiếng Anh thiếu nhi
+ID
+Yêu cầu gốc đã chọn
+E01-01
+Học bảng chữ cái
+E01-02
+Học phát âm và ghép âm (Phonics)
+E01-03
+Học từ vựng qua hình ảnh
+E01-04
+Thẻ từ vựng Flashcard
+E01-05
+Học qua bài hát và câu chuyện
+E01-06
+Trò chơi ghép từ với hình ảnh
+E01-07
+Trò chơi kéo thả
+E01-08
+Trò chơi nghe và chọn đáp án
+E01-09
+Luyện nói theo hình ảnh
+E01-10
+Bài tập tô màu hoặc nối từ
+E01-11
+Điểm thưởng và huy hiệu
+E01-12
+Nhân vật đồng hành học tập
+E01-13
+Báo cáo tiến bộ cho phụ huynh
+Phụ lục A — E02 Học tiếng Anh THCS
+ID
+Yêu cầu gốc đã chọn
+E02-01
+Phân chia chương trình theo khối lớp 6–9
+E02-02
+Bài học theo sách giáo khoa
+E02-03
+Học theo từng Unit
+E02-04
+Học từ vựng theo chủ đề
+E02-05
+Bài giảng ngữ pháp
+E02-06
+Bài tập chia động từ
+E02-07
+Bài tập điền từ
+E02-08
+Bài tập viết lại câu
+E02-09
+Bài tập đọc hiểu
+E02-10
+Bài tập nghe hiểu
+E02-11
+Luyện phát âm
+E02-12
+Đề kiểm tra giữa kỳ
+E02-13
+Đề kiểm tra cuối kỳ
+E02-14
+Luyện thi tuyển sinh lớp 10
+E02-15
+Tổng hợp kiến thức trọng tâm
+E02-16
+Ôn tập những câu đã làm sai
+Phụ lục A — E03 Học và luyện thi IELTS
+ID
+Yêu cầu gốc đã chọn
+E03-01
+Kiểm tra trình độ đầu vào
+E03-02
+Thiết lập band điểm mục tiêu
+E03-03
+Lộ trình học IELTS cá nhân
+E03-04
+IELTS Listening
+E03-05
+IELTS Reading
+E03-06
+IELTS Writing Task 1
+E03-07
+IELTS Writing Task 2
+E03-08
+IELTS Speaking Part 1
+E03-09
+IELTS Speaking Part 2
+E03-10
+IELTS Speaking Part 3
+E03-11
+Kho từ vựng IELTS theo chủ đề
+E03-12
+Kho đề luyện thi
+E03-13
+Thi thử IELTS theo từng kỹ năng
+E03-14
+Thi thử IELTS đầy đủ
+E03-15
+Bấm giờ làm bài
+E03-16
+Chấm điểm Listening và Reading tự động
+E03-17
+Giáo viên nhận xét Writing theo tiêu chí IELTS
+E03-18
+Giáo viên nhận xét Speaking theo tiêu chí IELTS
+E03-19
+Theo dõi tiến bộ theo 4 kỹ năng
+E03-20
+Biểu đồ band điểm qua các lần kiểm tra
+Phụ lục A — E04 Công cụ học 4 kỹ năng
+ID
+Yêu cầu gốc đã chọn
+E04-01
+Nghe audio và trả lời câu hỏi
+E04-02
+Điều chỉnh tốc độ audio luyện nghe
+E04-03
+Hiển thị lời thoại sau khi làm bài
+E04-04
+Ghi âm và nghe lại giọng nói
+E04-05
+Luyện nói theo mẫu
+E04-06
+Gửi bài ghi âm cho giáo viên
+E04-07
+Bài tập đọc hiểu
+E04-08
+Tra nghĩa từ vựng trong bài đọc
+E04-09
+Đếm số từ khi viết bài
+E04-10
+Viết bài trực tuyến
+E04-11
+Giáo viên đánh dấu và sửa lỗi bài viết
+E04-12
+Lưu lịch sử bài viết và chỉnh sửa
+E04-13
+Từ điển tiếng Anh – tiếng Việt
+E04-14
+Luyện từ vựng bằng phương pháp ôn tập ngắt quãng
+Phụ lục A — E05 Bài tập và kiểm tra
+ID
+Yêu cầu gốc đã chọn
+E05-01
+Trắc nghiệm một đáp án
+E05-02
+Trắc nghiệm nhiều đáp án
+E05-03
+Đúng hoặc sai
+E05-04
+Điền từ vào chỗ trống
+E05-05
+Ghép nối đáp án
+E05-06
+Sắp xếp từ thành câu
+E05-07
+Kéo thả từ vựng
+E05-08
+Nghe và điền từ
+E05-09
+Trả lời câu hỏi tự luận
+E05-10
+Nộp bài viết
+E05-11
+Nộp bài ghi âm
+E05-12
+Nộp bài bằng hình ảnh
+E05-13
+Chấm điểm tự động với câu hỏi có đáp án
+E05-14
+Chấm điểm thủ công
+E05-15
+Giới hạn thời gian làm bài
+E05-16
+Trộn thứ tự câu hỏi
+E05-17
+Hiển thị lời giải
+E05-18
+Cho phép làm lại bài tập
+E05-19
+Lưu lịch sử kết quả
+Phụ lục A — E06 Quản lý lớp Online, Offline và 1–1
+ID
+Yêu cầu gốc đã chọn
+E06-01
+Quản lý lớp Offline
+E06-02
+Quản lý lớp Online
+E06-03
+Quản lý lớp dạy kèm 1–1
+E06-04
+Quản lý lớp kết hợp Online và Offline
+E06-05
+Lịch học cố định hằng tuần
+E06-06
+Đặt lịch học 1–1
+E06-07
+Đăng ký đổi lịch học
+E06-08
+Quản lý lịch học bù
+E06-09
+Thông báo nghỉ học
+E06-10
+Điểm danh từng buổi
+E06-11
+Quản lý số buổi đã học và còn lại
+E06-12
+Tham gia lớp qua Google Meet
+E06-13
+Tham gia lớp qua Zoom
+E06-14
+Lưu và xem lại video buổi học
+E06-15
+Nhắc lịch học tự động
+Phụ lục A — E07 Học phí và thanh toán
+ID
+Yêu cầu gốc đã chọn
+E07-01
+Học phí theo tháng
+E07-02
+Học phí theo khóa học
+E07-03
+Học phí theo số buổi
+E07-04
+Học phí riêng cho lớp 1–1
+E07-05
+Quản lý các gói học
+E07-06
+Ghi nhận thanh toán tiền mặt
+E07-07
+Thanh toán chuyển khoản
+E07-08
+Thanh toán qua mã QR
+E07-09
+Theo dõi học phí chưa đóng
+E07-10
+Nhắc đóng học phí
+E07-11
+Lịch sử thanh toán
+E07-12
+Phiếu xác nhận đóng học phí
+E07-13
+Mã giảm giá và ưu đãi
+E07-14
+Báo cáo doanh thu
+E08 — Trợ giảng AI
+Chưa chọn; không triển khai AI hiện tại.
+Phụ lục A — E09 Thông báo và kết nối
+ID
+Yêu cầu gốc đã chọn
+E09-01
+Thông báo trên website
+E09-02
+Thông báo qua email
+E09-03
+Thông báo qua Zalo
+E09-04
+Nhắc lịch học
+E09-05
+Nhắc hạn nộp bài tập
+E09-06
+Nhắc lịch kiểm tra
+E09-07
+Thông báo điểm số
+E09-08
+Thông báo học phí
+E09-09
+Thông báo thay đổi lịch học
+E09-10
+Nhắn tin riêng với giáo viên
+E09-11
+Thảo luận theo nhóm lớp
+Phụ lục A — E10 Giao diện và thiết bị
+ID
+Yêu cầu gốc đã chọn
+E10-01
+Giao diện chuyên nghiệp và hiện đại
+E10-02
+Giao diện sinh động dành cho thiếu nhi
+E10-03
+Giao diện tối giản dành cho IELTS
+E10-04
+Màu sắc theo bộ nhận diện hiện có
+E10-05
+Sử dụng trên máy tính
+E10-06
+Sử dụng trên điện thoại
+E10-07
+Sử dụng trên máy tính bảng
+E10-08
+Ứng dụng điện thoại riêng
+E10-09
+Giao diện tiếng Việt
+E10-10
+Giao diện tiếng Anh
+E10-11
+Chuyển đổi giữa tiếng Việt và tiếng Anh
+V2.0: bảng màu mới hồng pastel; app riêng không chọn trong khảo sát bổ sung. Hai mục cũ được giữ để truy vết, không đưa vào phạm vi hiện hành.
+Phụ lục B — Phiếu bổ sung 1
+Mục
+Đã chọn / đã cung cấp
+Không chọn / bỏ trống
+01 Thông tin
+MS. MINH THƯ; 1–1, 5–10 học sinh/lớp
+Tổng học viên hiện tại/dự kiến: trống
+02 Chương trình
+Thiếu nhi; lớp 6; lớp 7; lớp 8; lớp 9; IELTS; triển khai tất cả cùng lúc
+Bộ sách/giáo trình: trống
+03 Mục đích
+Giới thiệu và tuyển sinh; hỗ trợ lớp đang dạy; tự học tại nhà; quản lý toàn bộ hoạt động
+Bán khóa học trực tuyến
+04 Hình thức
+Không có mục được tích
+Trực tiếp; Meet; Zoom; 1–1; video quay sẵn; kết hợp
+05 Học liệu
+Giáo án; Word/PDF; PowerPoint; video; audio; hình ảnh/Flashcard; ngân hàng câu hỏi; đề kiểm tra; đề IELTS
+Chưa có học liệu số
+06 Soạn bài
+Tự soạn trên website; tải tài liệu có sẵn
+Mẫu bài giảng dựng sẵn; hỗ trợ số hóa ban đầu
+Ghi chú: “không chọn” không đồng nghĩa bị từ chối vĩnh viễn. Phiếu bổ sung là bản khách hàng đã chỉnh sửa, không phải form trống. Quyết định V2.1 về tài khoản sau thanh toán và hai chế độ được ưu tiên áp dụng.
+Phụ lục B — Phiếu bổ sung 2
+Mục
+Đã chọn / đã cung cấp
+Không chọn / bỏ trống
+07 Đăng ký
+Tư vấn; học thử; kiểm tra đầu vào; tự chọn lớp; cô Thư xếp lớp; cô Thư tạo tài khoản
+Không có
+08 Học phí
+Theo tháng; khóa; số buổi; tiền mặt; chuyển khoản; QR; tự động xác nhận
+Mỗi lớp có mức học phí riêng
+09 Phụ huynh
+Xem điểm/bài tập; điểm danh; học phí; báo cáo tuần; báo cáo tháng; trao đổi website; Zalo
+Tài khoản riêng
+10 IELTS
+Academic; General Training; Foundation; luyện từng kỹ năng; thi thử đủ 4 kỹ năng; giáo viên chấm Speaking/Writing
+Band đào tạo: trống
+11 Giao diện
+Nhận diện mới; giao diện chung; giao diện riêng thiếu nhi/THCS/IELTS; Việt; Anh; song ngữ
+Màu poster hiện tại
+12 Thiết bị
+Web máy tính; điện thoại; máy tính bảng
+Android riêng; iPhone riêng
+Ghi chú: “không chọn” không đồng nghĩa bị từ chối vĩnh viễn. Phiếu bổ sung là bản khách hàng đã chỉnh sửa, không phải form trống. Quyết định V2.1 về tài khoản sau thanh toán và hai chế độ được ưu tiên áp dụng.
+Phụ lục B — Phiếu bổ sung 3
+Mục
+Đã chọn / đã cung cấp
+Không chọn / bỏ trống
+13 Cần ngay
+Website tuyển sinh; quản lý lớp; học viên; bài giảng; bài tập/chấm điểm; kiểm tra; IELTS; game thiếu nhi; cổng phụ huynh; học phí; báo cáo
+Không có
+14 Ngân sách
+Chưa xác định, cần tư vấn
+Dưới 10 triệu; 10–<20; 20–<50; 50–<100; từ 100 triệu
+15 Thời gian
+Không có mục được tích
+Trong 1 tháng; 1–2; 2–3; 3–6; không giới hạn
+16 Hỗ trợ
+Hướng dẫn; nhập học liệu ban đầu; bảo trì; hỗ trợ kỹ thuật định kỳ; phát triển thêm
+Không có
+17 Bổ sung
+4 website tham khảo cung cấp trong tin nhắn; hồng pastel; hoạt hình thiếu nhi; cô Thư kiêm quản trị
+Trường bổ sung trong form để trống
+Ghi chú: “không chọn” không đồng nghĩa bị từ chối vĩnh viễn. Phiếu bổ sung là bản khách hàng đã chỉnh sửa, không phải form trống. Quyết định V2.1 về tài khoản sau thanh toán và hai chế độ được ưu tiên áp dụng.
+Phụ lục C — Biên bản thay đổi & xác nhận
+Phiên bản
+Nội dung thay đổi
+V1.0
+Phân tích 223 yêu cầu, 6 site, 18 module, MVP, NFR, rủi ro, kiến trúc và phiếu bổ sung
+V2.0
+MS. MINH THƯ; lớp cá nhân; cô Thư kiêm quản trị; pastel pink, cartoon, 3 chương trình đồng thời; 5 site; không AI và app riêng
+V2.1
+4 site; tài khoản học sinh 2 chế độ; cấp sau đăng ký và thanh toán; Parent Lock đề xuất; workflow, phân quyền và trạng thái cập nhật
+Các yêu cầu do khách hàng xác nhận được giữ nguyên. Giải pháp kỹ thuật, concept mascot, sitemap, quy tắc chi tiết, roadmap và ưu tiên MVP là đề xuất cần duyệt. Các hình minh họa UI và sơ đồ được dựng lại dưới dạng tĩnh cho Word; không nhúng widget tương tác hoặc ảnh tham chiếu tìm kiếm từ chat.
+Xác nhận phạm vi
+Đại diện khách hàng: ................................................................
+Ngày xác nhận: ........................................................................
+Ý kiến điều chỉnh: .....................................................................
+Người phụ trách dự án: .............................................................
+Trạng thái: □ Đồng ý sơ bộ   □ Cần điều chỉnh   □ Chưa xác nhận

@@ -1,0 +1,274 @@
+/* LS-09 Unit path as a board-game trail. Tokens only; tones per ADR-010 (+ lavender for the finish). */
+.tonePink { --tone-card: var(--color-semantic-bg-card-pastel-pink); --tone-deco: var(--color-semantic-decorative-blush); --tone-ink: var(--color-semantic-text-brand-strong); }
+.toneMint { --tone-card: var(--color-semantic-bg-card-mint); --tone-deco: var(--color-semantic-decorative-mint); --tone-ink: var(--color-semantic-text-accent-mint); }
+.toneSky { --tone-card: var(--color-semantic-bg-card-sky); --tone-deco: var(--color-semantic-decorative-sky); --tone-ink: var(--color-semantic-text-accent-sky); }
+.toneLavender { --tone-card: var(--color-semantic-bg-card-lavender); --tone-deco: var(--color-semantic-bg-card-lavender); --tone-ink: var(--color-semantic-text-brand-strong); }
+
+/* The board keeps the SVG's 1000:360 ratio so % station positions match the curve exactly. */
+.board {
+  position: relative;
+  aspect-ratio: 1000 / 360;
+  margin: var(--space-12) 0 var(--space-16);
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-semantic-decorative-mint) 70%, transparent) 1.5px, transparent 0) 0 0 / 28px 28px,
+    var(--color-semantic-bg-subtle-mint);
+}
+
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.road,
+.walked,
+.stones {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.road {
+  stroke: var(--color-semantic-bg-card-peach);
+  stroke-width: 34;
+}
+
+.walked {
+  stroke: var(--color-semantic-decorative-blush);
+  stroke-width: 34;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--walked, 0));
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-in-out);
+}
+
+/* stepping stones down the middle of the road */
+.stones {
+  stroke: var(--color-semantic-bg-card);
+  stroke-width: 9;
+  stroke-dasharray: 0.1 26;
+}
+
+.deco {
+  position: absolute;
+  color: var(--color-semantic-decorative-pink);
+  fill: currentColor;
+}
+.deco svg { fill: currentColor; }
+.decoStar1 { left: 22%; top: 16%; }
+.decoStar2 { left: 78%; top: 66%; color: var(--color-semantic-decorative-sky); }
+
+.stops {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -42px);
+  width: 184px;
+}
+
+.island {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+}
+
+.islandTop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--tone-card);
+  color: var(--tone-ink);
+  border: 5px solid var(--color-semantic-bg-card);
+  box-shadow: 0 6px 0 var(--tone-deco), var(--shadow-sm);
+  transition: transform var(--duration-normal) var(--ease-smooth-out), box-shadow var(--duration-normal) var(--ease-smooth-out);
+}
+
+.island:hover .islandTop { transform: translateY(-3px); }
+
+.island[aria-pressed="true"] .islandTop {
+  transform: scale(1.08);
+  box-shadow: 0 6px 0 var(--tone-deco), 0 0 0 8px color-mix(in srgb, var(--tone-deco) 55%, transparent);
+}
+
+.island[data-passed] .islandTop { border-color: var(--tone-deco); }
+
+.flag {
+  position: absolute;
+  margin: -4px 0 0 64px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tone-ink);
+  color: var(--color-semantic-bg-card);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card);
+  text-align: center;
+}
+
+.labelTitle {
+  font-weight: var(--weight-bold);
+  font-size: var(--text-base-size);
+  line-height: var(--text-base-line-height);
+  color: var(--color-semantic-text-primary);
+}
+
+.labelSub {
+  font-size: var(--text-xs-size);
+  line-height: var(--text-xs-line-height);
+  color: var(--color-semantic-text-secondary);
+}
+
+/* Mimi stands on top of the chosen island and glides between stops */
+.token {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 38px));
+  transition: left var(--duration-slow) var(--ease-in-out), top var(--duration-slow) var(--ease-in-out);
+  pointer-events: none;
+}
+
+.hop {
+  display: block;
+  animation: hop var(--duration-slow) var(--ease-smooth-out);
+}
+
+@keyframes hop {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-22px); }
+  100% { transform: translateY(0); }
+}
+
+/* detail as a speech bubble from Mimi */
+.bubble {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: var(--tone-card);
+  border: 2px solid var(--tone-deco);
+}
+
+.bubbleMascot { flex: none; }
+
+.bubbleBody { display: grid; gap: var(--space-1); min-width: 0; }
+
+.bubbleStep {
+  margin: 0;
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  color: var(--tone-ink);
+}
+
+.bubbleTitle {
+  margin: 0;
+  font-size: var(--text-xl-size);
+  line-height: 1.3;
+}
+
+.bubbleText {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-semantic-text-secondary);
+}
+
+.reward {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+}
+.reward svg { fill: currentColor; }
+
+.close {
+  margin-left: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-secondary);
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  color: var(--color-semantic-text-secondary);
+}
+
+/* narrow screens: a vertical trail, islands down the left edge */
+@media (max-width: 860px) {
+  .board {
+    aspect-ratio: auto;
+    margin: var(--space-8) 0;
+    padding: var(--space-6) var(--space-4);
+  }
+  .trail, .token, .deco { display: none; }
+  .stops { position: static; display: grid; gap: var(--space-6); }
+  .stop { position: relative; left: auto; top: auto; transform: none; width: auto; }
+  .stop:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 33px;
+    top: 80px;
+    height: calc(100% - 80px + var(--space-6));
+    border-left: 6px dotted var(--color-semantic-decorative-blush);
+  }
+  .island { flex-direction: row; text-align: left; gap: var(--space-4); }
+  .islandTop { flex: none; width: 72px; height: 72px; }
+  .flag { margin: -4px 0 0 54px; top: 0; }
+  .label { align-items: flex-start; text-align: left; }
+  .bubble { flex-wrap: wrap; padding: var(--space-4); }
+  .close { position: absolute; top: var(--space-3); right: var(--space-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walked, .islandTop, .token { transition: none; }
+  .hop { animation: none; }
+}

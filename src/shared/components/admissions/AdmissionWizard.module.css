@@ -1,0 +1,329 @@
+/* Shared admission form (phiếu đăng ký). Tokens only. */
+.card {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-6);
+  border: 2px solid var(--color-semantic-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+}
+
+.card:focus-visible,
+.stepNow:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl-size);
+  line-height: var(--text-xl-line-height);
+}
+
+/* ---------- step indicator ---------- */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+
+/* connector from this dot to the next */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 18px);
+  right: calc(-50% + 18px);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-semantic-border-default);
+}
+
+.step[data-state="done"]::after {
+  background: var(--color-semantic-action-primary-bg);
+}
+
+.stepDot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-card);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.step[data-state="current"] .stepDot {
+  border-color: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.step[data-state="done"] .stepDot {
+  border-color: var(--color-semantic-action-primary-bg);
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+}
+
+.stepLabel {
+  font-size: var(--text-xs-size);
+  line-height: var(--text-xs-line-height);
+  color: var(--color-semantic-text-secondary);
+}
+
+.step[data-state="current"] .stepLabel {
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-primary);
+}
+
+.stepNow {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+/* ---------- fields ---------- */
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.row2 {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 560px) {
+  .row2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line-height);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-primary);
+}
+
+.req {
+  margin-left: var(--space-1);
+  color: var(--color-status-error-text);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+}
+
+/* native input stays focusable and clickable, drawn by the span */
+.pill input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--color-semantic-border-default);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  font-size: var(--text-sm-size);
+  line-height: 1.3;
+  color: var(--color-semantic-text-primary);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.pill:hover span {
+  border-color: var(--color-semantic-border-strong);
+}
+
+.pill input:checked + span {
+  border-color: var(--color-semantic-action-primary-bg);
+  background: var(--color-semantic-bg-card-pastel-pink);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.pill input:focus-visible + span {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: 2px;
+}
+
+.pill input[aria-invalid="true"]:not(:checked) + span {
+  border-color: var(--color-status-error-border);
+}
+
+.tick {
+  display: none;
+}
+
+.pill input:checked + span .tick {
+  display: inline;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line-height);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--color-semantic-action-primary-bg);
+}
+
+.consents {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-subtle);
+}
+
+.link {
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fine {
+  margin: 0;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-xs-size);
+  line-height: var(--text-xs-line-height);
+  color: var(--color-status-error-text);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* ---------- done ---------- */
+.doneHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.doneIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-semantic-bg-card-mint);
+  color: var(--color-semantic-text-accent-mint);
+}
+
+.code {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.code strong {
+  margin-left: var(--space-1);
+  font-size: var(--text-lg-size);
+  letter-spacing: 0.02em;
+  color: var(--color-semantic-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.summary div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.summary dt {
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.next {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill span {
+    transition: none;
+  }
+}

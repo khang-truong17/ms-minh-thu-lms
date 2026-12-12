@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Mimi Learning Bunny DRAFT">
+  <rect width="240" height="240" rx="28" fill="#FFF2F6"/>
+  <!-- Ears -->
+  <ellipse cx="92" cy="58" rx="16" ry="38" transform="rotate(-10 92 58)" fill="#FFFFFF" stroke="#493244" stroke-width="4"/>
+  <ellipse cx="92" cy="62" rx="8" ry="24" transform="rotate(-10 92 62)" fill="#F6C5D7"/>
+  <ellipse cx="148" cy="58" rx="16" ry="38" transform="rotate(10 148 58)" fill="#FFFFFF" stroke="#493244" stroke-width="4"/>
+  <ellipse cx="148" cy="62" rx="8" ry="24" transform="rotate(10 148 62)" fill="#F6C5D7"/>
+  <!-- Body -->
+  <ellipse cx="120" cy="176" rx="42" ry="36" fill="#F9DCE7" stroke="#493244" stroke-width="4"/>
+  <!-- Head -->
+  <ellipse cx="120" cy="118" rx="48" ry="42" fill="#FFFFFF" stroke="#493244" stroke-width="4"/>
+  <!-- Cheeks -->
+  <ellipse cx="88" cy="128" rx="9" ry="5" fill="#F6C5D7"/>
+  <ellipse cx="152" cy="128" rx="9" ry="5" fill="#F6C5D7"/>
+  <!-- Eyes -->
+  <circle cx="100" cy="114" r="5" fill="#493244"/>
+  <circle cx="140" cy="114" r="5" fill="#493244"/>
+  <circle cx="102" cy="112" r="1.8" fill="#FFFFFF"/>
+  <circle cx="142" cy="112" r="1.8" fill="#FFFFFF"/>
+  <!-- Nose & Smile -->
+  <polygon points="116,122 124,122 120,127" fill="#A64268"/>
+  <path d="M112 131 Q120 138 128 131" fill="none" stroke="#493244" stroke-width="3" stroke-linecap="round"/>
+  <!-- Pink Ribbon -->
+  <circle cx="146" cy="86" r="6" fill="#A64268"/>
+  <polygon points="146,86 132,76 136,92" fill="#E78EAE" stroke="#493244" stroke-width="2"/>
+  <polygon points="146,86 160,76 156,92" fill="#E78EAE" stroke="#493244" stroke-width="2"/>
+  <!-- DRAFT Badge -->
+  <rect x="148" y="12" width="80" height="24" rx="12" fill="#493244"/>
+  <text x="188" y="28" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">DRAFT</text>
+  <text x="120" y="226" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#493244">Mimi · Learning Bunny</text>
+</svg>

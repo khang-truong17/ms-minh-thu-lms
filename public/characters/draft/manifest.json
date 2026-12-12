@@ -1,0 +1,206 @@
+{
+  "style": "owner-reference-rounded-connected-silhouette",
+  "status": "DRAFT_PENDING_D18",
+  "assets": [
+    {
+      "file": "mimi-female.svg",
+      "character": "mimi",
+      "gender": "female",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": [
+        217,
+        175
+      ],
+      "viewBox": "40 11 228 422"
+    },
+    {
+      "file": "mimi-male.svg",
+      "character": "mimi",
+      "gender": "male",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": null,
+      "viewBox": "40 11 228 422"
+    },
+    {
+      "file": "mimi-guidance-female.svg",
+      "character": "mimi",
+      "gender": "female",
+      "pose": "guidance",
+      "minSize": 64,
+      "bowCenter": [
+        217,
+        175
+      ],
+      "viewBox": "45 9 274 426"
+    },
+    {
+      "file": "mimi-guidance-male.svg",
+      "character": "mimi",
+      "gender": "male",
+      "pose": "guidance",
+      "minSize": 64,
+      "bowCenter": null,
+      "viewBox": "45 9 274 426"
+    },
+    {
+      "file": "mimi-encouragement-female.svg",
+      "character": "mimi",
+      "gender": "female",
+      "pose": "encouragement",
+      "minSize": 96,
+      "bowCenter": [
+        217,
+        175
+      ],
+      "viewBox": "44 11 228 422"
+    },
+    {
+      "file": "mimi-encouragement-male.svg",
+      "character": "mimi",
+      "gender": "male",
+      "pose": "encouragement",
+      "minSize": 96,
+      "bowCenter": null,
+      "viewBox": "44 11 228 422"
+    },
+    {
+      "file": "mimi-celebration-female.svg",
+      "character": "mimi",
+      "gender": "female",
+      "pose": "celebration",
+      "minSize": 120,
+      "bowCenter": [
+        217,
+        175
+      ],
+      "viewBox": "18 11 294 422"
+    },
+    {
+      "file": "mimi-celebration-male.svg",
+      "character": "mimi",
+      "gender": "male",
+      "pose": "celebration",
+      "minSize": 120,
+      "bowCenter": null,
+      "viewBox": "18 11 294 422"
+    },
+    {
+      "file": "bobo-female.svg",
+      "character": "bobo",
+      "gender": "female",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": [
+        235,
+        139
+      ],
+      "viewBox": "39 76 242 308"
+    },
+    {
+      "file": "bobo-male.svg",
+      "character": "bobo",
+      "gender": "male",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": null,
+      "viewBox": "39 76 242 308"
+    },
+    {
+      "file": "pipi-female.svg",
+      "character": "pipi",
+      "gender": "female",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": [
+        190,
+        118
+      ],
+      "viewBox": "48 57 230 321"
+    },
+    {
+      "file": "pipi-male.svg",
+      "character": "pipi",
+      "gender": "male",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": null,
+      "viewBox": "48 57 230 321"
+    },
+    {
+      "file": "lulu-female.svg",
+      "character": "lulu",
+      "gender": "female",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": [
+        218,
+        120
+      ],
+      "viewBox": "49 69 220 305"
+    },
+    {
+      "file": "lulu-male.svg",
+      "character": "lulu",
+      "gender": "male",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": null,
+      "viewBox": "49 69 220 305"
+    },
+    {
+      "file": "fifi-female.svg",
+      "character": "fifi",
+      "gender": "female",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": [
+        219,
+        139
+      ],
+      "viewBox": "49 57 252 325"
+    },
+    {
+      "file": "fifi-male.svg",
+      "character": "fifi",
+      "gender": "male",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": null,
+      "viewBox": "49 57 252 325"
+    },
+    {
+      "file": "coco-female.svg",
+      "character": "coco",
+      "gender": "female",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": [
+        220,
+        142
+      ],
+      "viewBox": "45 66 249 316"
+    },
+    {
+      "file": "coco-male.svg",
+      "character": "coco",
+      "gender": "male",
+      "pose": "welcome",
+      "minSize": 64,
+      "bowCenter": null,
+      "viewBox": "45 66 249 316"
+    }
+  ],
+  "aliases": {
+    "mimi-draft.svg": "mimi-female.svg",
+    "mimi-guidance.svg": "mimi-guidance-female.svg",
+    "mimi-encouragement.svg": "mimi-encouragement-female.svg",
+    "mimi-celebration.svg": "mimi-celebration-female.svg",
+    "bobo-draft.svg": "bobo-male.svg",
+    "pipi-draft.svg": "pipi-male.svg",
+    "lulu-draft.svg": "lulu-female.svg",
+    "fifi-draft.svg": "fifi-female.svg",
+    "coco-draft.svg": "coco-male.svg"
+  }
+}

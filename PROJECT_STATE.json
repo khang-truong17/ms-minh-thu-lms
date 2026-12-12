@@ -1,0 +1,133 @@
+{
+  "project_id": "APEKS-ELMS-001",
+  "updated": "2026-12-08",
+  "phase": "PHASE_00_CONTEXT_AND_GOVERNANCE",
+  "current_gate": "G0",
+  "gates": {
+    "G0": "PASS_INDEPENDENTLY_REVIEWED",
+    "G1": "NOT_STARTED_BLOCKED_BY_D-20",
+    "G2": "NOT_STARTED",
+    "G3": "NOT_STARTED",
+    "G4": "NOT_STARTED",
+    "G5": "NOT_STARTED",
+    "G6": "NOT_STARTED",
+    "G7": "NOT_STARTED",
+    "G8": "NOT_STARTED",
+    "G9": "NOT_STARTED"
+  },
+  "maturity": "M2",
+  "code_exists": true,
+  "git_repository": true,
+  "requirements": {
+    "original": 223,
+    "supplementary": 17,
+    "proposed_mvp": 156,
+    "covered_by_shared_module": 39,
+    "later_release": 15,
+    "pending_clarification": 10,
+    "superseded": 2,
+    "out_of_scope": 1,
+    "implemented": 0,
+    "verified": 0,
+    "disposition_status": "PROPOSED_AWAITING_CLIENT"
+  },
+  "decisions_open": 40,
+  "tasks": {
+    "T-000": "VERIFIED",
+    "T-001": "IMPLEMENTED",
+    "T-016": "VERIFIED",
+    "T-002": "VERIFIED",
+    "T-003": "VERIFIED",
+    "T-004": "VERIFIED",
+    "T-005": "VERIFIED",
+    "T-006": "VERIFIED",
+    "T-007": "VERIFIED",
+    "T-010": "VERIFIED",
+    "T-013": "VERIFIED",
+    "T-015": "IMPLEMENTED",
+    "T-008": "UNDER_REVIEW",
+    "T-009": "PENDING",
+    "T-011": "PENDING",
+    "T-012": "PENDING",
+    "T-014": "PENDING",
+    "T-017": "VERIFIED",
+    "T-018": "VERIFIED",
+    "T-019": "VERIFIED",
+    "T-020": "VERIFIED",
+    "T-021": "VERIFIED",
+    "T-022": "UNDER_REVIEW",
+    "T-023": "READY",
+    "T-024": "UNDER_REVIEW",
+    "T-025": "VERIFIED",
+    "T-026": "VERIFIED",
+    "T-027": "UNDER_REVIEW",
+    "T-028": "VERIFIED",
+    "T-029": "VERIFIED",
+    "T-030": "VERIFIED",
+    "T-031": "VERIFIED",
+    "T-032": "UNDER_REVIEW",
+    "T-033": "READY",
+    "T-034": "PENDING",
+    "T-035": "PENDING",
+    "T-036": "PENDING",
+    "T-037": "PENDING",
+    "T-038": "PENDING",
+    "T-039": "PENDING",
+    "T-040": "PENDING",
+    "T-041": "PENDING",
+    "T-042": "PENDING",
+    "T-043": "PENDING"
+  },
+  "agents": {
+    "claude": {
+      "available": true,
+      "verified": "2026-12-07",
+      "roles": [
+        "AGENT-00",
+        "AGENT-01",
+        "AGENT-04"
+      ]
+    },
+    "codex": {
+      "available": true,
+      "verified": "2026-12-07 channel ack",
+      "version": "0.167.0",
+      "roles": [
+        "AGENT-06",
+        "AGENT-08",
+        "AGENT-09",
+        "AGENT-10"
+      ]
+    },
+    "anti": {
+      "available": "IDE hub attached to E-LMS (PID 22920); dispatched via channel",
+      "version": "1.5.23",
+      "roles": [
+        "AGENT-02",
+        "AGENT-03",
+        "AGENT-05",
+        "AGENT-07"
+      ]
+    }
+  },
+  "blocked_for_production": [
+    "D-08",
+    "D-10",
+    "D-13",
+    "D-19",
+    "D-27"
+  ],
+  "architecture": {
+    "version": "V4.1 (ADR-007)",
+    "sites": {
+      "S01": "Landing /welcome",
+      "S02": "Homepage /",
+      "S03": "Account Center /auth",
+      "S04-A": "Student Mode /learn/student",
+      "S04-B": "Parent Mode /learn/parent",
+      "S05": "Teacher Studio /studio"
+    },
+    "ia_doc": "docs/05-architecture/INFORMATION_ARCHITECTURE.md",
+    "client_confirmation": "D-32 OPEN"
+  }
+}

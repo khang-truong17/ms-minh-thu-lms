@@ -1,0 +1,46 @@
+.card {
+  border-radius: var(--v-card-radius, var(--radius-xl));
+  border: 1px solid var(--color-semantic-decorative-blush);
+  padding: var(--space-5);
+  color: var(--color-semantic-text-primary);
+}
+
+.white {
+  background: var(--color-semantic-bg-card);
+}
+.pink {
+  background: var(--color-semantic-bg-card-pastel-pink);
+}
+.lavender {
+  background: var(--color-semantic-bg-card-lavender);
+  border-color: var(--color-semantic-bg-card-lavender);
+}
+.mint {
+  background: var(--color-semantic-bg-card-mint);
+  border-color: var(--color-semantic-bg-card-mint);
+}
+.peach {
+  background: var(--color-semantic-bg-card-peach);
+  border-color: var(--color-semantic-bg-card-peach);
+}
+.sky {
+  background: var(--color-semantic-bg-card-sky);
+  border-color: var(--color-semantic-bg-card-sky);
+}
+
+.interactive {
+  transition: transform var(--duration-micro) var(--ease-exit);
+}
+
+.interactive:hover {
+  transform: translateY(calc(var(--distance-micro) * -1));
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive,
+  .interactive:hover {
+    transform: none;
+    transition-duration: 0.01ms;
+  }
+}

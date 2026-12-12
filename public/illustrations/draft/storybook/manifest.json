@@ -1,0 +1,162 @@
+{
+  "status": "DRAFT_PENDING_OWNER_REVIEW",
+  "style": "warm-vintage-watercolor-chibi-storybook",
+  "provenance": "AI-generated fictional illustrations, built-in imagegen; user supplied style reference",
+  "assets": [
+    {
+      "id": "teacher-encouraging",
+      "kind": "cutout",
+      "title": "Cô giáo khích lệ",
+      "expression": "Dịu dàng, động viên",
+      "png": "/illustrations/draft/storybook/teacher-encouraging.png",
+      "webp": "/illustrations/draft/storybook/teacher-encouraging.webp",
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "bytesPng": 2061927,
+      "bytesWebp": 251064
+    },
+    {
+      "id": "student-thinking",
+      "kind": "cutout",
+      "title": "Bé trai suy nghĩ",
+      "expression": "Tò mò, tập trung",
+      "png": "/illustrations/draft/storybook/student-thinking.png",
+      "webp": "/illustrations/draft/storybook/student-thinking.webp",
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "bytesPng": 2299045,
+      "bytesWebp": 296416
+    },
+    {
+      "id": "student-proud",
+      "kind": "cutout",
+      "title": "Bé gái tự hào",
+      "expression": "Vui mừng, tự tin",
+      "png": "/illustrations/draft/storybook/student-proud.png",
+      "webp": "/illustrations/draft/storybook/student-proud.webp",
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "bytesPng": 2284116,
+      "bytesWebp": 313680
+    },
+    {
+      "id": "mimi-surprised",
+      "kind": "cutout",
+      "title": "Mimi ngạc nhiên",
+      "expression": "Ngạc nhiên vui vẻ",
+      "png": "/illustrations/draft/storybook/mimi-surprised.png",
+      "webp": "/illustrations/draft/storybook/mimi-surprised.webp",
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "bytesPng": 2109015,
+      "bytesWebp": 222536
+    },
+    {
+      "id": "study-kit",
+      "kind": "cutout",
+      "title": "Sách và thẻ học",
+      "expression": "Đồ dùng học tập",
+      "png": "/illustrations/draft/storybook/study-kit.png",
+      "webp": "/illustrations/draft/storybook/study-kit.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true,
+      "bytesPng": 2758870,
+      "bytesWebp": 454178
+    },
+    {
+      "id": "reward-medal",
+      "kind": "cutout",
+      "title": "Huy hiệu ngôi sao",
+      "expression": "Phần thưởng học tập",
+      "png": "/illustrations/draft/storybook/reward-medal.png",
+      "webp": "/illustrations/draft/storybook/reward-medal.webp",
+      "width": 1127,
+      "height": 1396,
+      "alpha": true,
+      "bytesPng": 2296653,
+      "bytesWebp": 477222
+    },
+    {
+      "id": "offline-day-storybook-v4",
+      "kind": "scene",
+      "title": "Trực tiếp · Ban ngày",
+      "png": "/illustrations/draft/formats/offline-day-storybook-v4.png",
+      "webp": "/illustrations/draft/formats/offline-day-storybook-v4.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytesPng": 2797414,
+      "bytesWebp": 443960
+    },
+    {
+      "id": "offline-evening-storybook-v4",
+      "kind": "scene",
+      "title": "Trực tiếp · Buổi tối",
+      "png": "/illustrations/draft/formats/offline-evening-storybook-v4.png",
+      "webp": "/illustrations/draft/formats/offline-evening-storybook-v4.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytesPng": 2936051,
+      "bytesWebp": 488516
+    },
+    {
+      "id": "online-day-storybook-v4",
+      "kind": "scene",
+      "title": "Trực tuyến · Ban ngày",
+      "png": "/illustrations/draft/formats/online-day-storybook-v4.png",
+      "webp": "/illustrations/draft/formats/online-day-storybook-v4.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytesPng": 3257270,
+      "bytesWebp": 600724
+    },
+    {
+      "id": "online-evening-storybook-v4",
+      "kind": "scene",
+      "title": "Trực tuyến · Buổi tối",
+      "png": "/illustrations/draft/formats/online-evening-storybook-v4.png",
+      "webp": "/illustrations/draft/formats/online-evening-storybook-v4.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytesPng": 3325812,
+      "bytesWebp": 613172
+    },
+    {
+      "id": "one-to-one-day-storybook-v3",
+      "kind": "scene",
+      "title": "Kèm 1–1 · Ban ngày",
+      "png": "/illustrations/draft/formats/one-to-one-day-storybook-v3.png",
+      "webp": "/illustrations/draft/formats/one-to-one-day-storybook-v3.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytesPng": 3526740,
+      "bytesWebp": 652576
+    },
+    {
+      "id": "one-to-one-evening-storybook-v4",
+      "kind": "scene",
+      "title": "Kèm 1–1 · Buổi tối",
+      "png": "/illustrations/draft/formats/one-to-one-evening-storybook-v4.png",
+      "webp": "/illustrations/draft/formats/one-to-one-evening-storybook-v4.webp",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "bytesPng": 3250018,
+      "bytesWebp": 600984
+    }
+  ],
+  "notes": [
+    "Human characters are fictional, not real teacher/student portraits",
+    "Transparent cutouts retain soft semi-transparent painted edges",
+    "Not integrated into app; existing SVG assets preserved"
+  ]
+}

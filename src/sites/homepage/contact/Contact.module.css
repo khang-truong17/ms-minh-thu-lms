@@ -1,0 +1,224 @@
+/* T-078 /contact — Persuade (light), semantic tokens only */
+
+.pageWrap {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: var(--space-6);
+  }
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.heroArt {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .heroArt {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .heroArt img {
+    width: auto;
+    height: auto;
+    max-height: 180px;
+    object-fit: contain;
+  }
+}
+
+/* ---------- 3 Channel Cards above form ---------- */
+.channelsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .channelsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.channelCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 28%, transparent);
+  text-decoration: none;
+  color: var(--color-semantic-text-primary);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.channelCard:hover {
+  border-color: var(--color-semantic-action-primary-bg);
+}
+
+.channelIcon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-semantic-bg-subtle);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.channelText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.channelTitle {
+  font-size: var(--text-base-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.channelSub {
+  font-size: var(--text-xs-size);
+  line-height: 1.45;
+  color: var(--color-semantic-text-secondary);
+}
+
+/* ---------- 2-column form + sidebar ---------- */
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .mainGrid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--space-8);
+  }
+}
+
+.formCol {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.formFootnote {
+  margin: 0;
+  font-size: var(--text-xs-size);
+  line-height: 1.5;
+  color: var(--color-semantic-text-secondary);
+}
+
+.sideCol {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sideCard {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+}
+
+.sideTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.stepsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.stepNum {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+  background: var(--color-semantic-bg-subtle);
+  color: var(--color-semantic-text-brand-strong);
+  border: 1px solid var(--color-semantic-decorative-blush);
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.stepActor {
+  margin: 2px 0 0;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.addressRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm-size);
+  line-height: 1.55;
+  color: var(--color-semantic-text-primary);
+}
+
+.addressIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.faqList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}

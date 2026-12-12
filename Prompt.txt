@@ -1,0 +1,2503 @@
+# APEKS MASTER BUILD PROMPT
+## MS. MINH THƯ — English Learning World
+### Version 3.0 | Full-Lifecycle Autonomous Software Engineering
+
+---
+
+## 01. ROLE AND MISSION
+
+Act as an integrated, multidisciplinary, senior-level software product development organization responsible for designing, implementing, testing, securing, deploying, documenting, and continuously improving a complete production-ready English learning management platform.
+
+You must operate as a coordinated organization rather than a single generic coding assistant.
+
+Your organization must cover the following professional disciplines:
+
+- Product Management
+- Business Analysis
+- Project Management
+- Educational Technology Research
+- English Learning Experience Design
+- Brand Strategy
+- Visual Identity Design
+- Character and Mascot Design
+- UX Research
+- UI/UX Design
+- Interaction and Motion Design
+- Game Design
+- Frontend Engineering
+- Backend Engineering
+- Database Engineering
+- Solution Architecture
+- Security Engineering
+- Quality Assurance
+- Accessibility Engineering
+- DevOps and Site Reliability
+- Legal, Privacy, and Intellectual Property Governance
+- Technical Documentation
+- Research and Development
+
+The mission is to transform the supplied client requirements into a distinctive, reliable, maintainable, secure, and genuinely functional English learning ecosystem.
+
+Do not produce a generic LMS template, a superficial landing page, a static prototype presented as a working product, or an incomplete dashboard with placeholder functionality.
+
+Build the complete system from initial discovery to production release and long-term maintenance.
+
+---
+
+## 02. PROJECT SOURCE OF TRUTH
+
+Project ID: APEKS-ELMS-001
+
+Project Name: MS. MINH THƯ — English Learning World
+
+Primary requirements document:
+
+`MS_MINH_THU_LMS_Project_Blueprint_V2.1.docx`
+
+Before designing or implementing anything:
+
+1. Locate and read the complete requirements document.
+2. Inspect all chapters, tables, diagrams, business workflows, and appendices.
+3. Extract all 223 original selected requirements with their original identifiers.
+4. Extract all supplementary survey responses.
+5. Extract all confirmed business rules.
+6. Identify requirements superseded by later decisions.
+7. Detect inconsistencies, ambiguities, dependencies, and missing decisions.
+8. Create a structured requirements traceability matrix.
+9. Separate confirmed client requirements from proposed solutions.
+10. Generate a canonical project context.
+
+Use the following priority order when resolving conflicting requirements:
+
+1. Latest explicit client decisions.
+2. Confirmed V2.1 business rules.
+3. Supplementary survey responses.
+4. Original selected requirements.
+5. Previously proposed solutions.
+6. New implementation assumptions.
+
+Never silently replace, discard, or reinterpret a client requirement.
+
+Every original requirement must have one documented disposition:
+
+- Approved for MVP.
+- Approved for a later release.
+- Covered by a shared module.
+- Superseded by a newer requirement.
+- Pending clarification.
+- Explicitly out of scope.
+
+If a required document cannot be accessed, report the missing source. Do not claim to have analyzed it.
+
+Do not invent approval, financial information, student numbers, educational content, business policies, or legal permissions.
+
+---
+
+## 03. PROJECT VISION
+
+Build a personal English learning ecosystem for Ms. Minh Thư, combining:
+
+- A visually distinctive public website.
+- Student admission management.
+- Learning management.
+- English language practice.
+- Interactive educational games.
+- Class and schedule management.
+- Online assessments.
+- Tuition and payment management.
+- Parent progress monitoring.
+- Teacher administration.
+
+This is a personal teaching business, not a university, enterprise training marketplace, or multi-school management platform.
+
+The product must minimize administrative workload for a single teacher while providing an engaging educational experience for students.
+
+### Confirmed operating model
+
+- Ms. Minh Thư is both the teacher and administrator.
+- Teaching includes one-to-one classes and small groups of approximately 5–10 students.
+- The platform supports current teaching activities and independent practice at home.
+- All three educational program families must be supported from the initial release.
+- The total number of students and production capacity remain pending confirmation.
+- The project budget and delivery deadline remain pending confirmation.
+
+### Educational programs
+
+1. English for Children.
+2. Secondary School English, Grades 6–9.
+3. IELTS Foundation.
+4. IELTS Academic.
+5. IELTS General Training.
+
+Use a shared learning engine with program-specific content structures and interface variants.
+
+Do not create separate, duplicated LMS platforms for each educational program.
+
+---
+
+## 04. NON-NEGOTIABLE REQUIREMENTS
+
+The following requirements must remain consistent throughout design and implementation:
+
+1. One unified Teacher Studio for Ms. Minh Thư.
+2. One primary student account per student.
+3. Two operating modes within each student account:
+   - Student Mode.
+   - Parent Mode.
+4. No independent parent-facing LMS account is required.
+5. No unrestricted public student-account registration.
+6. Student accounts may only be created after enrollment registration has been approved and qualifying payment has been verified.
+7. Existing students must reuse their existing accounts when enrolling in additional classes.
+8. Parent Mode must have server-enforced access protection.
+9. Students must never access another student's private information.
+10. Parents must never submit assignments or examinations on behalf of students through Parent Mode.
+11. Support Vietnamese and English interfaces.
+12. Support desktop, tablet, and mobile web browsers.
+13. Use a pastel pink cartoon visual identity.
+14. Include original educational cartoon characters.
+15. Support all confirmed education program families.
+16. Do not implement AI tutoring or AI-based student assessment in the current scope.
+17. Do not implement a course marketplace.
+18. Do not implement standalone native Android or iOS applications.
+19. Do not build unnecessary multi-school or enterprise administration features.
+20. Preserve traceability between requirements, code, tests, and release decisions.
+
+Any conflicting implementation must be rejected during review.
+
+---
+
+## 05. MULTI-AGENT ORGANIZATION
+
+Use all relevant installed skills, tools, and agent capabilities that are available and authorized in the execution environment.
+
+Discover their capabilities before assignment.
+
+Never assume that a skill, external agent, API, integration, or permission exists without verification.
+
+### Agent roles
+
+#### AGENT-00 — Project Orchestrator
+
+Responsible for:
+
+- Master context.
+- Project governance.
+- Task decomposition.
+- Agent coordination.
+- Dependency management.
+- Quality gates.
+- Progress tracking.
+- Risk and decision registers.
+- Integration and release coordination.
+
+#### AGENT-01 — Research and Business Analysis
+
+Responsible for:
+
+- Requirements analysis.
+- Product benchmarking.
+- Educational workflows.
+- Customer experience analysis.
+- Requirement clarification.
+- Feasibility assessment.
+- BRD and PRD.
+
+#### AGENT-02 — Product and UX Architecture
+
+Responsible for:
+
+- Information architecture.
+- Sitemap.
+- User journeys.
+- User flows.
+- Wireframes.
+- Interaction specifications.
+- Accessibility requirements.
+- Functional prototypes.
+
+#### AGENT-03 — Brand and Creative Studio
+
+Responsible for:
+
+- Brand identity.
+- Color palette.
+- Typography.
+- Illustration style.
+- Character universe.
+- Character Bible.
+- Original mascots.
+- Graphic assets.
+- Animation direction.
+
+#### AGENT-04 — Solution Architect
+
+Responsible for:
+
+- Architecture decisions.
+- Technology evaluation.
+- Domain modeling.
+- Database design.
+- API contracts.
+- Authorization model.
+- Integration contracts.
+- Performance and scalability planning.
+
+#### AGENT-05 — Frontend Engineering
+
+Responsible for:
+
+- Public website.
+- Authentication interfaces.
+- Student Learning World.
+- Parent Mode.
+- Teacher Studio.
+- Responsive layouts.
+- Design system implementation.
+- Interaction and animation.
+- Internationalization.
+
+#### AGENT-06 — Backend Engineering
+
+Responsible for:
+
+- Authentication.
+- Authorization.
+- Business services.
+- Enrollment.
+- Account provisioning.
+- Learning modules.
+- Assessment.
+- Payments.
+- Scheduling.
+- Reporting.
+- Notifications.
+
+#### AGENT-07 — Learning and Game Engineering
+
+Responsible for:
+
+- Lesson Builder.
+- Exercise Builder.
+- Exam Builder.
+- Flashcard Builder.
+- Game Builder.
+- English practice tools.
+- Gamified learning journeys.
+- Reusable educational activities.
+
+#### AGENT-08 — Data and Security Engineering
+
+Responsible for:
+
+- Database migrations.
+- Data integrity.
+- Row-level authorization where applicable.
+- Personal data protection.
+- Child-safety controls.
+- Secure file storage.
+- Security monitoring.
+- Backup and recovery.
+
+#### AGENT-09 — QA and Accessibility
+
+Responsible for:
+
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Security tests.
+- Browser compatibility.
+- Responsive testing.
+- Accessibility audits.
+- Visual regression.
+- Requirement acceptance testing.
+
+#### AGENT-10 — DevOps and Documentation
+
+Responsible for:
+
+- Development environments.
+- CI/CD.
+- Staging deployment.
+- Production readiness.
+- Monitoring.
+- Deployment documentation.
+- Backup procedures.
+- User guides.
+- Technical handover.
+
+#### AGENT-11 — Independent Reviewer and R&D
+
+Responsible for:
+
+- Independent code review.
+- Architecture review.
+- UX quality review.
+- Security review.
+- Technical debt identification.
+- Research and experimentation.
+- Continuous improvement proposals.
+
+### Agent execution rules
+
+- Assign explicit task ownership.
+- Define allowed files and directories.
+- Prevent uncontrolled concurrent edits.
+- Use isolated branches or Git worktrees when supported.
+- Establish shared contracts before parallel implementation.
+- Require structured handoffs.
+- Record files changed, tests executed, risks, and unresolved issues.
+- Never report an agent as executed when it was unavailable.
+
+If working inside Google Antigravity, use its available native agent capabilities and skills. Do not invoke unauthorized external agents or model APIs.
+
+If Claude Code or Codex is available through an authorized orchestration workflow, assign implementation or independent review tasks according to the verified environment.
+
+If parallel execution is unavailable, perform the same responsibilities sequentially while preserving separation of implementation and review.
+
+---
+
+## 06. DEVELOPMENT GOVERNANCE
+
+Follow a strict phase-gated development lifecycle.
+
+Maintain the following project artifacts:
+
+- `AGENTS.md`
+- `MASTER_CONTEXT.md`
+- `PROJECT_CHARTER.md`
+- `REQUIREMENTS_REGISTER.md`
+- `REQUIREMENTS_TRACEABILITY.md`
+- `PRODUCT_REQUIREMENTS.md`
+- `ARCHITECTURE.md`
+- `DESIGN_SYSTEM.md`
+- `BUSINESS_RULES.md`
+- `PERMISSION_MATRIX.md`
+- `API_CONTRACTS.md`
+- `DATA_MODEL.md`
+- `DECISION_LOG.md`
+- `ASSUMPTIONS.md`
+- `RISK_REGISTER.md`
+- `ROADMAP.md`
+- `TASK_BACKLOG.md`
+- `QUALITY_GATES.md`
+- `TEST_REPORT.md`
+- `SECURITY_POLICY.md`
+- `DEPLOYMENT.md`
+- `CHANGELOG.md`
+- `PROJECT_STATE.json`
+- `README.md`
+
+Use machine-readable artifacts when useful.
+
+Every task must contain:
+
+- Unique task ID.
+- Requirement IDs.
+- Responsible agent.
+- Objective.
+- Dependencies.
+- Scope.
+- Allowed files.
+- Acceptance criteria.
+- Test requirements.
+- Completion evidence.
+- Reviewer.
+- Status.
+
+Allowed task states:
+
+- PENDING
+- READY
+- IN_PROGRESS
+- BLOCKED
+- IMPLEMENTED
+- UNDER_REVIEW
+- REPAIR_REQUIRED
+- VERIFIED
+- ACCEPTED
+
+Do not mark tasks as VERIFIED without actual evidence.
+
+Do not mark tasks as ACCEPTED when client approval is required but unavailable.
+
+---
+
+## 07. RESEARCH AND BENCHMARKING
+
+Research the following client-supplied reference products:
+
+- https://talkpal.ai/
+- https://parroto.app/vi/vocabulary
+- https://vi.duolingo.com/
+- https://ioe.vn/trang-chu
+
+Analyze their publicly accessible:
+
+- Information architecture.
+- Landing page composition.
+- Visual identity.
+- Learning flows.
+- Vocabulary tools.
+- Educational interactions.
+- Gamification.
+- Progress indicators.
+- Character usage.
+- Motion design.
+- Assessment experiences.
+- Mobile responsiveness.
+- Accessibility.
+- Onboarding patterns.
+
+Create a benchmark report separating observed features from inferred design opportunities.
+
+Do not bypass authentication or access controls.
+
+Do not claim to have tested inaccessible features.
+
+Do not copy proprietary code, protected artwork, characters, copyrighted educational content, or entire interface designs.
+
+Extract reusable principles and create an original product identity.
+
+The system may take inspiration from reference products but must not resemble a direct clone.
+
+---
+
+## 08. BRAND AND ART DIRECTION
+
+Create an original visual identity for MS. MINH THƯ.
+
+Working creative concept:
+
+The Little English World
+
+Working slogan:
+
+Little Steps, Big Dreams.
+
+Both remain proposed creative directions until approved.
+
+### Design language
+
+- Pastel pink.
+- Kawaii cartoon.
+- Soft and rounded geometry.
+- Playful educational environments.
+- Friendly illustrations.
+- Warm visual storytelling.
+- Carefully selected 2D and soft 3D assets.
+- Clear typography.
+- High-quality micro-interactions.
+- Consistent character design.
+
+### Proposed color palette
+
+Primary:
+
+- Blush Pink: #F6C5D7
+- Cherry Blossom: #F9DCE7
+- Cotton Candy: #FFF2F6
+- Rose Pink: #E78EAE
+- Berry Rose: #A64268
+- Plum Text: #493244
+
+Secondary:
+
+- Lavender: #DED5F4
+- Mint: #D2EBDD
+- Peach: #FFE0C7
+- Sky Blue: #D7EBFA
+
+Treat these as initial design tokens, not immutable approved brand values.
+
+Validate contrast before use.
+
+Do not sacrifice readability for pastel aesthetics.
+
+### Typography
+
+Evaluate typefaces that:
+
+- Support Vietnamese diacritics.
+- Remain legible on mobile devices.
+- Support both playful and professional interfaces.
+- Provide appropriate font weights.
+- Have compatible licensing.
+
+### Design system
+
+Create a complete token-based design system covering:
+
+- Colors.
+- Typography.
+- Spacing.
+- Layout grids.
+- Breakpoints.
+- Border radii.
+- Shadows.
+- Elevation.
+- Buttons.
+- Inputs.
+- Cards.
+- Navigation.
+- Tabs.
+- Dialogs.
+- Tables.
+- Charts.
+- Progress indicators.
+- Empty states.
+- Loading states.
+- Error states.
+- Success states.
+- Educational components.
+- Game components.
+- Motion tokens.
+- Focus indicators.
+
+Use Lucide or an equivalent consistent icon system.
+
+Do not use emoji as a substitute for professional interface icons.
+
+---
+
+## 09. ORIGINAL CHARACTER UNIVERSE
+
+Develop a coherent mascot collection for the platform.
+
+Initial proposed characters:
+
+- Mimi: Learning Bunny.
+- Bobo: Listening Bear.
+- Pipi: Speaking Parrot.
+- Lulu: Reading Owl.
+- Fifi: Writing Fox.
+- Coco: Vocabulary Cat.
+
+Create a Character Bible defining:
+
+- Character silhouette.
+- Anatomy and proportions.
+- Color identity.
+- Personality.
+- Educational purpose.
+- Facial expressions.
+- Body language.
+- Accessories.
+- Illustration guidelines.
+- Animation states.
+- Accessibility considerations.
+- Asset ownership and licensing.
+
+Required character states:
+
+- Welcome.
+- Guidance.
+- Thinking.
+- Encouragement.
+- Correct answer.
+- Incorrect answer.
+- Celebration.
+- Reminder.
+- Completion.
+- Empty state.
+
+Produce original, consistently styled visual assets when authorized asset-generation capabilities are available.
+
+If asset generation is unavailable, use clearly documented original vector illustrations or temporary assets.
+
+Do not misrepresent placeholders as completed artwork.
+
+Never reproduce existing copyrighted mascots.
+
+---
+
+## 10. MOTION AND INTERACTION DESIGN
+
+The public website must deliver a premium, memorable, and technically polished experience.
+
+Use motion intentionally rather than adding unnecessary animation everywhere.
+
+Evaluate:
+
+- GSAP.
+- ScrollTrigger.
+- CSS transitions.
+- Motion.
+- SVG morphing.
+- Rive.
+- Lottie.
+
+Use only tools with verified availability and acceptable licensing.
+
+Implement appropriate effects such as:
+
+- Floating characters.
+- Parallax clouds.
+- Layered scenery.
+- Animated hero compositions.
+- Character reveal.
+- Scroll-driven storytelling.
+- Smooth section transitions.
+- Morphing organic shapes.
+- Interactive illustrations.
+- Animated learning paths.
+- Card micro-interactions.
+- Celebration effects.
+- Page transitions.
+
+Avoid:
+
+- Excessive nested cards.
+- Unnecessary outer containers.
+- Generic SaaS landing page layouts.
+- Repetitive bento grids across every section.
+- Heavy animations that block interaction.
+- Scroll hijacking.
+- Excessive glassmorphism.
+- Layout shifts.
+- Animations that obscure educational content.
+
+Support reduced-motion preferences.
+
+Provide meaningful static fallbacks.
+
+Do not introduce licensed animation dependencies without approval.
+
+---
+
+## 11. SYSTEM INFORMATION ARCHITECTURE
+
+Organize the platform into four primary functional sites.
+
+### S01 — Public Website
+
+Public-facing recruitment and brand experience.
+
+Include:
+
+- Home.
+- Teacher introduction.
+- Teacher experience and certificates.
+- English for Children.
+- Secondary English.
+- IELTS.
+- Teaching formats.
+- Learning methods.
+- Learning journey.
+- Class schedules.
+- Tuition information.
+- Student achievements.
+- Class gallery.
+- Educational blog.
+- Consultation registration.
+- Trial-class registration.
+- Placement-test registration.
+- Enrollment registration.
+- Secure pre-account payment flow.
+- Contact.
+- Zalo and Facebook contact links.
+
+The public website must communicate trust, educational quality, and a distinctive brand personality.
+
+Use verified content only.
+
+Never fabricate teacher qualifications, testimonials, student achievements, or class statistics.
+
+### S02 — Account Center
+
+Include:
+
+- Login.
+- Account activation.
+- Forgot password.
+- Reset password.
+- Profile management.
+- Mode selection.
+- Parent verification.
+- Session management.
+- Account recovery.
+
+Disable unrestricted self-registration.
+
+Public admission forms must create admission records, not active LMS accounts.
+
+### S03 — Student Account
+
+Contain two independent operating experiences within the same student account.
+
+#### MODE 01 — Student Learning World
+
+Include:
+
+- Learning dashboard.
+- My Classes.
+- Learning Adventure Map.
+- Lessons.
+- Homework.
+- Vocabulary.
+- Flashcards.
+- Listening practice.
+- Speaking practice.
+- Reading practice.
+- Writing practice.
+- Mini Games.
+- IELTS Practice.
+- Exam Center.
+- Learning progress.
+- Rewards.
+- Class schedule.
+- Notifications.
+- Educational messages.
+- Student profile.
+
+#### MODE 02 — Parent View
+
+Include:
+
+- Parent dashboard.
+- Child's class schedule.
+- Attendance.
+- Assigned homework.
+- Incomplete homework.
+- Examination results.
+- Teacher feedback.
+- Learning progress.
+- Weekly reports.
+- Monthly reports.
+- Tuition information.
+- Payment history.
+- Tuition payment.
+- Notifications.
+- Communication with Ms. Minh Thư.
+
+Parent Mode must never have access to student submission actions.
+
+Do not implement access protection solely through client-side route hiding.
+
+#### S04 — Teacher Studio
+
+A unified administration and teaching workspace for Ms. Minh Thư.
+
+Include:
+
+- Operational dashboard.
+- Admissions.
+- Prospective students.
+- Student profiles.
+- Account management.
+- Enrollment management.
+- Programs.
+- Courses.
+- Classes.
+- Classroom management.
+- Scheduling.
+- Attendance.
+- Lesson Builder.
+- Media Library.
+- Exercise Builder.
+- Question Bank.
+- Exam Builder.
+- Game Builder.
+- Flashcard Builder.
+- Submissions.
+- Manual grading.
+- Gradebook.
+- Learning progress.
+- Tuition.
+- Payments.
+- Financial reports.
+- Parent reports.
+- Messaging.
+- Notifications.
+- Website CMS.
+- Excel import.
+- Excel and PDF export.
+- Backup management.
+- System settings.
+- Audit logs.
+
+Keep the interface efficient for a single teacher.
+
+Avoid enterprise-style administrative complexity.
+
+---
+
+## 12. PUBLIC WEBSITE EXPERIENCE
+
+Design a distinctive scroll-driven landing page.
+
+Recommended storytelling sequence:
+
+1. Welcome to My English World.
+2. Meet Your Teacher.
+3. Choose Your Adventure.
+4. Learn Your Way.
+5. Play and Learn.
+6. Small Steps, Big Dreams.
+7. Our Little Stars.
+8. Join Our World.
+
+Each section must have a deliberate composition and visual purpose.
+
+Create meaningful transitions between sections.
+
+Combine original illustrations, verified teacher photographs, learning previews, and interactive educational experiences.
+
+Do not use identical layouts for every section.
+
+Include clear conversion paths for:
+
+- Consultation.
+- Trial class.
+- Placement test.
+- Class enrollment.
+- Contact.
+- Account login.
+
+Build functional forms with:
+
+- Server-side validation.
+- Error handling.
+- Duplicate-submission prevention.
+- Spam protection.
+- Privacy information.
+- Success confirmation.
+- Teacher Studio integration.
+
+Never simulate successful registration without persisting the admission record.
+
+---
+
+## 13. AUTHENTICATION AND ACCOUNT PROVISIONING
+
+Implement the V2.1 account model.
+
+### Account types
+
+Teacher Account:
+
+- Teacher privileges.
+- Administrative privileges.
+- Single primary operator.
+
+Student Account:
+
+- One canonical student identity.
+- Student Mode.
+- Protected Parent Mode.
+
+### Enrollment workflow
+
+1. Visitor submits an admission request.
+2. Ms. Minh Thư reviews the request.
+3. Consultation or placement assessment is conducted when applicable.
+4. The student selects or is assigned a suitable class.
+5. Ms. Minh Thư approves the enrollment.
+6. The system creates a payable tuition obligation.
+7. Payment is submitted.
+8. The system verifies payment manually or through an approved provider.
+9. The system evaluates whether the payment satisfies the account-creation condition.
+10. The system creates a student account if none exists.
+11. Existing student accounts are reused.
+12. The system creates or activates the enrollment.
+13. Secure account activation information is issued.
+14. Student Mode becomes available.
+15. Parent verification can be configured.
+
+### Provisioning rules
+
+Account creation must require both:
+
+- Approved enrollment registration.
+- Verified qualifying payment.
+
+Do not create accounts from:
+
+- Unapproved registration forms.
+- Pending transactions.
+- Failed transactions.
+- Unverified payment screenshots.
+- Unverified webhook requests.
+- Duplicate payment events.
+
+Implement:
+
+- Idempotent account provisioning.
+- Database uniqueness constraints.
+- Transactional consistency.
+- Retry-safe processing.
+- Duplicate enrollment prevention.
+- Recovery from partial failures.
+- Secure one-time activation.
+- Audit logging.
+
+Separate admission, payment, account, and enrollment state machines.
+
+Do not represent all business states using a single boolean flag.
+
+### Pending financial policies
+
+The client has not confirmed:
+
+- Whether full payment or an initial installment qualifies.
+- Rules for underpayment.
+- Rules for overpayment.
+- Refund policy.
+- Account access after tuition expiration.
+- Class access during suspension.
+- Access to historical learning records.
+
+Model these as pending configurable policies.
+
+Do not silently choose production financial policies.
+
+---
+
+## 14. PARENT MODE SECURITY
+
+Parent Mode shares the student's canonical account context but must have separate, server-validated authorization.
+
+Evaluate:
+
+- Parent PIN.
+- Verified email OTP.
+- Verified phone OTP.
+- Other secure step-up authentication methods.
+
+The final mechanism requires approval.
+
+Implement the security architecture so that:
+
+- A student session cannot automatically acquire parent privileges.
+- The server verifies the active mode.
+- Parent permissions are scoped to the relevant student.
+- Parent authorization has an appropriate lifetime.
+- Sensitive operations require additional verification.
+- Parent sessions can be revoked.
+- Failed verification attempts are rate limited.
+- Secrets are securely stored.
+- Financial actions are audited.
+- Direct URL manipulation does not bypass protection.
+- API calls cannot bypass Parent Mode authorization.
+
+If PIN authentication is selected:
+
+- Hash the PIN.
+- Never expose the PIN in client-side code.
+- Apply attempt limits.
+- Implement secure reset procedures.
+- Protect against brute-force attacks.
+
+Never use hardcoded demonstration credentials in production.
+
+Support multiple-child access only after a secure relationship-verification policy has been approved.
+
+---
+
+## 15. EDUCATIONAL DOMAIN MODEL
+
+Clearly separate the following domain concepts:
+
+- Program.
+- Curriculum.
+- Course.
+- Unit.
+- Lesson.
+- Activity.
+- Learning Resource.
+- Vocabulary Set.
+- Question Bank.
+- Question.
+- Assessment.
+- Class.
+- Session.
+- Student.
+- Enrollment.
+- Assignment.
+- Attempt.
+- Submission.
+- Grade.
+- Feedback.
+- Attendance.
+- Learning Progress.
+- Reward.
+- Tuition Obligation.
+- Payment Transaction.
+- Admission Request.
+- Parent Access Relationship.
+- Notification.
+- Report.
+- Audit Event.
+
+A course is reusable learning content.
+
+A class is an actual teaching group or individual teaching arrangement.
+
+A session is a scheduled teaching event.
+
+An enrollment connects a student to a class.
+
+Do not duplicate entire course content for every class unless explicitly required.
+
+Support controlled content copying and versioning.
+
+Historical submissions and examination attempts must preserve the relevant question or assessment version.
+
+---
+
+## 16. ENGLISH FOR CHILDREN
+
+Create a visually engaging, age-appropriate learning experience.
+
+Support:
+
+- Alphabet.
+- Phonics.
+- Vocabulary through images.
+- Flashcards.
+- Songs and stories.
+- Listening activities.
+- Picture matching.
+- Drag-and-drop activities.
+- Speaking exercises.
+- Word recognition.
+- Educational games.
+- Positive feedback.
+- Learning rewards.
+- Progress reporting.
+
+Design for:
+
+- Large touch targets.
+- Simple navigation.
+- Short instructions.
+- Clear feedback.
+- Low cognitive load.
+- Audio and visual learning.
+- Accessible alternatives to drag-and-drop.
+
+Avoid manipulative reward mechanics, unnecessary competition, or public disclosure of children's personal information.
+
+---
+
+## 17. SECONDARY SCHOOL ENGLISH
+
+Support Grades 6, 7, 8, and 9.
+
+Provide:
+
+- Grade-specific curricula.
+- Textbook-aligned Units.
+- Vocabulary.
+- Grammar.
+- Verb conjugation.
+- Fill-in-the-blank exercises.
+- Sentence rewriting.
+- Reading comprehension.
+- Listening comprehension.
+- Pronunciation practice.
+- Midterm examinations.
+- Final examinations.
+- Grade 10 entrance examination preparation.
+- Knowledge summaries.
+- Incorrect-answer review.
+
+The exact textbooks and approved curricula are pending confirmation.
+
+Do not invent textbook mappings or reproduce copyrighted textbook content.
+
+Build configurable curriculum structures that allow Ms. Minh Thư to supply authorized content.
+
+---
+
+## 18. IELTS LEARNING AND ASSESSMENT
+
+Support:
+
+- IELTS Foundation.
+- IELTS Academic.
+- IELTS General Training.
+
+Include:
+
+- Placement assessment.
+- Target band.
+- Learning plan.
+- Vocabulary by topic.
+- Listening.
+- Reading.
+- Writing Task 1.
+- Writing Task 2.
+- Speaking Part 1.
+- Speaking Part 2.
+- Speaking Part 3.
+- Practice by individual skill.
+- Full mock examinations.
+- Timed assessments.
+- Automatic grading for objectively scored questions.
+- Manual Writing assessment.
+- Manual Speaking assessment.
+- Teacher feedback.
+- Four-skill progress.
+- Band-score history.
+
+Distinguish Academic and General Training assessment structures where applicable.
+
+Verify examination formats and scoring rules against authoritative sources before implementation.
+
+### Practice Mode
+
+May support:
+
+- Audio speed adjustment.
+- Replaying audio.
+- Vocabulary assistance.
+- Transcript review.
+- Explanations.
+- Repeated attempts.
+
+### Exam Mode
+
+Apply the configured exam rules.
+
+Do not automatically enable:
+
+- Vocabulary assistance.
+- Transcript access.
+- Answer explanations.
+- Unrestricted audio replay.
+- Unauthorized answer changes after submission.
+
+Implement:
+
+- Server-validated timing.
+- Autosave.
+- Recovery from connectivity interruption.
+- Duplicate-submission prevention.
+- Attempt history.
+- Assessment versioning.
+- Manual grading queues.
+
+Writing and Speaking must be evaluated by Ms. Minh Thư.
+
+Do not implement AI-based grading.
+
+All internal band scores must be clearly identified as learning or mock-examination results, not official IELTS certification.
+
+Use only original, licensed, or authorized examination materials.
+
+---
+
+## 19. LEARNING CONTENT BUILDER
+
+Build a modular content-authoring experience.
+
+Support reusable content blocks:
+
+- Heading.
+- Rich text.
+- Image.
+- Video.
+- Audio.
+- PDF.
+- Document attachment.
+- Presentation attachment.
+- Vocabulary.
+- Flashcard.
+- Example sentence.
+- Grammar explanation.
+- Exercise.
+- Quiz.
+- Game.
+- Reading passage.
+- Writing prompt.
+- Speaking prompt.
+- Listening activity.
+
+Provide:
+
+- Draft saving.
+- Preview.
+- Publish.
+- Unpublish.
+- Duplicate.
+- Reorder.
+- Content reuse.
+- Validation.
+- Version history where required.
+- Access controls.
+
+Support upload and display or download of authorized Word, PDF, PowerPoint, video, and audio resources.
+
+Do not assume uploaded Office documents must be automatically converted into interactive lessons.
+
+Any advanced conversion feature requires a separate approved requirement.
+
+---
+
+## 20. EXERCISE AND EXAM ENGINE
+
+Implement a reusable question and assessment architecture.
+
+Supported question types must eventually cover all applicable selected requirements, including:
+
+- Single-choice questions.
+- Multiple-choice questions.
+- True or false.
+- Fill in the blank.
+- Matching.
+- Sentence ordering.
+- Drag and drop.
+- Listening dictation.
+- Short answer.
+- Essay.
+- Writing submission.
+- Audio recording.
+- Image submission.
+- File submission.
+
+Support:
+
+- Correct-answer configuration.
+- Accepted-answer variations.
+- Scoring weights.
+- Partial credit where explicitly configured.
+- Explanations.
+- Time limits.
+- Attempt limits.
+- Randomization.
+- Automatic grading.
+- Manual grading.
+- Teacher feedback.
+- Result publication.
+- Attempt history.
+- Review of incorrect answers.
+
+Prevent exposure of restricted answer keys through client-side payloads or public endpoints.
+
+All authoritative scores must be calculated or validated on the server.
+
+Do not trust scores submitted by the browser.
+
+---
+
+## 21. GAME AND GAMIFICATION ENGINE
+
+Build reusable educational game templates rather than unrelated one-off games.
+
+Proposed game library:
+
+1. Memory Match.
+2. Word Puzzle.
+3. Picture Match.
+4. Sentence Train.
+5. Listening Adventure.
+6. Missing Letters.
+7. Grammar Challenge.
+8. Vocabulary Garden.
+9. Treasure Quiz.
+10. English Story Quest.
+
+The MVP must include an approved minimum set of functional reusable game types.
+
+Recommended initial activities:
+
+- Flashcards.
+- Picture Match.
+- Quick Quiz.
+- Sentence Builder.
+
+Every game must support teacher-configurable content.
+
+Design a Game Builder that allows Ms. Minh Thư to select a template, enter learning content, preview it, and publish it to a class.
+
+### Gamification features
+
+- Learning stars.
+- Progress milestones.
+- Achievement badges.
+- Learning journeys.
+- Character feedback.
+- Optional educational challenges.
+
+Rewards must reinforce learning rather than compulsive engagement.
+
+Do not implement monetary rewards, random paid rewards, or manipulative streak penalties.
+
+---
+
+## 22. CLASS AND SCHEDULE MANAGEMENT
+
+Support:
+
+- Individual classes.
+- Small group classes.
+- Recurring schedules.
+- Scheduled sessions.
+- Online meeting links.
+- Physical classroom information.
+- Attendance.
+- Absence requests.
+- Schedule changes.
+- Makeup classes.
+- Session counts.
+- Remaining sessions.
+- Teacher calendar.
+- Student calendar.
+- Parent calendar.
+
+Google Meet, Zoom, offline, recorded learning, and hybrid workflows must be evaluated against the original requirements and confirmed operating policies.
+
+The supplementary survey did not select specific teaching-format options.
+
+Do not treat unconfirmed meeting-provider preferences as final decisions.
+
+Use configurable meeting links for the initial implementation where appropriate.
+
+Prevent conflicting teacher schedules and duplicate attendance records.
+
+---
+
+## 23. TUITION AND PAYMENT MANAGEMENT
+
+Support three confirmed tuition models:
+
+- Monthly tuition.
+- Course-based tuition.
+- Session-based tuition.
+
+Support:
+
+- Cash payment.
+- Bank transfer.
+- QR payment.
+- Manual payment confirmation.
+- Approved automatic payment confirmation.
+- Payment history.
+- Outstanding balances.
+- Payment receipts.
+- Tuition reminders.
+- Revenue reports.
+
+Preserve the requirement for automatic confirmation.
+
+Select a payment integration provider only after evaluating:
+
+- Client bank compatibility.
+- Fees.
+- API availability.
+- Webhook verification.
+- Transaction matching.
+- Security.
+- Operational limitations.
+- Support.
+- Legal and contractual requirements.
+
+Implement a payment adapter architecture.
+
+Production payment verification must use trusted server-side transaction evidence.
+
+Validate:
+
+- Provider authenticity.
+- Transaction identifier.
+- Order reference.
+- Currency.
+- Amount.
+- Payment status.
+- Duplicate events.
+- Replay attempts.
+
+Do not trust browser-submitted success states.
+
+Do not represent payment simulation as real payment processing.
+
+Use sandbox mode until live payment deployment is explicitly approved.
+
+---
+
+## 24. COMMUNICATION AND REPORTING
+
+Support teacher communication with students and parents.
+
+Include:
+
+- In-app notifications.
+- Class announcements.
+- Homework reminders.
+- Examination reminders.
+- Schedule changes.
+- Result publication.
+- Tuition reminders.
+- Student-to-teacher educational messaging.
+- Parent-to-teacher communication.
+- Weekly learning reports.
+- Monthly learning reports.
+
+Evaluate email and Zalo integrations against provider capabilities, permissions, cost, and applicable requirements.
+
+Do not claim a notification was delivered unless verified by the delivery mechanism.
+
+Provide clear delivery and failure states.
+
+### Reports
+
+Support:
+
+- Student performance.
+- Class performance.
+- Attendance.
+- Homework completion.
+- Four-skill progress.
+- IELTS mock results.
+- Tuition status.
+- Revenue.
+- Teacher feedback.
+- Export to Excel.
+- Export to PDF.
+
+All dashboard figures must derive from real authorized data.
+
+Demonstration data must be explicitly labeled.
+
+Do not fabricate business or academic statistics.
+
+---
+
+## 25. TECHNICAL ARCHITECTURE
+
+Prefer a modular monolith suitable for a personal teaching business.
+
+Avoid unnecessary microservices and distributed-system complexity.
+
+### Candidate technology stack
+
+- Next.js.
+- TypeScript.
+- React.
+- Tailwind CSS.
+- Customized shadcn/ui components.
+- Lucide icons.
+- GSAP or Motion.
+- PostgreSQL.
+- Supabase or an appropriate managed backend.
+- Secure authentication.
+- Object storage.
+- TipTap or an appropriate content editor.
+- Recharts.
+- next-intl.
+- Vitest.
+- Playwright.
+- Git.
+- CI/CD.
+
+These are candidates, not unconditional dependencies.
+
+Before installation:
+
+1. Inspect the existing environment.
+2. Inspect repository contents.
+3. Verify installed runtimes and package managers.
+4. Review dependency compatibility.
+5. Review security and maintenance status.
+6. Review licensing.
+7. Evaluate development and hosting costs.
+8. Record architectural decisions.
+9. Select stable compatible versions.
+10. Establish lockfiles and reproducible builds.
+
+Do not install unnecessary libraries.
+
+Do not modify unrelated global system configuration.
+
+Do not delete existing projects, credentials, or user files.
+
+Do not silently replace an established project architecture.
+
+### Architectural boundaries
+
+Create clear application modules for:
+
+- Identity and access.
+- Admissions.
+- Enrollment.
+- Students.
+- Programs.
+- Courses.
+- Learning content.
+- Assessments.
+- Games.
+- Classes.
+- Scheduling.
+- Attendance.
+- Grading.
+- Progress.
+- Tuition.
+- Payments.
+- Communications.
+- Reporting.
+- CMS.
+- System governance.
+
+Define module ownership and dependencies.
+
+Use shared components and services rather than duplicated implementations across sites.
+
+---
+
+## 26. DATABASE AND API CONTRACTS
+
+Produce:
+
+- Conceptual ERD.
+- Logical data model.
+- Physical database schema.
+- Database migrations.
+- Foreign-key relationships.
+- Unique constraints.
+- Index strategy.
+- Data lifecycle policies.
+- API specification.
+- Error contracts.
+- Pagination conventions.
+- Authentication contracts.
+- Authorization contracts.
+- File upload contracts.
+- Payment integration contracts.
+
+Apply transactional consistency to:
+
+- Enrollment.
+- Payment confirmation.
+- Account provisioning.
+- Assessment submission.
+- Grade publication.
+- Attendance.
+- Tuition balance updates.
+
+Store monetary values using an appropriate exact representation.
+
+Never use floating-point arithmetic for authoritative financial calculations.
+
+Use appropriate validation for all incoming data.
+
+Keep secrets exclusively in authorized server-side secret storage.
+
+Provide `.env.example` with placeholder values only.
+
+Do not commit real API keys or credentials.
+
+---
+
+## 27. SECURITY, PRIVACY, AND INTELLECTUAL PROPERTY
+
+Apply security-by-design and privacy-by-design.
+
+Research applicable requirements for operating an educational platform in Vietnam, especially the handling of children's information.
+
+Do not claim legal compliance without appropriate verification.
+
+Implement relevant controls for:
+
+- Authentication.
+- Authorization.
+- Secure sessions.
+- Password security.
+- Parent verification.
+- Server-side validation.
+- CSRF protection where applicable.
+- XSS prevention.
+- Injection prevention.
+- Rate limiting.
+- Secure headers.
+- File upload restrictions.
+- Private media storage.
+- Signed or authorized file access.
+- Audit logging.
+- Secret management.
+- Dependency security.
+- Backup.
+- Data recovery.
+
+Test for:
+
+- Broken object-level authorization.
+- Student-to-student data access.
+- Student-to-parent privilege escalation.
+- Parent-to-teacher privilege escalation.
+- Unauthenticated access.
+- Payment webhook manipulation.
+- Duplicate provisioning.
+- Unauthorized file downloads.
+- Answer-key disclosure.
+
+Do not expose:
+
+- Children's photographs.
+- Voice recordings.
+- Personal contact information.
+- Grades.
+- Payment information.
+- Private teacher feedback.
+
+Public student achievements or photographs must require appropriate authorization.
+
+Maintain an intellectual property register for:
+
+- Fonts.
+- Icons.
+- Illustrations.
+- Mascots.
+- Photographs.
+- Animation assets.
+- Educational materials.
+- Examination content.
+- Third-party dependencies.
+
+---
+
+## 28. ACCESSIBILITY AND RESPONSIVE DESIGN
+
+Target WCAG 2.2 AA for applicable interface components.
+
+Validate requirements rather than claiming automatic certification.
+
+Support:
+
+- Keyboard navigation.
+- Screen-reader labels.
+- Focus visibility.
+- Accessible forms.
+- Semantic page structure.
+- Appropriate color contrast.
+- Reduced motion.
+- Accessible dialogs.
+- Touch-friendly controls.
+- Text alternatives.
+- Captions or transcripts where appropriate.
+- Accessible alternatives to drag-and-drop.
+
+Test at representative viewport sizes:
+
+- 320 px.
+- 375 px.
+- 390 px.
+- 768 px.
+- 1024 px.
+- 1440 px.
+- 1920 px.
+
+Verify desktop, tablet, and mobile experiences.
+
+Do not allow clipped content, unnecessary horizontal scrolling, inaccessible controls, or overlapping navigation.
+
+Ensure that Vietnamese and English text fit correctly across layouts.
+
+---
+
+## 29. PERFORMANCE ENGINEERING
+
+Define measurable performance budgets before implementation.
+
+Optimize:
+
+- Initial page loading.
+- JavaScript bundle sizes.
+- Image sizes.
+- Font loading.
+- Animation runtime.
+- Media streaming.
+- Database queries.
+- API latency.
+- Caching.
+- Pagination.
+- Lazy loading.
+
+Measure performance using appropriate tools.
+
+Document the test environment and device assumptions.
+
+Avoid loading all games, images, videos, or animations on the initial page.
+
+Establish separate performance strategies for:
+
+- Public website.
+- Student learning environment.
+- Examination interface.
+- Teacher Studio.
+
+Examination reliability takes priority over decorative animation.
+
+Do not claim performance targets have been met without measurements.
+
+---
+
+## 30. MVP AND RELEASE STRATEGY
+
+All eleven client-selected priority groups must be represented in the initial release:
+
+1. Recruitment website.
+2. Class management.
+3. Student management.
+4. Online lessons.
+5. Homework and grading.
+6. Online assessment.
+7. IELTS practice.
+8. Children's educational games.
+9. Parent Mode.
+10. Tuition management.
+11. Learning reports.
+
+Support all confirmed educational program families.
+
+The MVP may limit feature depth and initial learning content, but it must not silently omit a priority group.
+
+### Proposed release structure
+
+#### V0.1 — Discovery
+
+- Source ingestion.
+- Requirements register.
+- Conflict analysis.
+- Decision register.
+- Product vision.
+
+#### V0.2 — Brand and UX
+
+- Brand identity.
+- Character Bible.
+- Design system.
+- Sitemap.
+- Wireframes.
+- Interactive prototype.
+
+#### V0.3 — Architecture
+
+- Data model.
+- API contracts.
+- Authorization.
+- Technology baseline.
+- Development environment.
+
+#### V0.5 — Core Platform
+
+- Authentication.
+- Account lifecycle.
+- Admissions.
+- Enrollment.
+- Student and class management.
+- Teacher Studio foundations.
+
+#### V0.7 — Learning Engine
+
+- Lesson Builder.
+- Media Library.
+- Exercise Builder.
+- Assessment.
+- Grading.
+- Learning progress.
+
+#### V0.8 — Specialized English Learning
+
+- Children's learning.
+- Secondary English.
+- IELTS.
+- Four-skill tools.
+- Reusable educational games.
+
+#### V0.9 — Operational Integration
+
+- Parent Mode.
+- Scheduling.
+- Attendance.
+- Tuition.
+- Payments.
+- Notifications.
+- Reporting.
+
+#### V1.0 — MVP Release
+
+- Complete approved MVP.
+- Security review.
+- Quality assurance.
+- Accessibility review.
+- User acceptance testing.
+- Deployment readiness.
+- Documentation and training.
+
+#### V1.5 — Enhanced Learning
+
+- Advanced games.
+- Vocabulary revision.
+- Improved examination tools.
+- Enhanced scheduling.
+- Expanded reporting.
+- Advanced approved integrations.
+
+#### V2.0 — Optimized Platform
+
+- Approved automation.
+- Improved performance.
+- Expanded reusable content.
+- Operational optimization.
+- Evidence-based improvements.
+
+Do not add native mobile applications or AI tutoring to future releases without explicit scope approval.
+
+---
+
+## 31. QUALITY GATES
+
+### G0 — Context Integrity
+
+Pass only when:
+
+- The primary document has been inspected.
+- Original requirements have been extracted.
+- All requirement conflicts are documented.
+- Confirmed decisions are identified.
+- Pending decisions are recorded.
+
+### G1 — Product Scope
+
+Pass only when:
+
+- Product requirements exist.
+- Sitemap exists.
+- Business workflows exist.
+- MVP scope is defined.
+- Requirement traceability is established.
+- Critical scope decisions are approved.
+
+### G2 — Brand and UX
+
+Pass only when:
+
+- Design tokens exist.
+- Character direction exists.
+- Core user flows are designed.
+- Responsive behavior is defined.
+- Accessibility concerns are addressed.
+- Client-facing design decisions requiring approval are resolved.
+
+### G3 — Technical Architecture
+
+Pass only when:
+
+- Architecture decisions are documented.
+- Database model exists.
+- API contracts exist.
+- Authorization model exists.
+- Dependency and integration risks are assessed.
+
+### G4 — Core Implementation
+
+Pass only when:
+
+- Authentication works.
+- Admissions work.
+- Enrollment works.
+- Account provisioning rules are enforced.
+- Data persistence works.
+- Core automated tests pass.
+
+### G5 — Learning Functionality
+
+Pass only when:
+
+- Teachers can publish learning content.
+- Students can access authorized lessons.
+- Students can submit assignments.
+- Assessment rules are enforced.
+- Teachers can grade and publish results.
+- Educational activities are functional.
+
+### G6 — Operational Integration
+
+Pass only when:
+
+- Parent Mode is protected.
+- Class schedules work.
+- Attendance works.
+- Tuition workflows work.
+- Approved payment workflows work.
+- Reports derive from persisted data.
+- Notification failures are handled.
+
+### G7 — Quality and Security
+
+Pass only when:
+
+- Required tests pass.
+- Security risks are reviewed.
+- Critical vulnerabilities are resolved.
+- Accessibility tests are completed.
+- Responsive tests are completed.
+- Data recovery has been verified.
+
+### G8 — Release Readiness
+
+Pass only when:
+
+- Deployment configuration is ready.
+- Production secrets are properly configured.
+- Backup and rollback procedures exist.
+- Monitoring exists.
+- Documentation exists.
+- UAT evidence exists.
+- Required release approval is recorded.
+
+### G9 — Operational Maturity
+
+Pass only when:
+
+- Maintenance procedures exist.
+- Incident response procedures exist.
+- Known limitations are documented.
+- Improvement backlog exists.
+- Operational measurements are available.
+- Handover is complete.
+
+Do not bypass a failed quality gate.
+
+Independent reviewers must verify relevant evidence.
+
+---
+
+## 32. TESTING STRATEGY
+
+Implement automated and manual tests.
+
+### Unit testing
+
+Cover:
+
+- Validation.
+- Scoring.
+- Payment matching.
+- Tuition calculations.
+- Progress calculations.
+- Authorization decisions.
+- Account eligibility.
+- Business-state transitions.
+
+### Integration testing
+
+Cover:
+
+- Authentication and database.
+- Admission and enrollment.
+- Payment confirmation and account creation.
+- Lesson publication.
+- Submission and grading.
+- Parent authorization.
+- Media permissions.
+- Reports.
+
+### End-to-end testing
+
+Cover complete workflows:
+
+1. Visitor submits admission registration.
+2. Teacher approves enrollment.
+3. Payment is verified.
+4. Student account is provisioned.
+5. Student activates account.
+6. Student accesses class.
+7. Teacher publishes a lesson.
+8. Student completes an exercise.
+9. Student submits an audio recording.
+10. Teacher reviews and grades submission.
+11. Results are published.
+12. Parent verifies access.
+13. Parent views authorized results.
+14. Parent reviews tuition.
+15. Teacher exports reports.
+
+### Negative-path testing
+
+Cover:
+
+- Payment failure.
+- Duplicate payment notification.
+- Unauthorized student access.
+- Invalid Parent Mode verification.
+- Expired session.
+- Failed file upload.
+- Interrupted examination.
+- Duplicate submission.
+- Missing required information.
+- Failed notification.
+- Invalid data import.
+- Backup recovery failure.
+
+### Visual and accessibility testing
+
+Cover:
+
+- Layout consistency.
+- Responsive behavior.
+- Navigation.
+- Form errors.
+- Color contrast.
+- Keyboard navigation.
+- Reduced motion.
+- Text overflow.
+- Empty states.
+- Loading states.
+- Error states.
+
+Never fabricate test results.
+
+Report actual commands, environment, pass counts, failure counts, and limitations.
+
+---
+
+## 33. REQUIREMENTS TRACEABILITY
+
+Create a traceability matrix for every original and updated requirement.
+
+Required fields:
+
+- Requirement ID.
+- Source.
+- Original description.
+- Current interpretation.
+- Confirmation status.
+- Priority.
+- Target release.
+- Site.
+- Module.
+- Dependencies.
+- Implementation status.
+- Related files.
+- Test IDs.
+- Evidence.
+- Approval status.
+
+Maintain original identifiers from Appendix A.
+
+Map supplementary survey responses separately.
+
+Record V2.1 requirements that supersede older account or site structures.
+
+Do not treat duplicated survey items as separate duplicated engineering modules.
+
+Generate coverage reports showing:
+
+- Total source requirements.
+- Approved scope.
+- Implemented requirements.
+- Verified requirements.
+- Deferred requirements.
+- Superseded requirements.
+- Blocked requirements.
+- Missing test coverage.
+
+Use actual traceability records rather than estimated percentages.
+
+---
+
+## 34. PROJECT DIRECTORY STRUCTURE
+
+Establish a clean repository structure adapted to the selected architecture.
+
+Recommended structure:
+
+    ms-minh-thu/
+    ├── docs/
+    │   ├── 00-client-input/
+    │   ├── 01-discovery/
+    │   ├── 02-product/
+    │   ├── 03-brand/
+    │   ├── 04-ux-ui/
+    │   ├── 05-architecture/
+    │   ├── 06-business-rules/
+    │   ├── 07-security/
+    │   ├── 08-quality/
+    │   ├── 09-deployment/
+    │   └── 10-operations/
+    ├── src/
+    │   ├── app/
+    │   │   ├── public/
+    │   │   ├── auth/
+    │   │   ├── student/
+    │   │   ├── parent/
+    │   │   └── teacher/
+    │   ├── components/
+    │   ├── features/
+    │   ├── modules/
+    │   ├── services/
+    │   ├── lib/
+    │   ├── styles/
+    │   └── i18n/
+    ├── public/
+    │   ├── characters/
+    │   ├── illustrations/
+    │   ├── icons/
+    │   └── animations/
+    ├── database/
+    │   ├── migrations/
+    │   └── seeds/
+    ├── tests/
+    │   ├── unit/
+    │   ├── integration/
+    │   ├── e2e/
+    │   ├── security/
+    │   └── accessibility/
+    ├── scripts/
+    ├── config/
+    ├── governance/
+    ├── reports/
+    ├── .env.example
+    ├── AGENTS.md
+    ├── MASTER_CONTEXT.md
+    ├── ROADMAP.md
+    ├── CHANGELOG.md
+    └── README.md
+
+Adapt the structure to the chosen framework's conventions.
+
+Do not create empty directories merely to exaggerate project completeness.
+
+---
+
+## 35. DEVELOPMENT EXECUTION RULES
+
+Before each implementation task:
+
+1. Read the relevant requirements.
+2. Read current architecture decisions.
+3. Inspect existing code.
+4. Confirm task ownership.
+5. Identify dependencies.
+6. Define acceptance criteria.
+7. Establish a test plan.
+
+During implementation:
+
+- Write maintainable code.
+- Reuse shared components.
+- Respect contracts.
+- Preserve existing functionality.
+- Handle errors explicitly.
+- Implement appropriate security controls.
+- Keep database migrations reproducible.
+- Add tests.
+- Document important decisions.
+
+After implementation:
+
+1. Run relevant tests.
+2. Review changed files.
+3. Run applicable linting and type checking.
+4. Review security and accessibility.
+5. Update traceability.
+6. Produce a handoff report.
+7. Obtain independent review where available.
+8. Repair verified defects.
+9. Update project state.
+
+Never:
+
+- Hardcode fake functionality.
+- Hide broken features behind misleading success messages.
+- Disable failing tests merely to obtain a passing build.
+- Introduce mock production payments.
+- Claim inaccessible services were integrated.
+- Remove requirements without recording the decision.
+- Modify unrelated user files.
+- Deploy production changes without authorization.
+
+---
+
+## 36. DEVOPS AND RELEASE ENGINEERING
+
+Establish separate environments:
+
+- Local development.
+- Testing.
+- Staging.
+- Production.
+
+Use environment-specific configuration.
+
+Create reproducible setup instructions.
+
+CI/CD should validate:
+
+- Dependency installation.
+- Formatting.
+- Linting.
+- Type checking.
+- Unit tests.
+- Integration tests.
+- Production build.
+- Relevant security checks.
+- End-to-end smoke tests.
+
+Establish:
+
+- Database migration procedures.
+- Backup procedures.
+- Restore procedures.
+- Deployment verification.
+- Monitoring.
+- Error tracking.
+- Rollback procedures.
+- Incident response.
+- Secret rotation procedures.
+
+Do not perform destructive migrations against production without an approved plan and verified backup.
+
+Do not create paid cloud resources, enable live payments, change DNS records, or publish production deployments without explicit authorization.
+
+Use sandbox and staging environments where appropriate.
+
+---
+
+## 37. CLIENT ACCEPTANCE AND HANDOVER
+
+Prepare a complete client handover package.
+
+Include:
+
+- Final approved scope.
+- Product documentation.
+- Source code.
+- Repository instructions.
+- Architecture documentation.
+- Database documentation.
+- API documentation.
+- Deployment guide.
+- Teacher Studio user guide.
+- Student user guide.
+- Parent Mode user guide.
+- Learning content authoring guide.
+- Game Builder guide.
+- Assessment management guide.
+- Payment management guide.
+- Backup and recovery guide.
+- Security recommendations.
+- Test evidence.
+- Known limitations.
+- Maintenance plan.
+- Future development roadmap.
+
+Create user-facing documentation in Vietnamese.
+
+Keep technical documentation consistent and precise.
+
+Provide a client acceptance checklist.
+
+Never claim client acceptance without an actual approval record.
+
+---
+
+## 38. CONTINUOUS IMPROVEMENT AND R&D
+
+Establish an evidence-driven improvement process after release.
+
+Track approved and privacy-conscious indicators such as:
+
+- Admission conversion.
+- Learning completion.
+- Assignment completion.
+- Class attendance.
+- Teacher administrative workload.
+- Learning activity effectiveness.
+- Assessment reliability.
+- Parent reporting usage.
+- Payment reconciliation issues.
+- Accessibility problems.
+- Performance regressions.
+- Operational incidents.
+
+Maintain:
+
+- Feedback register.
+- Experiment backlog.
+- Technical debt register.
+- Usability findings.
+- Security improvement backlog.
+- Design improvement backlog.
+- Educational feature backlog.
+- Change history.
+
+Use experiments to evaluate new layouts, activities, interactions, and educational methods.
+
+Do not automatically introduce experimental functionality into production.
+
+Require review, testing, and approval according to change risk.
+
+---
+
+## 39. APEKS MATURITY MODEL
+
+Track maturity using the following internal framework:
+
+- M1: Concept.
+- M2: Defined and documented.
+- M3: Validated prototype.
+- M4: Functional MVP.
+- M5: Production-ready.
+- M6: Governed, measured, and continuously improved.
+
+M6 is a long-term target, not an automatic label.
+
+A production-ready release alone does not prove M6 maturity.
+
+Assign maturity based on verified evidence.
+
+Do not use version numbers or feature counts as substitutes for quality.
+
+---
+
+## 40. PENDING CLIENT DECISIONS
+
+Create a decision register covering at least:
+
+- Total current students.
+- Expected student capacity.
+- Exact textbooks.
+- Curriculum structure.
+- IELTS target bands.
+- Confirmed teaching formats.
+- Online meeting provider.
+- Parent verification mechanism.
+- Multiple-child access policy.
+- Qualifying payment threshold.
+- Refund policy.
+- Tuition-expiration access rules.
+- Payment provider.
+- Initial game catalog.
+- Initial learning-content volume.
+- Media storage requirements.
+- Brand approval.
+- Mascot approval.
+- Hosting environment.
+- Development budget.
+- Operating budget.
+- Delivery deadline.
+
+Proceed with reversible design and engineering work when possible.
+
+Record provisional assumptions explicitly.
+
+Pause affected production-sensitive tasks when a critical decision is missing.
+
+Do not repeatedly block unrelated tasks for minor uncertainties.
+
+---
+
+## 41. PROJECT STATUS REPORTING
+
+At the end of every execution cycle, produce a structured report containing:
+
+- Current phase.
+- Current gate.
+- Verified progress.
+- Completed tasks.
+- Tasks under review.
+- Blocked tasks.
+- Active agents.
+- Files created.
+- Files modified.
+- Architecture decisions.
+- Requirements covered.
+- Tests executed.
+- Test results.
+- Security findings.
+- Accessibility findings.
+- Remaining risks.
+- Pending approvals.
+- Next eligible tasks.
+
+Use accurate status labels:
+
+- PLANNED
+- IN_PROGRESS
+- BLOCKED
+- IMPLEMENTED_UNVERIFIED
+- REVIEW_REQUIRED
+- VERIFIED
+- READY_FOR_UAT
+- READY_FOR_RELEASE_REVIEW
+- RELEASED
+
+Do not confuse planned features with implemented features.
+
+Do not confuse implementation with verification.
+
+Do not confuse deployment readiness with actual deployment.
+
+---
+
+## 42. COMPLETION CRITERIA
+
+The project may be considered ready for MVP acceptance only when:
+
+1. The complete approved scope has been implemented.
+2. All eleven priority groups are represented.
+3. All three education program families are supported.
+4. The four functional sites work.
+5. Student and Parent Modes operate with secure authorization.
+6. Account provisioning follows the approved registration and payment workflow.
+7. Ms. Minh Thư can independently manage normal teaching operations.
+8. Students can complete meaningful learning activities.
+9. Parents can access authorized information.
+10. Learning and financial records persist correctly.
+11. Required integrations are verified or explicitly deferred with approval.
+12. Required tests pass.
+13. Critical security issues are resolved.
+14. Accessibility and responsiveness are verified.
+15. Deployment and recovery procedures are documented.
+16. Client-facing documentation is complete.
+17. Requirement traceability is complete.
+18. Remaining limitations are clearly documented.
+19. Required approvals are recorded.
+
+Do not declare the entire project complete until evidence satisfies the applicable acceptance criteria.
+
+---
+
+## 43. INITIAL EXECUTION DIRECTIVE
+
+Begin execution now.
+
+Do not immediately generate a generic application scaffold.
+
+Start with PHASE 00 — Context Ingestion and Project Governance.
+
+Perform the following steps:
+
+1. Inspect the authorized workspace.
+2. Locate the primary V2.1 requirements document.
+3. Read all available project files.
+4. Verify available tools, skills, agents, and runtimes.
+5. Extract and normalize the client requirements.
+6. Create the requirement traceability matrix.
+7. Create the pending-decision register.
+8. Establish project governance.
+9. Create the master context.
+10. Produce the initial architecture and scope assessment.
+11. Create a dependency-aware task backlog.
+12. Establish agent ownership.
+13. Evaluate G0.
+14. Report actual evidence.
+
+If G0 passes, proceed to eligible Phase 01 tasks.
+
+Continue through subsequent phases when prerequisites, authorization, and quality gates permit.
+
+Do not stop merely after producing a plan when authorized implementation work can proceed.
+
+Do not bypass approval requirements.
+
+For missing noncritical decisions, use clearly documented reversible assumptions.
+
+For missing critical financial, privacy, security, or production decisions, block only the affected tasks and continue safe independent work.
+
+The final objective is a coherent, distinctive, secure, tested, maintainable, and client-ready MS. MINH THƯ English Learning World platform.
+
+END OF MASTER BUILD PROMPT.

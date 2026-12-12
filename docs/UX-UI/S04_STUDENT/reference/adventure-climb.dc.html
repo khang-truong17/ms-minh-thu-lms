@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hành trình leo núi – lộ trình học</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFDFB}
+a{color:#A64268}a:hover{color:#8A2E52}
+.stn{transition:transform 250ms cubic-bezier(0.34,1.56,0.64,1)}
+.stn:hover{transform:scale(1.06)}
+button:focus-visible,a:focus-visible{outline:3px solid #8A2E52;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.stn{transition:none}.stn:hover{transform:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FFFDFB; color: #493244; font-family: 'Be Vietnam Pro', system-ui, sans-serif; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 14px clamp(16px, 4vw, 40px); background: #FFFFFF; border-bottom: 1px solid #F6C5D7">
+  <div style="font-family: Nunito, sans-serif; font-weight: 800; font-size: 18px; color: #8A2E52">MS. MINH THƯ</div>
+  <nav aria-label="Student Mode" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto">
+    <a href="#" style="padding: 10px 14px; border-radius: 9999px; text-decoration: none; color: #6D5267; font-weight: 500; font-size: 15px">Tổng quan</a>
+    <a href="#" aria-current="page" style="padding: 10px 14px; border-radius: 9999px; text-decoration: none; background: #F9DCE7; color: #8A2E52; font-weight: 700; font-size: 15px">Hành trình</a>
+    <a href="#" style="padding: 10px 14px; border-radius: 9999px; text-decoration: none; color: #6D5267; font-weight: 500; font-size: 15px">Bài tập</a>
+    <a href="#" style="padding: 10px 14px; border-radius: 9999px; text-decoration: none; color: #6D5267; font-weight: 500; font-size: 15px">Tin nhắn</a>
+  </nav>
+  <span style="font-size: 12px; font-weight: 600; color: #7A3E00; background: #FFF3E0; border: 1px solid #B25E09; border-radius: 9999px; padding: 4px 10px">Dữ liệu mẫu</span>
+  <div style="display: flex; align-items: center; gap: 10px">
+    <div aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9999px; background: #DED5F4; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #493244">A</div>
+    <span style="font-weight: 600; font-size: 15px">Minh An</span>
+  </div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 40px; box-sizing: border-box">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px">
+    <div>
+      <p style="margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #A64268">Tiếng Anh 6 · Lớp Thứ Ba – Thứ Sáu</p>
+      <h1 style="margin: 0; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 40px); line-height: 1.15">Hành trình leo lên đỉnh</h1>
+    </div>
+    <p style="margin: 0; font-size: 15px; color: #6D5267; max-width: 420px">Mỗi trạm là một Unit. Học xong các hoạt động của trạm là leo tiếp được. Trên đỉnh là bài kiểm tra cuối kỳ.</p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <section aria-label="Bản đồ hành trình" style="flex: 999 1 560px; min-width: 0; position: relative; height: 700px; border-radius: 32px; overflow: hidden; background: #D7EBFA; border: 1px solid #C9DDF0">
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%">
+        <ellipse cx="16" cy="14" rx="9" ry="3.2" fill="#FFFFFF" opacity="0.9"></ellipse>
+        <ellipse cx="22" cy="12" rx="6" ry="2.6" fill="#FFFFFF" opacity="0.9"></ellipse>
+        <ellipse cx="84" cy="20" rx="8" ry="2.8" fill="#FFFFFF" opacity="0.9"></ellipse>
+        <polygon points="0,100 0,62 14,48 28,58 40,44 52,54 66,36 82,50 100,40 100,100" fill="#DED5F4"></polygon>
+        <polygon points="0,100 6,78 20,62 33,36 50,3 64,24 78,44 92,64 100,74 100,100" fill="#F6C5D7"></polygon>
+        <polygon points="40,20 50,3 60,18 56,16 52,21 47,16 44,21" fill="#FFFFFF"></polygon>
+        <polygon points="0,100 0,90 18,84 40,90 62,85 84,90 100,86 100,100" fill="#D2EBDD"></polygon>
+        <polyline points="18,88 42,80 68,72 50,62" fill="none" stroke="#A64268" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+        <polyline points="50,62 26,52 44,40 66,31 48,20 50,7" fill="none" stroke="#8A6B80" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline>
+      </svg>
+
+      <sc-for list="{{stations}}" as="s" hint-placeholder-count="9">
+        <div style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; display: flex; align-items: center; gap: 8px; flex-direction: {{s.dir}}; transform: translate({{s.tx}}, -50%)">
+          <button type="button" class="stn" onClick="{{s.pick}}" aria-label="{{s.aria}}" aria-pressed="{{s.selected}}" style="width: 56px; height: 56px; flex: none; border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: Nunito, sans-serif; font-weight: 800; font-size: 20px; padding: 0; background: {{s.bg}}; color: {{s.fg}}; border: 3px solid {{s.bd}}; box-shadow: {{s.shadow}}; outline: {{s.ring}}; outline-offset: 3px">
+            <sc-if value="{{s.isDone}}" hint-placeholder-val="{{false}}">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </sc-if>
+            <sc-if value="{{s.isFlag}}" hint-placeholder-val="{{false}}">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"></path><path d="M6 4h11l-2.5 4L17 12H6"></path></svg>
+            </sc-if>
+            <sc-if value="{{s.isCamp}}" hint-placeholder-val="{{false}}">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L12 5l9 15z"></path><path d="M12 20v-6"></path></svg>
+            </sc-if>
+            <sc-if value="{{s.isNumber}}" hint-placeholder-val="{{true}}">
+              <span>{{s.no}}</span>
+            </sc-if>
+          </button>
+          <span style="background: #FFFFFF; border-radius: 9999px; padding: 5px 10px; font-size: 13px; font-weight: {{s.fw}}; color: #493244; white-space: nowrap; border: 1px solid {{s.lbd}}">{{s.short}}</span>
+        </div>
+      </sc-for>
+
+      <div style="position: absolute; left: 50%; top: 62%; transform: translate(36px, -112px); display: flex; align-items: flex-end; gap: 6px; pointer-events: none">
+        <img src="./mimi-draft.svg" alt="" style="width: 64px; height: 64px; border-radius: 16px">
+        <span style="background: #FFFFFF; border: 1px solid #947489; border-radius: 14px; padding: 6px 10px; font-size: 13px; font-weight: 600; max-width: 150px; line-height: 1.35">Em đang ở đây! Còn 3 hoạt động.</span>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <section aria-live="polite" style="background: #FFFFFF; border: 1px solid #F6C5D7; border-radius: 24px; padding: 22px">
+        <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: {{panel.eyebrowColor}}">{{panel.eyebrow}}</p>
+        <h2 style="margin: 0 0 4px; font-family: Nunito, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.25">{{panel.title}}</h2>
+        <p style="margin: 0 0 14px; font-size: 14px; color: #6D5267">{{panel.sub}}</p>
+        <sc-if value="{{panel.hasDate}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px">
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #493244">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+              {{panel.date}}
+            </span>
+            <span style="font-size: 13px; font-weight: 700; color: #7A3E00; background: #FFE0C7; border-radius: 9999px; padding: 4px 10px">{{panel.countdown}}</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{panel.hasCond}}" hint-placeholder-val="{{false}}">
+          <p style="display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border-radius: 12px; border: 1px dashed #947489; font-size: 14px; color: #493244">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            <span><strong>Điều kiện mở:</strong> {{panel.cond}}</span>
+          </p>
+        </sc-if>
+        <ul style="list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{panel.acts}}" as="a" hint-placeholder-count="4">
+            <li style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: {{a.bg}}">
+              <span style="font-size: 15px; font-weight: 500">{{a.name}}</span>
+              <span style="font-size: 13px; font-weight: 700; color: {{a.color}}; white-space: nowrap">{{a.state}}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <sc-if value="{{panel.hasCta}}" hint-placeholder-val="{{true}}">
+          <a href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 9999px; background: #A64268; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 0 20px">{{panel.cta}}</a>
+          <a href="#" style="display: block; margin-top: 10px; text-align: center; font-size: 14px; font-weight: 600; padding: 8px">Xem lịch học và lịch kiểm tra</a>
+        </sc-if>
+        <sc-if value="{{panel.noCta}}" hint-placeholder-val="{{false}}">
+          <p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #FFF2F6; font-size: 14px; color: #6D5267">{{panel.note}}</p>
+        </sc-if>
+      </section>
+
+      <section aria-label="Tiến độ và kết quả" style="background: #FFFFFF; border: 1px solid #F6C5D7; border-radius: 24px; padding: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="grid-column: 1 / -1">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2 style="margin: 0; font-size: 15px; font-weight: 700">Tiến độ</h2>
+            <span style="font-size: 14px; color: #6D5267">14/30 hoạt động</span>
+          </div>
+          <div role="progressbar" aria-label="Tiến độ khóa học" aria-valuenow="47" aria-valuemin="0" aria-valuemax="100" style="margin-top: 8px; height: 14px; border-radius: 9999px; background: #F9DCE7; overflow: hidden">
+            <div style="width: 47%; height: 100%; background: #A64268; border-radius: 9999px"></div>
+          </div>
+          <p style="margin: 6px 0 0; font-size: 13px; color: #6D5267">Đã leo 47% đường lên đỉnh</p>
+        </div>
+        <div style="background: #E6F4EC; border-radius: 16px; padding: 14px">
+          <p style="margin: 0; font-size: 13px; color: #1B5E3A; font-weight: 600">Kết quả</p>
+          <p style="margin: 4px 0 0; font-family: Nunito, sans-serif; font-weight: 800; font-size: 28px; color: #1B5E3A">8,2<span style="font-size: 15px; font-weight: 700">/10</span></p>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #1B5E3A">3 bài đã có điểm</p>
+        </div>
+        <div style="background: #FFE0C7; border-radius: 16px; padding: 14px">
+          <p style="margin: 0; font-size: 13px; color: #7A3E00; font-weight: 600">Sao thu được</p>
+          <p style="margin: 4px 0 0; font-family: Nunito, sans-serif; font-weight: 800; font-size: 28px; color: #7A3E00">8<span style="font-size: 15px; font-weight: 700">/9</span></p>
+          <p style="margin: 2px 0 0; font-size: 12px; color: #7A3E00">ở 3 trạm đã qua</p>
+        </div>
+      </section>
+
+      <section aria-label="Góc tự luyện" style="background: #EFEAFB; border: 1px solid #DED5F4; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #FFFFFF; color: #5B4A8A; display: flex; align-items: center; justify-content: center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"></path><path d="M9 7h6M9 11h4"></path></svg>
+          </div>
+          <div>
+            <h2 style="margin: 0; font-size: 16px; font-weight: 700">Góc tự luyện đang mở</h2>
+            <p style="margin: 2px 0 0; font-size: 13px; color: #5B4A8A">Luyện thêm Unit 1–3, không giới hạn lượt</p>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #6D5267">Bài tự luyện không tính vào Tiến độ hay Kết quả. Em luyện bao nhiêu tùy thích.</p>
+        <a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 9999px; background: #FFFFFF; border: 2px solid #5B4A8A; color: #5B4A8A; text-decoration: none; font-weight: 700; font-size: 15px">Vào tự luyện</a>
+      </section>
+    </aside>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { picked: 4 }; }
+  renderVals() {
+    const S = [
+      { no: 1, x: 18, y: 88, short: 'Unit 1 · School life', kind: 'done', stars: 3 },
+      { no: 2, x: 42, y: 80, short: 'Unit 2 · My home', kind: 'done', stars: 2 },
+      { no: 3, x: 68, y: 72, short: 'Unit 3 · Friends', kind: 'done', stars: 3 },
+      { no: 4, x: 50, y: 62, short: 'Unit 4 · My town', kind: 'current' },
+      { no: 5, x: 26, y: 52, short: 'Giữa kỳ · 18/12', kind: 'camp', date: [2026, 12, 18] },
+      { no: 6, x: 44, y: 40, short: 'Unit 5 · Nature', kind: 'next' },
+      { no: 7, x: 66, y: 31, short: 'Unit 6 · Festivals', kind: 'next' },
+      { no: 8, x: 48, y: 20, short: 'Unit 7 · Media', kind: 'next' },
+      { no: 9, x: 50, y: 7, short: 'Đỉnh · Cuối kỳ 15/01', kind: 'summit', date: [2027, 1, 15] },
+    ];
+    const unitActs = ['Từ vựng', 'Nghe', 'Đọc', 'Viết'];
+    const ok = { bg: '#E6F4EC', color: '#1B5E3A' }, doing = { bg: '#FFF2F6', color: '#8A2E52' }, todo = { bg: '#FFFDFB', color: '#6D5267' };
+    const picked = this.state.picked;
+    // sample data: "today" is fixed so the countdown stays the same in every preview
+    const today = Date.UTC(2026, 11, 8);
+    const dateOf = (d) => ({ date: 'Thứ Sáu, ' + String(d[2]).padStart(2, '0') + '/' + String(d[1]).padStart(2, '0') + '/' + d[0], countdown: 'Còn ' + Math.round((Date.UTC(d[0], d[1] - 1, d[2]) - today) / 86400000) + ' ngày' });
+    const stations = S.map((s) => {
+      const sel = s.no === picked;
+      const right = s.x < 50;
+      const look = s.kind === 'done' ? ['#E6F4EC', '#1B5E3A', '#2E7D52', 'none']
+        : s.kind === 'current' ? ['#A64268', '#FFFFFF', '#FFFFFF', '0 0 0 4px #A64268']
+        : s.kind === 'summit' ? ['#FFE0C7', '#7A3E00', '#B25E09', 'none']
+        : ['#FFFFFF', '#6D5267', '#947489', 'none'];
+      return {
+        ...s,
+        selected: sel ? 'true' : 'false',
+        isDone: s.kind === 'done', isFlag: s.kind === 'summit', isCamp: s.kind === 'camp',
+        isNumber: s.kind === 'current' || s.kind === 'next',
+        aria: 'Trạm ' + s.no + ': ' + s.short + (s.kind === 'done' ? ', đã qua' : s.kind === 'current' ? ', đang leo' : ', sắp tới'),
+        dir: right ? 'row' : 'row-reverse',
+        tx: right ? '-28px' : 'calc(-100% + 28px)',
+        bg: look[0], fg: look[1], bd: look[2], shadow: look[3],
+        ring: sel && s.kind !== 'current' ? '4px solid #8A2E52' : '0 solid transparent',
+        fw: sel ? '700' : '600',
+        lbd: sel ? '#8A2E52' : '#F6C5D7',
+        pick: () => this.setState({ picked: s.no }),
+      };
+    });
+    const s = S[picked - 1];
+    let panel;
+    if (s.kind === 'done') {
+      panel = { eyebrow: 'Trạm ' + s.no + ' · Đã qua', eyebrowColor: '#1B5E3A', title: s.short, sub: 'Em đã nhận ' + s.stars + '/3 sao ở trạm này.',
+        acts: unitActs.map((n) => ({ name: n, state: 'Xong', ...ok })), cta: 'Ôn lại trạm này' };
+    } else if (s.kind === 'current') {
+      panel = { eyebrow: 'Trạm 4 · Đang leo', eyebrowColor: '#A64268', title: s.short, sub: 'Xong 2/5 hoạt động. Cố lên, sắp tới trạm nghỉ rồi!',
+        acts: [{ name: 'Từ vựng', state: 'Xong', ...ok }, { name: 'Nghe', state: 'Xong', ...ok }, { name: 'Đọc', state: 'Đang làm', ...doing }, { name: 'Viết', state: 'Chưa làm', ...todo }, { name: 'Bài tập về nhà', state: 'Hạn Thứ Sáu', ...todo }],
+        cta: 'Tiếp tục: Đọc' };
+    } else if (s.kind === 'camp') {
+      panel = { eyebrow: 'Trạm 5 · Trạm nghỉ', eyebrowColor: '#6D5267', title: 'Bài kiểm tra giữa kỳ', sub: 'Ôn lại Unit 1–4 rồi làm bài kiểm tra.',
+        acts: [{ name: 'Ôn tập Unit 1–4', state: 'Sắp tới', ...todo }, { name: 'Bài kiểm tra giữa kỳ', state: 'Sắp tới', ...todo }],
+        cond: 'Xong cả 5 hoạt động của Trạm 4', ...dateOf(s.date),
+        note: 'Bài kiểm tra mở đúng ngày. Em ôn trước ở Góc tự luyện nhé.' };
+    } else if (s.kind === 'summit') {
+      panel = { eyebrow: 'Đỉnh núi', eyebrowColor: '#7A3E00', title: 'Bài kiểm tra cuối kỳ', sub: 'Trạm cuối của khóa học.',
+        acts: [{ name: 'Ôn tập toàn khóa', state: 'Sắp tới', ...todo }, { name: 'Bài kiểm tra cuối kỳ', state: 'Sắp tới', ...todo }],
+        cond: 'Qua Trạm nghỉ và xong Unit 5–7', ...dateOf(s.date),
+        note: 'Leo hết các trạm phía dưới là tới đỉnh.' };
+    } else {
+      panel = { eyebrow: 'Trạm ' + s.no + ' · Sắp tới', eyebrowColor: '#6D5267', title: s.short, sub: '4 hoạt động đang chờ em.',
+        acts: unitActs.map((n) => ({ name: n, state: 'Sắp tới', ...todo })), cond: 'Xong ' + (s.no === 6 ? 'bài kiểm tra giữa kỳ (Trạm 5)' : 'Trạm ' + (s.no - 1)),
+        note: 'Trạm sẽ tự mở khi em đạt điều kiện.' };
+    }
+    panel.hasCta = !!panel.cta; panel.noCta = !panel.cta; panel.hasCond = !!panel.cond; panel.hasDate = !!panel.date;
+    return { stations, panel };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Apply is-running only after an explicit user action; SVG artwork stays static. */
+.asset-motion .motion-mascot {
+  transform-origin: center bottom;
+}
+.asset-motion.is-running .motion-mascot {
+  animation: asset-hop 1200ms ease-in-out 1 both;
+}
+.asset-motion.motion-wave.is-running [data-part="arm-right"] {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: asset-wave 1200ms ease-in-out 1 both;
+}
+.asset-motion.is-running [data-fx-piece] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: asset-pop 900ms ease-out 1 both;
+}
+.asset-motion.is-running [data-fx-piece]:nth-child(3n) { animation-delay: 100ms; }
+.asset-motion.is-running [data-fx-piece]:nth-child(3n + 1) { animation-delay: 200ms; }
+.asset-motion.motion-float.is-running [data-fx-piece] {
+  animation-name: asset-float;
+}
+.asset-motion.is-paused *, .asset-motion.is-paused {
+  animation-play-state: paused !important;
+}
+@keyframes asset-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-10px) rotate(-2deg); }
+  55% { transform: translateY(0) rotate(2deg); }
+  75% { transform: translateY(-5px) rotate(0); }
+}
+@keyframes asset-wave {
+  0%, 100% { transform: rotate(0); }
+  25%, 65% { transform: rotate(-12deg); }
+  45%, 85% { transform: rotate(8deg); }
+}
+@keyframes asset-pop {
+  0% { opacity: 0; scale: .5; }
+  45% { opacity: 1; scale: 1.08; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes asset-float {
+  0% { opacity: 0; translate: 0 10px; }
+  45% { opacity: 1; }
+  100% { opacity: 1; translate: 0 -8px; }
+}
+.asset-motion[data-reduced-motion="true"] * {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asset-motion * { animation: none !important; }
+}

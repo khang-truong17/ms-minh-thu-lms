@@ -1,0 +1,784 @@
+{
+  "status": "DRAFT_PENDING_REVIEW",
+  "tiers": [
+    {
+      "id": "bronze",
+      "rank": 1,
+      "label": "Đồng"
+    },
+    {
+      "id": "silver",
+      "rank": 2,
+      "label": "Bạc"
+    },
+    {
+      "id": "gold",
+      "rank": 3,
+      "label": "Vàng"
+    }
+  ],
+  "badges": [
+    {
+      "id": "collector",
+      "title": "Nhà sưu tập từ"
+    },
+    {
+      "id": "retry",
+      "title": "Không ngại thử lại"
+    },
+    {
+      "id": "homework",
+      "title": "Chăm chỉ ở nhà"
+    },
+    {
+      "id": "voice",
+      "title": "Giọng đọc tự tin"
+    },
+    {
+      "id": "steady",
+      "title": "Bền bỉ học tập"
+    },
+    {
+      "id": "curious",
+      "title": "Người hỏi hay"
+    },
+    {
+      "id": "listener",
+      "title": "Đôi tai chăm chú"
+    },
+    {
+      "id": "reader",
+      "title": "Bạn nhỏ mê đọc"
+    },
+    {
+      "id": "writer",
+      "title": "Cây bút chăm chỉ"
+    },
+    {
+      "id": "storyteller",
+      "title": "Người kể chuyện"
+    },
+    {
+      "id": "spelling",
+      "title": "Ghép từ khéo léo"
+    },
+    {
+      "id": "grammar",
+      "title": "Mảnh ghép câu hay"
+    },
+    {
+      "id": "pronunciation",
+      "title": "Phát âm rõ ràng"
+    },
+    {
+      "id": "explorer",
+      "title": "Nhà khám phá"
+    },
+    {
+      "id": "focus",
+      "title": "Tập trung từng bước"
+    },
+    {
+      "id": "planner",
+      "title": "Kế hoạch nhỏ mỗi ngày"
+    },
+    {
+      "id": "prepared",
+      "title": "Sẵn sàng đến lớp"
+    },
+    {
+      "id": "reviewer",
+      "title": "Ôn tập vững vàng"
+    },
+    {
+      "id": "improver",
+      "title": "Tiến bộ từng ngày"
+    },
+    {
+      "id": "brave",
+      "title": "Dũng cảm thử sức"
+    },
+    {
+      "id": "helper",
+      "title": "Sẵn lòng giúp bạn"
+    },
+    {
+      "id": "teammate",
+      "title": "Bạn đồng hành"
+    },
+    {
+      "id": "creative",
+      "title": "Ý tưởng sắc màu"
+    },
+    {
+      "id": "problem-solver",
+      "title": "Mở khóa bài khó"
+    },
+    {
+      "id": "finisher",
+      "title": "Về đích vui vẻ"
+    },
+    {
+      "id": "pathfinder",
+      "title": "Tìm đường học mới"
+    },
+    {
+      "id": "bright-start",
+      "title": "Khởi đầu rạng rỡ"
+    },
+    {
+      "id": "patient",
+      "title": "Kiên nhẫn luyện tập"
+    },
+    {
+      "id": "mindful",
+      "title": "Bình tĩnh tự tin"
+    },
+    {
+      "id": "dreamer",
+      "title": "Ước mơ bay xa"
+    }
+  ],
+  "assets": [
+    {
+      "file": "collector-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "collector",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "collector-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "collector",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "collector-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "collector",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "retry-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "retry",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "retry-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "retry",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "retry-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "retry",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "homework-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "homework",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "homework-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "homework",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "homework-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "homework",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "voice-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "voice",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "voice-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "voice",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "voice-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "voice",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "steady-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "steady",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "steady-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "steady",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "steady-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "steady",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "curious-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "curious",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "curious-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "curious",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "curious-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "curious",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "listener-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "listener",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "listener-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "listener",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "listener-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "listener",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "reader-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "reader",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "reader-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "reader",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "reader-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "reader",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "writer-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "writer",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "writer-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "writer",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "writer-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "writer",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "storyteller-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "storyteller",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "storyteller-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "storyteller",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "storyteller-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "storyteller",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "spelling-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "spelling",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "spelling-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "spelling",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "spelling-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "spelling",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "grammar-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "grammar",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "grammar-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "grammar",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "grammar-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "grammar",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "pronunciation-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "pronunciation",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "pronunciation-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "pronunciation",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "pronunciation-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "pronunciation",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "explorer-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "explorer",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "explorer-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "explorer",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "explorer-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "explorer",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "focus-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "focus",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "focus-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "focus",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "focus-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "focus",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "planner-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "planner",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "planner-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "planner",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "planner-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "planner",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "prepared-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "prepared",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "prepared-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "prepared",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "prepared-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "prepared",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "reviewer-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "reviewer",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "reviewer-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "reviewer",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "reviewer-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "reviewer",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "improver-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "improver",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "improver-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "improver",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "improver-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "improver",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "brave-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "brave",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "brave-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "brave",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "brave-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "brave",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "helper-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "helper",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "helper-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "helper",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "helper-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "helper",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "teammate-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "teammate",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "teammate-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "teammate",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "teammate-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "teammate",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "creative-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "creative",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "creative-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "creative",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "creative-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "creative",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "problem-solver-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "problem-solver",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "problem-solver-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "problem-solver",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "problem-solver-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "problem-solver",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "finisher-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "finisher",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "finisher-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "finisher",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "finisher-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "finisher",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "pathfinder-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "pathfinder",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "pathfinder-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "pathfinder",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "pathfinder-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "pathfinder",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "bright-start-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "bright-start",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "bright-start-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "bright-start",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "bright-start-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "bright-start",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "patient-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "patient",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "patient-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "patient",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "patient-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "patient",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "mindful-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "mindful",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "mindful-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "mindful",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "mindful-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "mindful",
+      "tier": "gold",
+      "rank": 3
+    },
+    {
+      "file": "dreamer-bronze.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "dreamer",
+      "tier": "bronze",
+      "rank": 1
+    },
+    {
+      "file": "dreamer-silver.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "dreamer",
+      "tier": "silver",
+      "rank": 2
+    },
+    {
+      "file": "dreamer-gold.svg",
+      "viewBox": "0 0 120 140",
+      "badgeId": "dreamer",
+      "tier": "gold",
+      "rank": 3
+    }
+  ],
+  "aliases": {
+    "collector.svg": "collector-bronze.svg",
+    "retry.svg": "retry-bronze.svg",
+    "homework.svg": "homework-bronze.svg",
+    "voice.svg": "voice-bronze.svg",
+    "steady.svg": "steady-bronze.svg",
+    "curious.svg": "curious-bronze.svg"
+  },
+  "awardRulesStatus": "PENDING_OWNER_REVIEW",
+  "tierStyle": "D48-round-scalloped12-sunburst16-laurel"
+}

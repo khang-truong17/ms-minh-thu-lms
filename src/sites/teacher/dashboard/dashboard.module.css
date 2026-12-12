@@ -1,0 +1,738 @@
+/* Chart palette, validated with the dataviz validate_palette.js (lightness, chroma, CVD, contrast):
+   s1/s2 together (traffic lines); s3/s4/s5 all-pairs (program bars); f1–f4 ordinal (funnel).
+   Light on #FFFFFF, dark on #2A2030. Dark = its own steps, not a flip. */
+.root {
+  --s1: #a64268;
+  --s2: #2f7fb8;
+  --s3: #1e8a6e;
+  --s4: #c26a1b;
+  --s5: #7a5bc7;
+  --f1: #7db0da;
+  --f2: #4a91c9;
+  --f3: #2b6fa6;
+  --f4: #1b4f7d;
+  --grid: color-mix(in srgb, var(--color-semantic-text-primary) 10%, transparent);
+  display: grid;
+  gap: var(--space-4);
+}
+
+:global(:root[data-theme="dark"]) .root {
+  --s1: #e0709a;
+  --s2: #4fa3e0;
+  --s3: #3db38f;
+  --s4: #d97a2e;
+  --s5: #a08ae6;
+  --f1: #2c6a9c;
+  --f2: #3f8cc8;
+  --f3: #6cb0e6;
+  --f4: #a8d2f3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .root {
+    --s1: #e0709a;
+    --s2: #4fa3e0;
+    --s3: #3db38f;
+    --s4: #d97a2e;
+    --s5: #a08ae6;
+    --f1: #2c6a9c;
+    --f2: #3f8cc8;
+    --f3: #6cb0e6;
+    --f4: #a8d2f3;
+  }
+}
+
+.root [data-color="s1"] { --c: var(--s1); }
+.root [data-color="s2"] { --c: var(--s2); }
+.root [data-color="s3"] { --c: var(--s3); }
+.root [data-color="s4"] { --c: var(--s4); }
+.root [data-color="s5"] { --c: var(--s5); }
+.root [data-color="f1"] { --c: var(--f1); }
+.root [data-color="f2"] { --c: var(--f2); }
+.root [data-color="f3"] { --c: var(--f3); }
+.root [data-color="f4"] { --c: var(--f4); }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.headRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cardSub {
+  margin: 0;
+  font-size: var(--text-sm-size);
+}
+
+/* Stat tiles: label, number, change vs the named month */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-3);
+}
+
+.stat {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--grid);
+}
+
+/* Sneat statistics card: the metric's hue lives in a soft icon square, never on the text */
+.statIcon {
+  display: inline-grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c, var(--s1)) 14%, var(--color-semantic-bg-card));
+  color: var(--c, var(--s1));
+}
+
+.statLabel {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.statValue,
+.stat .delta {
+  grid-column: 1 / -1;
+}
+
+.statValue {
+  white-space: nowrap;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--color-semantic-text-primary);
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs-size);
+  font-weight: 600;
+}
+
+.delta[data-dir="up"] { color: var(--color-status-success-text); }
+.delta[data-dir="down"] { color: var(--color-status-error-text); }
+
+/* Chart cards: the traffic line is the one wide, main chart */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--grid);
+}
+
+.card[data-wide] {
+  grid-column: 1 / -1;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--text-base-size);
+  font-weight: 600;
+  color: var(--color-semantic-text-primary);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legendValue {
+  color: var(--color-semantic-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lineKey {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--c, var(--s1));
+}
+
+/* Plot frame: y ticks | plot, then x labels under the plot */
+.frame {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 200px 24px;
+  column-gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.mainCard .frame {
+  grid-template-rows: 260px 24px;
+}
+
+.yAxis {
+  position: relative;
+  min-width: 2.5ch;
+}
+
+.yAxis span,
+.xAxis span {
+  position: absolute;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.yAxis span {
+  right: 0;
+  transform: translateY(50%);
+}
+
+.xAxis {
+  position: relative;
+  grid-column: 2;
+}
+
+.xAxis span {
+  top: 6px;
+  transform: translateX(-50%);
+}
+
+.plot {
+  position: relative;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-semantic-text-primary) 20%, transparent);
+  outline: none;
+  touch-action: pan-y;
+}
+
+.plot:focus-visible {
+  outline: var(--focus-outline-width, 2px) solid var(--color-semantic-action-primary-bg);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--grid);
+}
+
+.crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--color-semantic-text-primary) 30%, transparent);
+  pointer-events: none;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Area under each line fades from the line colour to nothing */
+.stopTop {
+  stop-color: var(--c);
+  stop-opacity: 0.24;
+}
+
+.stopBottom {
+  stop-color: var(--c);
+  stop-opacity: 0;
+}
+
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--color-semantic-bg-card);
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+/* Columns: <= 24px, 4px rounded top, square at the baseline; latest month in full colour */
+.column {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+  background: color-mix(in srgb, var(--c) 38%, var(--color-semantic-bg-card));
+  pointer-events: none;
+}
+
+.column[data-current],
+.column[data-active] {
+  background: var(--c);
+}
+
+.columnValue {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-xs-size);
+  font-weight: 600;
+  color: var(--color-semantic-text-primary);
+  white-space: nowrap;
+}
+
+.hitRow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.hitRow span {
+  flex: 1;
+}
+
+.tooltip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  min-width: 120px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-text-primary) 14%, transparent);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+  pointer-events: none;
+}
+
+.tooltip[data-side="right"] { transform: translateX(12px); }
+.tooltip[data-side="left"] { transform: translateX(calc(-100% - 12px)); }
+
+.tipTitle {
+  font-weight: 600;
+  color: var(--color-semantic-text-secondary);
+}
+
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tipRow strong {
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal bars (funnel, programs) */
+.barList {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barList li {
+  display: grid;
+  gap: 4px;
+}
+
+.barLabel {
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-primary);
+}
+
+.barTrack {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bar {
+  height: 16px;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--c);
+}
+
+.barValue {
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Table view twin of every chart */
+.tableView {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm-size);
+}
+
+.tableView summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--color-semantic-text-secondary);
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.tableView table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableView th,
+.tableView td {
+  padding: 6px var(--space-2);
+  border-bottom: 1px solid var(--grid);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tableView th:first-child {
+  text-align: left;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Thin the month labels when a card is narrow, not only on small screens */
+@container (max-width: 560px) {
+  .xAxis span[data-odd] {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .card {
+    padding: var(--space-4);
+  }
+}
+
+/* Main card: tabbed chart | summary panel (Sneat "Total revenue" + "Report") */
+.mainCard {
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 0;
+  padding: 0;
+}
+
+.mainChart {
+  container-type: inline-size; /* month labels thin out by the chart's own width */
+  min-width: 0;
+  padding: var(--space-5);
+}
+
+/* One scrollable row of tabs, never wrapping onto two lines */
+.tabs [role="tablist"] {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-bottom: 0;
+  padding-bottom: 0;
+  scrollbar-width: none;
+}
+
+.tabs [role="tab"] {
+  flex: none;
+}
+
+.sidePanel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border-left: 1px solid var(--grid);
+}
+
+.sideTitle {
+  margin: 0;
+  font-weight: 600;
+  color: var(--color-semantic-text-primary);
+}
+
+.sumList {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sumRow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-semantic-text-primary) 4%, var(--color-semantic-bg-card));
+}
+
+.sumIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card-pastel-pink);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.sumText {
+  display: grid;
+  min-width: 0;
+}
+
+.sumLabel {
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.sumValue {
+  font-size: var(--text-lg-size, 1.125rem);
+  color: var(--color-semantic-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Three different card types in one row */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.bigLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm-size);
+}
+
+.bigValue {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--color-semantic-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.donutWrap {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.donut {
+  width: 140px;
+  height: 140px;
+}
+
+.donutTrack,
+.donutSeg {
+  fill: none;
+  stroke-width: 14;
+}
+
+.donutTrack {
+  stroke: color-mix(in srgb, var(--color-semantic-text-secondary) 14%, transparent);
+}
+
+.donutSeg {
+  stroke: var(--c);
+}
+
+.donutValue {
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--color-semantic-text-primary);
+}
+
+.donutLabel,
+.gaugeLabel {
+  font-size: 11px;
+  fill: var(--color-semantic-text-secondary);
+}
+
+.partList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partList li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm-size);
+}
+
+.partKey {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+.partLabel {
+  color: var(--color-semantic-text-primary);
+}
+
+.partValue {
+  color: var(--color-semantic-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.partPct {
+  min-width: 4ch;
+  text-align: right;
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gaugeWrap {
+  display: grid;
+  place-items: center;
+}
+
+.gauge {
+  width: 180px;
+  height: 180px;
+}
+
+.gaugeTrack,
+.gaugeBar {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.gaugeTrack {
+  stroke: color-mix(in srgb, var(--color-semantic-text-secondary) 14%, transparent);
+}
+
+.gaugeBar {
+  stroke: var(--c);
+}
+
+.gaugeValue {
+  font-size: 28px;
+  font-weight: 700;
+  fill: var(--color-semantic-text-primary);
+}
+
+.center {
+  justify-content: center;
+  margin: calc(var(--space-4) * -1) 0 0;
+}
+
+@media (max-width: 1180px) {
+  .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mainCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidePanel {
+    border-left: 0;
+    border-top: 1px solid var(--grid);
+  }
+
+  .sumList {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .donutWrap {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .partList {
+    width: 100%;
+  }
+}

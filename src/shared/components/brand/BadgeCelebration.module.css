@@ -1,0 +1,136 @@
+.dialog.dialog {
+  max-width: 420px;
+  text-align: center;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  /* one fixed cell, so the larger rays and confetti overflow evenly instead of stretching the track */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: 240px;
+  margin: 0 auto var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card-pastel-pink);
+}
+
+.stage > * {
+  grid-area: 1 / 1;
+  display: flex;
+}
+
+.rays {
+  opacity: 0.9;
+  animation: raysTurn 1200ms var(--ease-standard) both;
+}
+
+.badge {
+  position: relative;
+  z-index: 1;
+  animation: badgePop 640ms var(--ease-bounce-soft) 120ms both;
+}
+
+.badgeArt {
+  width: 120px;
+  height: 140px;
+}
+
+.confetti {
+  z-index: 2;
+  pointer-events: none;
+  animation: confettiFall 1200ms var(--ease-out) 200ms both;
+}
+
+.mascot {
+  z-index: 2;
+  justify-self: end;
+  align-self: end;
+  margin: 0 var(--space-2) var(--space-1) 0;
+  animation: mascotHop 520ms var(--ease-bounce-soft) 520ms both;
+}
+
+.message {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-bold);
+  line-height: 1.3;
+}
+
+.tier {
+  justify-self: center;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-subtle);
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.reason {
+  margin: var(--space-2) 0 0;
+  color: var(--color-semantic-text-secondary);
+}
+
+@keyframes raysTurn {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.6);
+  }
+  to {
+    opacity: 0.9;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes mascotHop {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* final frame only: rays and badge in place, no falling confetti */
+@media (prefers-reduced-motion: reduce) {
+  .rays,
+  .badge,
+  .mascot {
+    animation: none;
+  }
+
+  .confetti {
+    animation: none;
+    opacity: 0;
+  }
+}

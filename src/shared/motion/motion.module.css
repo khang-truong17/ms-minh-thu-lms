@@ -1,0 +1,121 @@
+/* Shared compositor-friendly motion utilities (transform & opacity only). */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-normal) var(--ease-enter),
+    transform var(--duration-normal) var(--ease-enter);
+  transition-delay: var(--motion-delay, 0ms);
+}
+
+.reveal[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(var(--distance-medium));
+}
+
+.reveal[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Headings inside a revealed block sharpen from a blur (Edefy reference). */
+.reveal h2 {
+  transition:
+    opacity var(--duration-slow) var(--ease-enter),
+    filter var(--duration-slow) var(--ease-enter);
+  transition-delay: calc(var(--motion-delay, 0ms) + 80ms);
+}
+
+.reveal[data-reveal="pending"] h2 {
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.revealFade[data-reveal="pending"] {
+  opacity: 0;
+  transform: none;
+}
+
+.revealScale[data-reveal="pending"] {
+  opacity: 0;
+  transform: scale(var(--scale-large));
+}
+
+.revealWord {
+  display: inline-block;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-hero-word) var(--ease-hero),
+    transform var(--duration-hero-word) var(--ease-hero);
+  transition-delay: var(--motion-delay, 0ms);
+}
+
+.revealWord[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(0.45em);
+}
+
+.revealWord[data-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+}
+
+.bgZoom {
+  animation: bgZoomSettle var(--duration-hero-scene) var(--ease-hero) both;
+}
+
+@keyframes bgZoomSettle {
+  from {
+    opacity: 0;
+    transform: scale(var(--scale-hero-scene-from));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hoverLift {
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+
+.hoverLift:hover {
+  transform: translateY(calc(var(--distance-micro) * -1));
+}
+
+.pressable {
+  transition: transform var(--duration-quick) var(--ease-exit);
+}
+
+.pressable:active {
+  transform: scale(var(--scale-small));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal[data-reveal="pending"],
+  .revealFade[data-reveal="pending"],
+  .revealScale[data-reveal="pending"],
+  .revealWord,
+  .revealWord[data-reveal="pending"],
+  .reveal[data-reveal="pending"] h2 {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition-duration: 0.01ms;
+    transition-delay: 0ms;
+  }
+
+  .bgZoom {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hoverLift:hover,
+  .pressable:active {
+    transform: none;
+  }
+}

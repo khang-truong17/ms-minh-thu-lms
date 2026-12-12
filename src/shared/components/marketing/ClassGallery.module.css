@@ -1,0 +1,313 @@
+/* Class photo gallery (D-49): bento grid + lightbox. Tokens only; tones follow ADR-010. */
+.gallery {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.tonePink {
+  --tone-card: var(--color-semantic-bg-card-pastel-pink);
+  --tone-deco: var(--color-semantic-decorative-blush);
+  --tone-ink: var(--color-semantic-text-brand-strong);
+}
+
+.toneMint {
+  --tone-card: var(--color-semantic-bg-card-mint);
+  --tone-deco: var(--color-semantic-decorative-mint);
+  --tone-ink: var(--color-semantic-text-accent-mint);
+}
+
+.toneSky {
+  --tone-card: var(--color-semantic-bg-card-sky);
+  --tone-deco: var(--color-semantic-decorative-sky);
+  --tone-ink: var(--color-semantic-text-accent-sky);
+}
+
+/* ---------- header ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(var(--text-2xl-size), 3vw, var(--text-3xl-size));
+  color: var(--color-semantic-text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-semantic-text-secondary);
+}
+
+.draftNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter {
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-secondary);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.filter:hover {
+  background: var(--color-semantic-bg-subtle);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--color-semantic-action-primary-bg);
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+}
+
+.filter:focus-visible,
+.tileBtn:focus-visible {
+  outline: 3px solid var(--color-semantic-focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------- justified rows: every photo keeps its own aspect ratio (no crop, no upscaling) ---------- */
+.grid {
+  --row-h: 240px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* invisible filler: soaks up most of a short last row so a lone photo is not blown up past its size;
+   it wraps onto its own empty line when the last row is already full */
+.grid::after {
+  content: "";
+  flex: 3 1 calc(var(--row-h) * 2);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    --row-h: 200px;
+    gap: var(--space-4);
+  }
+}
+
+/* up to 5 photos: one level row; tiles shrink in proportion to their basis, so every photo keeps its ratio */
+@media (min-width: 768px) {
+  .grid:not(:has(> li:nth-child(6))) {
+    flex-wrap: nowrap;
+  }
+
+  .grid:not(:has(> li:nth-child(6)))::after {
+    display: none;
+  }
+}
+
+/* page variant (/gallery): taller rows */
+@media (min-width: 768px) {
+  .gridPage {
+    --row-h: 260px;
+  }
+}
+
+.tile {
+  min-width: 0;
+  display: flex;
+  /* --ar = width / height of the photo, set inline */
+  flex: var(--ar) 1 calc(var(--ar) * var(--row-h));
+}
+
+.tileBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--tone-deco);
+  border-radius: var(--radius-xl);
+  background: var(--tone-card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  transition:
+    translate var(--duration-normal) var(--ease-smooth-out),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.tileBtn:hover {
+  translate: 0 -3px;
+  box-shadow: var(--shadow-md);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.tile .photo {
+  aspect-ratio: var(--ar);
+  object-position: 50% 30%;
+}
+
+/* frames waiting for a photo keep a 4:3 box */
+.tile:not(:has(.photo)) .tileBtn::before {
+  content: "";
+  display: block;
+  aspect-ratio: var(--ar);
+}
+
+.wishArt {
+  position: absolute;
+  inset: 0 0 44px;
+  display: grid;
+  place-items: center;
+  /* soft dashed "photo frame" inside the tile */
+  margin: var(--space-3);
+  border: 2px dashed var(--tone-deco);
+  border-radius: var(--radius-lg);
+}
+
+.camera {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  color: var(--tone-ink);
+}
+
+.caption {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* two lines for every caption, so tiles in a row end level */
+  min-height: calc(2 * 1.25 * var(--text-sm-size) + 2 * var(--space-2));
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-semantic-bg-card);
+}
+
+.captionText {
+  min-width: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* category tag sits on the photo's top-left corner, leaving the caption its full width */
+.chip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  box-shadow: var(--shadow-sm);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--tone-card);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--tone-ink);
+}
+
+/* ---------- lightbox ---------- */
+.dialog.dialog {
+  max-width: 880px;
+}
+
+.viewer {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(56vh, 480px);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--tone-card);
+}
+
+.frame .wishArt {
+  inset: 0;
+}
+
+.frame .photo {
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.wishNote {
+  margin: 0;
+  color: var(--color-semantic-text-secondary);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tileBtn,
+  .filter {
+    transition: none;
+  }
+
+  .tileBtn:hover {
+    translate: none;
+  }
+}
+
+/* video tiles: play badge over the poster; the viewer plays the clip */
+.playBadge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+}
+.video {
+  display: block;
+  width: 100%;
+  max-height: min(70vh, 640px);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: #000;
+}

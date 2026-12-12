@@ -1,0 +1,126 @@
+/* Sticky intro + stacking photo cards (Edefy layout, MS. MINH THƯ tokens). */
+
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* min-width: 0 stops the 4:3 photo from widening its card to match the caption height. */
+.item,
+.card,
+.photoWrap {
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background: var(--color-semantic-bg-card);
+  box-shadow: var(--shadow-md);
+}
+
+.photoWrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.label {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-semantic-bg-card) 88%, transparent);
+  color: var(--color-semantic-text-primary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+}
+
+.glass {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  justify-items: start;
+}
+
+.eyebrow {
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl-size);
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-semantic-text-secondary);
+  max-width: 52ch;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-semantic-border-strong);
+  color: var(--color-semantic-text-primary);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-smooth-out);
+}
+
+.link:hover {
+  background: var(--color-semantic-bg-subtle);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-semantic-text-brand);
+  outline-offset: 2px;
+}
+
+/* Desktop: sticky intro on the left, stacking photo cards on the right with uncovered 16:10 photos. */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .intro {
+    position: sticky;
+    top: calc(96px + var(--space-6));
+  }
+
+  .stack {
+    gap: var(--space-8);
+  }
+
+  .item {
+    position: sticky;
+    top: calc(96px + var(--space-6) + var(--i, 0) * var(--space-5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

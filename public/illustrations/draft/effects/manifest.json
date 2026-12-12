@@ -1,0 +1,56 @@
+{
+  "status": "DRAFT_PENDING_REVIEW",
+  "assets": [
+    {
+      "file": "sparkles.svg",
+      "viewBox": "0 0 240 240",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    },
+    {
+      "file": "confetti.svg",
+      "viewBox": "0 0 240 240",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    },
+    {
+      "file": "hearts.svg",
+      "viewBox": "0 0 240 240",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    },
+    {
+      "file": "cloud-puff.svg",
+      "viewBox": "0 0 240 150",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    },
+    {
+      "file": "motion-lines.svg",
+      "viewBox": "0 0 240 240",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    },
+    {
+      "file": "footprints.svg",
+      "viewBox": "0 0 240 240",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    },
+    {
+      "file": "reward-burst.svg",
+      "viewBox": "0 0 240 240",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    },
+    {
+      "file": "speech-bubble.svg",
+      "viewBox": "0 0 240 180",
+      "durationMs": 1200,
+      "use": "decorative-overlay"
+    }
+  ],
+  "css": "asset-motion.css",
+  "autoplay": false,
+  "reducedMotion": "static"
+}

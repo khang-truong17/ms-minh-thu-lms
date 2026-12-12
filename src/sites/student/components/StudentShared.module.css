@@ -1,0 +1,64 @@
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line-height);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(var(--text-2xl-size), 3.2vw, var(--text-4xl-size));
+  line-height: 1.2;
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--text-base-size);
+  line-height: var(--text-base-line-height);
+  color: var(--color-semantic-text-secondary);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.skeletonCard {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stateStack {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 680px;
+}
+
+.stateActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

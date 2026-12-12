@@ -1,0 +1,620 @@
+/* T-084 Teacher Studio Class Management & 360 Profile — Operate mode, semantic tokens only */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sticky Anchor Nav (Object Page) ---------- */
+.anchorNav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-2) 0;
+  background: var(--color-semantic-bg-canvas);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+}
+
+.anchorLink {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.anchorLinkActive {
+  background: var(--color-semantic-bg-subtle);
+  color: var(--color-semantic-text-brand-strong);
+  border-color: var(--color-semantic-border-default);
+}
+
+/* ---------- Today Tab summary ---------- */
+.todayList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.todayRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+}
+
+/* ---------- Lifecycle 6-column Board ---------- */
+.boardToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.kanbanDesktop {
+  display: none;
+}
+
+.kanbanMobile {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .kanbanDesktop {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(175px, 1fr));
+    gap: var(--space-3);
+    overflow-x: auto;
+    align-items: start;
+  }
+
+  .kanbanMobile {
+    display: none;
+  }
+}
+
+.kanbanCol {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-subtle);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
+}
+
+.kanbanColHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.stageCard {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 24%, transparent);
+}
+
+.seatMeter {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--color-semantic-action-primary-bg);
+}
+
+.mobileGroup {
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-subtle);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+  padding: var(--space-3);
+}
+
+.mobileGroupSummary {
+  cursor: pointer;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+/* ---------- 360 Profile Header & KPIs ---------- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.kpiGrid4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .kpiGrid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpiBox {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+}
+
+.kpiLabel {
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.kpiVal {
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-semantic-text-primary);
+}
+
+/* ---------- 6-step Lifecycle Bar & GOV.UK Task List ---------- */
+.stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .stepper {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  background: var(--color-semantic-bg-subtle);
+  color: var(--color-semantic-text-secondary);
+  border: 1px solid transparent;
+}
+
+.stepCurrent {
+  background: var(--color-status-info-bg);
+  color: var(--color-status-info-text);
+  border-color: var(--color-status-info-border);
+  font-weight: var(--weight-bold);
+}
+
+.stepDone {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-text);
+  border-color: var(--color-status-success-border);
+}
+
+.taskList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.taskRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
+}
+
+.profileSection {
+  scroll-margin-top: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.summitHighlight {
+  border-color: var(--color-status-warning-border);
+  background: var(--color-status-warning-bg);
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.simpleTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm-size);
+}
+
+.simpleTable th,
+.simpleTable td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
+}
+
+.simpleTable th {
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+/* ---------- T-085: ClassAvatar, Tiles Grid, Lark Split Rail ---------- */
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-semantic-text-primary);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 24%, transparent);
+}
+
+.avatarKids { background: var(--color-semantic-bg-card-pastel-pink); }
+.avatarSecondary { background: var(--color-semantic-bg-card-mint); }
+.avatarIelts { background: var(--color-semantic-bg-card-sky); }
+
+.filterBar {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.chipsScroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 30%, transparent);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.filterChip[aria-pressed="true"] {
+  background: var(--color-semantic-action-primary-bg);
+  border-color: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+}
+
+.tilesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .tilesGrid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.tileLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 24%, transparent);
+  text-decoration: none;
+  color: var(--color-semantic-text-primary);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .tileLink {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.tileLink:hover {
+  background: var(--color-semantic-bg-subtle);
+  border-color: var(--color-semantic-border-default);
+}
+
+.tileLink:focus-visible {
+  outline: 2px solid var(--color-semantic-action-primary-bg);
+  outline-offset: 2px;
+}
+
+.tileTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.tileName {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tileFooter {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tileAddBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  min-height: 160px;
+  border-radius: var(--radius-lg);
+  border: 2px dashed color-mix(in srgb, var(--color-semantic-border-default) 45%, transparent);
+  background: transparent;
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .tileAddBtn {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* ---------- Lark Split Layout ---------- */
+.splitShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.railDesktop {
+  display: none;
+}
+
+.mobileBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .splitShell {
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .railDesktop {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-semantic-bg-card);
+    border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
+  }
+
+  .mobileBar {
+    display: none;
+  }
+}
+
+.railWrap {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.railChips {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.railGroupTitle {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-secondary);
+}
+
+.railList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.railItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 64px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  color: var(--color-semantic-text-primary);
+}
+
+.railItem:hover {
+  background: var(--color-semantic-bg-subtle);
+}
+
+.railItemActive {
+  background: var(--color-semantic-bg-subtle);
+  border-left-color: var(--color-semantic-action-primary-bg);
+}
+
+.railMid {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.railTitle {
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.railSub {
+  font-size: var(--text-xs-size);
+  color: var(--color-semantic-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.railRight {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stageDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+}
+
+.dotInfo { background: var(--color-status-info-text); }
+.dotWarning { background: var(--color-status-warning-text); }
+.dotSuccess { background: var(--color-status-success-text); }
+.dotNeutral { background: var(--color-semantic-text-secondary); }
+.dotError { background: var(--color-status-error-text); }
+
+.todoBadge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning-text);
+  border: 1px solid var(--color-status-warning-border);
+}
+
+/* ---------- Simplified layout (owner, 2026-12-10) ---------- */
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.filterSearch { flex: 1 1 260px; max-width: 360px; }
+.filterCount { margin: 0 0 0 auto; align-self: flex-end; line-height: 44px; }
+.tabStack { display: grid; gap: var(--space-6); min-width: 0; }
+@media (min-width: 1024px) {
+  .splitShell { grid-template-columns: 260px minmax(0, 1fr); }
+}
+
+/* Class morph sheet (owner, 2026-12-11): the tile grows into this panel via a view transition. */
+.morphSheet.morphSheet {
+  max-width: min(1120px, 100%);
+  height: calc(100dvh - var(--space-8));
+  max-height: none;
+  view-transition-name: class-morph;
+}
+
+/* The morph is the entrance; Dialog's own scale-in would fight it. */
+.morphSheet.morphSheet[data-state] {
+  animation: none;
+}
+
+.morphTitle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

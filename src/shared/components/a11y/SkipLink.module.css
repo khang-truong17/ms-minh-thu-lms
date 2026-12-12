@@ -1,0 +1,27 @@
+.skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: var(--space-3);
+  color: var(--color-semantic-text-on-primary);
+}
+
+/* show only the language of the page; display:none also hides the other one from screen readers */
+.en,
+:root[lang="en"] .vi {
+  display: none;
+}
+
+:root[lang="en"] .en {
+  display: inline;
+}

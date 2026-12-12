@@ -1,0 +1,119 @@
+/*
+ * Finite (<= 1200ms) motion contract aligned with `public/illustrations/draft/effects/asset-motion.css`.
+ * Never autoplays on mount; runs only when `.isRunning` is applied after a user/learning event.
+ */
+.stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+.mascotSlot {
+  position: relative;
+  z-index: 1;
+  transform-origin: center bottom;
+}
+
+.effectSlot {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.isRunning .mascotSlot {
+  animation: assetHop 1200ms ease-in-out 1 both;
+}
+
+.motionWave.isRunning .mascotSlot {
+  animation: assetWave 1200ms ease-in-out 1 both;
+}
+
+.isRunning .effectSlot {
+  animation: assetPop 900ms ease-out 1 both;
+}
+
+.motionFloat.isRunning .effectSlot {
+  animation: assetFloat 900ms ease-out 1 both;
+}
+
+.isPaused *,
+.isPaused {
+  animation-play-state: paused !important;
+}
+
+.stage[data-reduced-motion="true"] * {
+  animation: none !important;
+}
+
+@keyframes assetHop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-2deg);
+  }
+  55% {
+    transform: translateY(0) rotate(2deg);
+  }
+  75% {
+    transform: translateY(-5px) rotate(0);
+  }
+}
+
+@keyframes assetWave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25%,
+  65% {
+    transform: rotate(-6deg);
+  }
+  45%,
+  85% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes assetPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes assetFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    animation: none !important;
+  }
+}

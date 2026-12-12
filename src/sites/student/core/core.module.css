@@ -1,0 +1,283 @@
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.heroCard {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .heroCard {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+.heroTitle {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl-size);
+  line-height: var(--text-2xl-line-height);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.heroMeta {
+  margin: 0;
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-base-size);
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lessonLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .lessonLayout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.cardTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg-size);
+  line-height: 1.3;
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line-height);
+  color: var(--color-semantic-text-secondary);
+}
+
+.list {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.listRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-subtle);
+  border: 1px solid var(--color-semantic-border-default);
+}
+
+.listRowTitle {
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-primary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  background: var(--color-semantic-bg-card-pastel-pink);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.badgeSuccess {
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-text);
+  border: 1px solid var(--color-status-success-border);
+}
+
+.badgeWarn {
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning-text);
+  border: 1px solid var(--color-status-warning-border);
+}
+
+.badgeInfo {
+  background: var(--color-status-info-bg);
+  color: var(--color-status-info-text);
+  border: 1px solid var(--color-status-info-border);
+}
+
+.badgeError {
+  background: var(--color-status-error-bg);
+  color: var(--color-status-error-text);
+  border: 1px solid var(--color-status-error-border);
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.quickLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-3);
+}
+
+.quickLinkCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+  text-decoration: none;
+  color: var(--color-semantic-text-primary);
+  font-weight: var(--weight-bold);
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.quickLinkCard:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quickLinkCard {
+    transition: none;
+  }
+  .quickLinkCard:hover {
+    transform: none;
+  }
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filterBtn {
+  min-height: var(--v-button-min-height, 44px);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.filterBtnActive {
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+  border-color: var(--color-semantic-action-primary-bg);
+}
+
+.weekGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-3);
+}
+
+.profileWrap {
+  max-width: 640px;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.formStack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.statValue {
+  margin: var(--space-1) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-3xl-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.linkAnchor {
+  color: var(--color-semantic-text-brand);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+}
+
+.accentMintText {
+  color: var(--color-semantic-text-accent-mint);
+  font-weight: var(--weight-semibold);
+}
+
+.accentSkyText {
+  color: var(--color-semantic-text-accent-sky);
+  font-weight: var(--weight-semibold);
+}
+
+.badgeMint {
+  background: var(--color-semantic-bg-card-mint);
+  color: var(--color-semantic-text-accent-mint);
+  border: 1px solid var(--color-semantic-action-accent-bg);
+}
+
+.badgeSky {
+  background: var(--color-semantic-bg-card-sky);
+  color: var(--color-semantic-text-accent-sky);
+  border: 1px solid var(--color-semantic-action-accent-sky-bg);
+}
+
+.quickLinkCard:nth-child(3n + 1) {
+  background: var(--color-semantic-bg-subtle);
+}
+
+.quickLinkCard:nth-child(3n + 2) {
+  background: var(--color-semantic-bg-subtle-mint);
+}
+
+.quickLinkCard:nth-child(3n + 3) {
+  background: var(--color-semantic-bg-subtle-sky);
+}

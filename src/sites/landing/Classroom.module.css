@@ -1,0 +1,515 @@
+/* LS-05 classroom seen from the board. Tokens only; wood tones mixed from peach + ink. */
+/* The room is a picture, not UI chrome: it keeps its own daytime colours in every theme,
+   and dark mode turns it into the same room in the evening (see "evening" below), never a negative. */
+.room {
+  --color-semantic-bg-card: var(--color-primitive-white);
+  --color-semantic-bg-card-pastel-pink: var(--color-primitive-cherry-blossom);
+  --color-semantic-bg-card-lavender: var(--color-primitive-lavender);
+  --color-semantic-bg-card-mint: var(--color-primitive-mint);
+  --color-semantic-bg-subtle-mint: var(--color-primitive-mint-mist);
+  --color-semantic-bg-card-peach: var(--color-primitive-peach);
+  --color-semantic-bg-card-sky: var(--color-primitive-sky-blue);
+  --color-semantic-text-primary: var(--color-primitive-plum-text);
+  --color-semantic-text-secondary: var(--color-primitive-muted-plum);
+  --color-semantic-text-brand-strong: var(--color-primitive-deep-berry);
+  --color-semantic-decorative-blush: var(--color-primitive-blush-pink);
+  --color-semantic-decorative-mint: var(--color-primitive-mint-leaf);
+  --color-semantic-text-accent-mint: var(--color-primitive-mint-deep);
+  --color-semantic-decorative-sky: var(--color-primitive-sky-leaf);
+  --color-semantic-text-accent-sky: var(--color-primitive-sky-deep);
+  /* parts that change between day and evening */
+  --scene-wall-top: var(--color-primitive-mint-mist);
+  --scene-wall-bottom: var(--color-primitive-mint);
+  --scene-sky: var(--color-primitive-sky-blue);
+  --scene-cloud: var(--color-primitive-white);
+  --scene-hill: var(--color-primitive-mint-leaf);
+  --scene-dim: transparent;
+  --wood: color-mix(in srgb, var(--color-semantic-bg-card-peach) 80%, var(--color-semantic-text-primary));
+  --wood-light: color-mix(in srgb, var(--color-semantic-bg-card-peach) 92%, var(--color-semantic-text-primary));
+  --wood-dark: color-mix(in srgb, var(--color-semantic-bg-card-peach) 55%, var(--color-semantic-text-primary));
+  --m: clamp(58px, 10vw, 124px);
+  position: relative;
+  margin-top: var(--space-8);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background: var(--wood-light);
+  box-shadow: 0 0 0 4px var(--color-semantic-bg-card), var(--shadow-md);
+  isolation: isolate;
+}
+
+/* ---------- back wall ---------- */
+.wall {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30%;
+  min-height: 110px;
+  background: linear-gradient(var(--scene-wall-top), var(--scene-wall-bottom));
+  border-bottom: 8px solid var(--wood-dark);
+}
+
+.window {
+  position: absolute;
+  top: 16%;
+  left: 7%;
+  width: 15%;
+  aspect-ratio: 4 / 3;
+  border: 5px solid var(--color-semantic-bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-semantic-bg-card-sky);
+  box-shadow: var(--shadow-sm), 0 6px 0 -1px var(--wood-dark);
+}
+
+/* window cross bars on top of the view */
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--color-semantic-bg-card), var(--color-semantic-bg-card)) center / 4px 100% no-repeat,
+    linear-gradient(var(--color-semantic-bg-card), var(--color-semantic-bg-card)) center / 100% 4px no-repeat;
+}
+
+.view {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sky { fill: var(--scene-sky); }
+.sun { transform: translate(34px, 30px); }
+.sun circle { fill: var(--color-semantic-bg-card-peach); stroke: color-mix(in srgb, var(--color-semantic-bg-card-peach) 60%, var(--color-semantic-text-brand-strong)); stroke-width: 2; }
+.sunRays { fill: color-mix(in srgb, var(--color-semantic-bg-card-peach) 70%, var(--color-semantic-text-brand-strong)); animation: spin 24s linear infinite; }
+.cloud { fill: var(--scene-cloud); animation: drift 26s linear infinite; transform: translate(100px, 26px); }
+.cloudSlow { animation-duration: 38s; animation-delay: -18s; translate: 0 22px; }
+.hillBack { fill: var(--scene-hill); }
+.hillFront { fill: color-mix(in srgb, var(--scene-hill) 75%, var(--color-semantic-text-accent-mint)); }
+.trunk { fill: var(--wood-dark); }
+.leaves { fill: color-mix(in srgb, var(--scene-hill) 55%, var(--color-semantic-text-accent-mint)); }
+.leavesLight { fill: var(--scene-hill); }
+
+/* evening only: moon and stars */
+.moon,
+.stars { display: none; }
+.moon { fill: var(--color-primitive-gold-light); stroke: var(--color-primitive-gold); stroke-width: 2; transform: translate(36px, 30px); }
+.moonBite { fill: var(--scene-sky); }
+.stars { fill: var(--color-primitive-gold-light); }
+.stars circle { animation: twinkle 3.2s var(--ease-in-out) infinite; }
+.stars circle:nth-child(2n) { animation-delay: -1.6s; }
+.stars circle:nth-child(3n) { animation-delay: -0.8s; }
+
+.windowRight {
+  left: auto;
+  right: 7%;
+}
+
+.clock {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: clamp(28px, 4vw, 48px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  border: 4px solid var(--color-semantic-text-brand-strong);
+  background:
+    linear-gradient(var(--color-semantic-text-primary), var(--color-semantic-text-primary)) 50% 30% / 2px 40% no-repeat,
+    linear-gradient(var(--color-semantic-text-primary), var(--color-semantic-text-primary)) 65% 50% / 30% 2px no-repeat,
+    var(--color-semantic-bg-card);
+}
+
+/* pennant string in the three tones */
+.bunting {
+  position: absolute;
+  top: 58%;
+  left: 26%;
+  right: 26%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid var(--wood-dark);
+}
+
+.bunting > span {
+  width: clamp(10px, 2vw, 22px);
+  aspect-ratio: 1 / 1.1;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--color-semantic-decorative-blush);
+}
+
+.bunting > span:nth-child(3n + 2) { background: var(--color-semantic-decorative-mint); }
+.bunting > span:nth-child(3n + 3) { background: var(--color-semantic-decorative-sky); }
+
+/* ---------- floor: planks converging toward the back wall ---------- */
+/* white skirting board along the bottom of the wall */
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 6px;
+  margin-top: 8px;
+  background: var(--color-semantic-bg-card);
+}
+
+/* tall + wide so that after the tilt the planks still reach the wall and both sides */
+.floor {
+  position: absolute;
+  inset: -120% -70% -10%;
+  z-index: -1;
+  background:
+    /* plank rows (cross seams) */
+    repeating-linear-gradient(0deg, transparent 0 88px, var(--wood) 88px 90px),
+    /* soft grain inside each plank */
+    repeating-linear-gradient(90deg, transparent 0 18px, color-mix(in srgb, var(--wood) 35%, transparent) 18px 19px, transparent 19px 40px),
+    /* plank sides */
+    repeating-linear-gradient(90deg, var(--wood-light) 0 58px, var(--wood) 58px 60px),
+    var(--wood-light);
+  transform: perspective(1400px) rotateX(34deg);
+  transform-origin: 50% 100%;
+}
+
+/* striped rug under the desks, in the three tones */
+.rug {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 6%;
+  height: 72%;
+  z-index: -1;
+  border-radius: var(--radius-2xl);
+  background:
+    repeating-linear-gradient(90deg,
+      var(--color-semantic-bg-card-pastel-pink) 0 40px,
+      var(--color-semantic-bg-card) 40px 46px,
+      var(--color-semantic-bg-card-mint) 46px 86px,
+      var(--color-semantic-bg-card) 86px 92px,
+      var(--color-semantic-bg-card-sky) 92px 132px,
+      var(--color-semantic-bg-card) 132px 138px);
+  box-shadow: 0 0 0 5px var(--color-semantic-bg-card), 0 0 0 7px var(--wood);
+  transform: perspective(500px) rotateX(38deg);
+  transform-origin: 50% 100%;
+  opacity: 0.9;
+}
+
+/* ---------- rows ---------- */
+.rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--m) * 0.55) var(--space-4) var(--space-12);
+}
+
+.row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--m) * 0.5);
+}
+
+/* back row: smaller and tighter, as it is further from the board */
+/* each row is its own layer: the nearer row always paints over the one behind it */
+.rowBack {
+  position: relative;
+  z-index: 1;
+  --s: 0.76;
+  margin-top: calc(var(--m) * 0.3);
+}
+
+.rowFront {
+  position: relative;
+  z-index: 2;
+  --s: 1;
+  gap: calc(var(--m) * 0.75);
+  margin-top: calc(var(--m) * 0.08);
+}
+
+/* ---------- one seat: chair back, mascot, desk ---------- */
+.seat {
+  --size: calc(var(--m) * var(--s));
+  position: relative;
+}
+
+.chairPink { --chair: var(--color-semantic-bg-card-pastel-pink); }
+.chairSky { --chair: var(--color-semantic-bg-card-sky); }
+.chairMint { --chair: var(--color-semantic-bg-card-mint); }
+.chairLavender { --chair: var(--color-semantic-bg-card-lavender); }
+.chairPeach { --chair: var(--color-semantic-bg-card-peach); }
+
+.seatBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(var(--size) * 1.7);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+}
+
+.seatBtn:focus-visible {
+  outline: 3px solid var(--color-semantic-text-accent-sky);
+  outline-offset: 4px;
+}
+
+.chairBack {
+  position: absolute;
+  top: calc(var(--size) * 0.42);
+  left: 50%;
+  width: calc(var(--size) * 1.05);
+  height: calc(var(--size) * 0.9);
+  translate: -50% 0;
+  border-radius: calc(var(--size) * 0.3) calc(var(--size) * 0.3) var(--radius-sm) var(--radius-sm);
+  background: var(--chair);
+  border: 3px solid color-mix(in srgb, var(--chair) 70%, var(--color-semantic-text-primary));
+}
+
+.mascot {
+  position: relative;
+  z-index: 1;
+  width: var(--size);
+  height: calc(var(--size) * 1.25);
+  object-fit: contain;
+  object-position: bottom;
+  margin-bottom: calc(var(--size) * -0.38);
+  border-radius: 0 !important;
+  animation: bob 4.4s var(--ease-in-out) infinite;
+  transition: translate var(--duration-normal) var(--ease-smooth-out);
+}
+
+.seat:nth-child(2) .mascot { animation-delay: -1.1s; }
+.seat:nth-child(3) .mascot { animation-delay: -2.2s; }
+
+.seatBtn:hover .mascot,
+.seatBtn[aria-pressed="true"] .mascot {
+  animation: none;
+  translate: 0 calc(var(--size) * -0.16);
+}
+
+/* ---------- desk: top seen from above (narrow far edge), front panel with nameplate ---------- */
+.desk {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.deskTop {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(var(--size) * 0.36);
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+  background: linear-gradient(var(--wood-light), var(--wood));
+}
+
+.book {
+  position: absolute;
+  left: 22%;
+  top: 22%;
+  width: 30%;
+  height: 52%;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent 48%, color-mix(in srgb, var(--chair) 60%, var(--color-semantic-text-primary)) 48% 52%, transparent 52%),
+    var(--color-semantic-bg-card);
+  box-shadow: 0 0 0 2px var(--chair);
+}
+
+.pencil {
+  position: absolute;
+  right: 20%;
+  top: 42%;
+  width: 24%;
+  height: 12%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-semantic-text-brand-strong) 0 16%, var(--color-semantic-decorative-mint) 16%);
+  rotate: -14deg;
+}
+
+.deskFront {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(var(--size) * 0.5);
+  padding: var(--space-1);
+  background: var(--wood);
+  border-bottom: 4px solid var(--wood-dark);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-semantic-bg-card);
+  box-shadow: inset 0 -3px 0 var(--chair);
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.seatBtn[aria-pressed="true"] .plate {
+  box-shadow: inset 0 -3px 0 var(--chair), 0 0 0 3px var(--color-semantic-text-accent-sky);
+}
+
+.plateName {
+  font-family: var(--nf-display), var(--font-display);
+  font-weight: var(--weight-extrabold);
+  font-size: clamp(0.75rem, 1.4vw, 1.05rem);
+  color: var(--color-semantic-text-primary);
+  line-height: 1.2;
+}
+
+.plateRole {
+  font-size: clamp(0.65rem, 1vw, 0.8rem);
+  color: var(--color-semantic-text-secondary);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.legs {
+  display: block;
+  width: 86%;
+  height: calc(var(--size) * 0.22);
+  background:
+    linear-gradient(var(--wood-dark), var(--wood-dark)) left / 7% 100% no-repeat,
+    linear-gradient(var(--wood-dark), var(--wood-dark)) right / 7% 100% no-repeat;
+}
+
+/* ---------- foreground: the board's chalk ledge (we stand at the board) ---------- */
+.ledge {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: var(--space-6);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: 4px 12%;
+  background: linear-gradient(var(--wood), var(--wood-dark));
+  box-shadow: 0 -6px 14px -8px var(--color-semantic-text-primary);
+}
+
+.ledge > span {
+  width: 36px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+}
+
+.ledge > span:nth-child(2) { background: var(--color-semantic-decorative-blush); width: 24px; }
+.ledge > span:nth-child(3) { background: var(--color-semantic-decorative-sky); width: 30px; }
+
+/* small screens: role moves to the detail panel to keep desks readable */
+@media (max-width: 640px) {
+  .plateRole {
+    display: none;
+  }
+
+  .row,
+  .rowFront {
+    gap: var(--space-2);
+  }
+
+  .seatBtn {
+    width: calc(var(--size) * 1.55);
+  }
+}
+
+/* ---------- evening (dark theme): same room after sunset, lamp on ---------- */
+/* floor and rug sit in the lamp's shadow; desks and the children stay lit */
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--scene-dim);
+}
+
+:root[data-theme="dark"] .room {
+  --scene-wall-top: color-mix(in srgb, var(--color-primitive-mint) 62%, var(--color-primitive-plum-text));
+  --scene-wall-bottom: color-mix(in srgb, var(--color-primitive-mint) 74%, var(--color-primitive-plum-text));
+  --scene-sky: color-mix(in srgb, var(--color-primitive-sky-deep) 55%, var(--color-primitive-plum-text));
+  --scene-cloud: color-mix(in srgb, var(--color-primitive-sky-leaf) 45%, var(--color-primitive-sky-deep));
+  --scene-hill: color-mix(in srgb, var(--color-primitive-mint-deep) 70%, var(--color-primitive-sky-deep));
+  --scene-dim:
+    radial-gradient(ellipse 55% 60% at 50% 60%, color-mix(in srgb, var(--color-primitive-flame-hot) 22%, transparent), transparent),
+    color-mix(in srgb, var(--color-primitive-plum-text) 26%, transparent);
+}
+
+:root[data-theme="dark"] .sun { display: none; }
+:root[data-theme="dark"] .moon,
+:root[data-theme="dark"] .stars { display: inline; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .room {
+    --scene-wall-top: color-mix(in srgb, var(--color-primitive-mint) 62%, var(--color-primitive-plum-text));
+    --scene-wall-bottom: color-mix(in srgb, var(--color-primitive-mint) 74%, var(--color-primitive-plum-text));
+    --scene-sky: color-mix(in srgb, var(--color-primitive-sky-deep) 55%, var(--color-primitive-plum-text));
+    --scene-cloud: color-mix(in srgb, var(--color-primitive-sky-leaf) 45%, var(--color-primitive-sky-deep));
+    --scene-hill: color-mix(in srgb, var(--color-primitive-mint-deep) 70%, var(--color-primitive-sky-deep));
+    --scene-dim:
+      radial-gradient(ellipse 55% 60% at 50% 60%, color-mix(in srgb, var(--color-primitive-flame-hot) 22%, transparent), transparent),
+      color-mix(in srgb, var(--color-primitive-plum-text) 26%, transparent);
+  }
+
+  :root:not([data-theme="light"]) .sun { display: none; }
+  :root:not([data-theme="light"]) .moon,
+  :root:not([data-theme="light"]) .stars { display: inline; }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-40px, 26px);
+  }
+  to {
+    transform: translate(200px, 26px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunRays,
+  .cloud,
+  .stars circle {
+    animation: none;
+  }
+
+  .mascot {
+    animation: none;
+    transition: none;
+  }
+}

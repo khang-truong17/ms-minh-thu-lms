@@ -1,0 +1,293 @@
+/* Highlights as an adventure map (pink / mint / sky, ADR-010). Tokens only. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding: var(--space-10) var(--space-4);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
+  align-items: center;
+}
+
+.draftNote {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.title {
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-2xl-size);
+  line-height: var(--text-2xl-line-height);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 58ch;
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line-height);
+  color: var(--color-semantic-text-secondary);
+}
+
+/* ---------- tones ---------- */
+.tonePink {
+  --tone-card: var(--color-semantic-bg-card-pastel-pink);
+  --tone-deco: var(--color-semantic-decorative-blush);
+  --tone-ink: var(--color-semantic-text-brand-strong);
+  --tilt: -2deg;
+}
+
+.toneMint {
+  --tone-card: var(--color-semantic-bg-card-mint);
+  --tone-deco: var(--color-semantic-decorative-mint);
+  --tone-ink: var(--color-semantic-text-accent-mint);
+  --tilt: 1.5deg;
+}
+
+.toneSky {
+  --tone-card: var(--color-semantic-bg-card-sky);
+  --tone-deco: var(--color-semantic-decorative-sky);
+  --tone-ink: var(--color-semantic-text-accent-sky);
+  --tilt: -1deg;
+}
+
+/* ---------- map ---------- */
+.map {
+  position: relative;
+}
+
+.trail {
+  display: none;
+}
+
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* mobile trail: dashed line from one stop down to the next */
+.stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(-1 * var(--space-10));
+  height: var(--space-10);
+  border-left: 3px dashed var(--tone-deco);
+}
+
+/* ---------- mascot bubble ---------- */
+.bubble {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 148px;
+  height: 148px;
+  margin-bottom: -36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--color-semantic-bg-card), var(--tone-card) 70%);
+  box-shadow: 0 10px 24px -12px var(--tone-deco), inset 0 0 0 6px var(--color-semantic-bg-card);
+}
+
+.ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px dotted var(--tone-deco);
+  animation: spin 30s linear infinite;
+}
+
+.mascot {
+  animation: bob 4s var(--ease-in-out) infinite;
+}
+
+.stop:nth-child(2) .mascot { animation-delay: -1.3s; }
+.stop:nth-child(3) .mascot { animation-delay: -2.6s; }
+
+.number {
+  position: absolute;
+  top: 2px;
+  right: -2px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-semantic-bg-card);
+  border: 3px solid var(--tone-ink);
+  color: var(--tone-ink);
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-extrabold);
+  box-shadow: var(--shadow-sm);
+  rotate: 8deg;
+}
+
+/* ---------- sticker card ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: calc(var(--space-8) + var(--space-4)) var(--space-6) var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: var(--tone-card);
+  border: 3px solid var(--color-semantic-bg-card);
+  box-shadow: 0 0 0 2px var(--tone-deco), var(--shadow-md);
+  text-align: center;
+  rotate: var(--tilt);
+  transition: rotate var(--duration-normal) var(--ease-smooth-out), translate var(--duration-normal) var(--ease-smooth-out);
+}
+
+.stop:hover .card {
+  rotate: 0deg;
+  translate: 0 -4px;
+}
+
+.stop:hover .mascot {
+  animation: hop var(--duration-slow) var(--ease-smooth-out) 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  color: var(--tone-ink);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.cardTitle {
+  margin: var(--space-3) 0 var(--space-2);
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-xl-size);
+  line-height: 1.3;
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+  text-wrap: balance;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: var(--text-base-size);
+  line-height: var(--text-base-line-height);
+  color: var(--color-semantic-text-secondary);
+  text-wrap: pretty;
+}
+
+.sparkle {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  color: var(--tone-deco);
+}
+
+/* ---------- desktop: 3 stops along a wavy trail ---------- */
+@media (min-width: 1024px) {
+  .trail {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 220px;
+    fill: none;
+    stroke: var(--color-semantic-decorative-pink);
+    stroke-width: 4;
+    stroke-dasharray: 2 14;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .stops {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  /* middle stop dips with the trail */
+  .stop:nth-child(2) {
+    margin-top: 72px;
+  }
+
+  .stop:not(:last-child)::after {
+    display: none;
+  }
+
+  .card {
+    max-width: none;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  40% {
+    translate: 0 -14px;
+    rotate: -6deg;
+  }
+  70% {
+    translate: 0 0;
+    rotate: 4deg;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .mascot,
+  .stop:hover .mascot {
+    animation: none;
+  }
+
+  .card {
+    transition: none;
+  }
+
+  .stop:hover .card {
+    translate: none;
+  }
+}
