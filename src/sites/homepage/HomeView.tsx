@@ -54,8 +54,8 @@ export function HomeView() {
         {/* HS-01: scene hero — storybook hill fills the frame, copy sits on the calm sky (day/evening follow the theme) */}
         <section className={styles.heroStage} aria-labelledby="hs01-title">
           <span className={styles.heroArt}>
-            <Image src="/illustrations/storybook/home/hero-day.webp" alt={t(HERO_ALT)} fill sizes="(max-width: 899px) 100vw, 1760px" priority unoptimized className={styles.sceneDay} />
-            <Image src="/illustrations/storybook/home/hero-evening.webp" alt={t(HERO_ALT)} fill sizes="(max-width: 899px) 100vw, 1760px" unoptimized className={styles.sceneEvening} />
+            <Image src="/illustrations/storybook/home/hero-day.webp" alt={t(HERO_ALT)} fill sizes="(max-width: 899px) 100vw, 1760px" fetchPriority="high" unoptimized className={styles.sceneDay} />
+            <Image src="/illustrations/storybook/home/hero-evening.webp" alt={t(HERO_ALT)} fill sizes="(max-width: 899px) 100vw, 1760px" fetchPriority="high" unoptimized className={styles.sceneEvening} />
           </span>
           <div className={styles.heroCopy}>
             <div className={styles.heroBadges}>

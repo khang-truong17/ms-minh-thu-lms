@@ -11,16 +11,10 @@ import { T } from "@/shared/i18n/T";
 import { todayInVietnam } from "./calendar/calendarModel";
 import { daysUntil, nextToOpen, progressPct, seatInfo } from "./classBoardLogic";
 import { FormatBadge } from "./formats/FormatKit";
-import { CONTACT_INFO, type ClassItem, type ProgramSlug, type RunningClass } from "./mock";
+import { CONTACT_INFO, type ClassItem, type RunningClass } from "./mock";
 import styles from "./ClassBoard.module.css";
 
 const viDate = (iso: string) => iso.split("-").reverse().join("/");
-
-function programSlugFromName(name: string): ProgramSlug {
-  if (name === "Thiếu nhi") return "kids";
-  if (name === "THCS 6–9") return "secondary";
-  return "ielts";
-}
 
 function Countdown({ days }: { days: number | null }) {
   const t = useT();
@@ -90,7 +84,7 @@ function UpcomingCard({ cls, today }: { cls: ClassItem; today: string | null }) 
 function RunningCard({ cls }: { cls: RunningClass }) {
   const t = useT();
   const pct = progressPct(cls.sessionsDone, cls.sessionsTotal);
-  const program = programSlugFromName(cls.programName);
+  const program = cls.programSlug;
   return (
     <li className={`${styles.card} ${styles.running}`} data-program={program}>
       <div className={styles.cardTop}>

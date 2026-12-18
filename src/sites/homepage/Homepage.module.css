@@ -904,34 +904,6 @@
   color: var(--color-semantic-text-secondary);
 }
 
-.tableScroll {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-}
-
-.compareTable {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-sm-size);
-}
-
-.compareTable th,
-.compareTable td {
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--color-semantic-decorative-blush);
-  text-align: left;
-}
-
-.compareTable th {
-  font-weight: var(--weight-bold);
-  color: var(--color-semantic-text-primary);
-  background: var(--color-semantic-bg-subtle);
-}
-
-.heroScene { display: block; width: 100%; overflow: hidden; border-radius: var(--radius-lg); }
-.heroScene img { display: block; width: 100%; height: auto; }
 .sceneEvening { display: none !important; }
 :root[data-theme="dark"] .sceneDay { display: none !important; }
 :root[data-theme="dark"] .sceneEvening { display: block !important; }

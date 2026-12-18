@@ -20,6 +20,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BADGE_TIER_ASSETS, SampleDataBadge, StreakFlame } from "@/shared/components/brand";
 import { useT } from "@/shared/i18n/I18nProvider";
 import { T } from "@/shared/i18n/T";
+import { prefersReducedMotion } from "@/shared/motion";
 import {
   formatUpdatedTime,
   initials,
@@ -60,7 +61,7 @@ function HonorCountUp({ value }: { value: number }) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
     let raf = 0;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -110,7 +111,7 @@ export function HonorBoard({
 
   useEffect(() => {
     const el = gridRef.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight + 80) {
       const raf = window.requestAnimationFrame(() => setVisible(true));
@@ -144,7 +145,7 @@ export function HonorBoard({
       }
     }
     prevScoresRef.current = nextMap;
-    if (increased.size > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (increased.size > 0 && !prefersReducedMotion()) {
       const raf = window.requestAnimationFrame(() => setRisingKeys(increased));
       const timer = window.setTimeout(() => setRisingKeys(new Set()), 900);
       return () => {
@@ -295,7 +296,6 @@ export function HonorBoard({
                           styles.spotlight,
                           lead.length > 1 ? styles.spotlightMulti : "",
                           isFeature ? styles.spotlightFeature : "",
-                          isTall ? styles.spotlightTall : "",
                         ]
                           .filter(Boolean)
                           .join(" ")}

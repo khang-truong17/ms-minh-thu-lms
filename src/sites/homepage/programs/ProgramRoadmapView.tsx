@@ -15,7 +15,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronDown, Compass } from "lucide-react
 import { useT } from "@/shared/i18n/I18nProvider";
 import { T } from "@/shared/i18n/T";
 import type { ProgramSlug } from "../mock";
-import { hoursPerWeek, programTone, rangeText, type ProgramFacts } from "./programModel";
+import { hoursPerWeek, rangeText, type ProgramFacts } from "./programModel";
 import {
   estimateMonths,
   ROADMAP_SOURCES,
@@ -209,7 +209,6 @@ export function ProgramRoadmap({
   const t = useT();
   const baseId = useId();
   const roadmap = ROADMAPS[slug];
-  const tone = programTone(slug);
   const steps = roadmap.steps;
   const validIds = steps.map((s) => s.id);
 
@@ -271,7 +270,7 @@ export function ProgramRoadmap({
   } as CSSProperties;
 
   return (
-    <div className={styles.roadmapWrap} data-tone={tone}>
+    <div className={styles.roadmapWrap}>
       <Suspense fallback={null}>
         <RoadmapStepSync
           validIds={validIds}

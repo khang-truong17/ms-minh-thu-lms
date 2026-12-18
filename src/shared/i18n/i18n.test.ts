@@ -91,7 +91,6 @@ const SCOPE = [
   "src/sites/homepage/ProgramsView.tsx",
   "src/sites/homepage/programs/ProgramBottomSections.tsx",
   "src/sites/homepage/programs/ProgramDetailsBody.tsx",
-  "src/sites/homepage/programs/ProgramGlance.tsx",
   "src/sites/homepage/programs/ProgramHero.tsx",
   "src/sites/homepage/programs/ProgramRoadmapView.tsx",
   "src/sites/homepage/programs/ProgramStandards.tsx",

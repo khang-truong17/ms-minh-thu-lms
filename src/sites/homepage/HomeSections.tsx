@@ -29,7 +29,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { MascotFigure } from "@/shared/components/brand/MascotFigure";
 import { getPublishablePhotos, GALLERY_PHOTOS } from "@/shared/components/marketing/galleryData";
-import { Reveal } from "@/shared/motion";
+import { prefersReducedMotion, Reveal, useReducedMotion } from "@/shared/motion";
 import { T } from "@/shared/i18n/T";
 import { useT } from "@/shared/i18n/I18nProvider";
 import { CREDENTIALS, getPublishableCredentials } from "@/sites/landing/trustData";
@@ -90,15 +90,7 @@ function HeroQuotes({ quotes }: { quotes: readonly Testimonial[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
-  const [still, setStill] = useState(true);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setStill(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const still = useReducedMotion();
 
   const playing = quotes.length > 1 && !paused && !held && !still;
   useEffect(() => {
@@ -256,7 +248,7 @@ function CountUp({ value }: { value: string }) {
   const [shown, setShown] = useState(value);
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
     let raf = 0;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -346,7 +338,7 @@ export function PillarsWhy() {
   return (
     <>
       <Reveal as="section" className={styles.why} aria-labelledby="hs-why-title">
-        <div className={styles.whyHead}>
+        <div>
           <Kicker>Học cùng cô và trên LMS</Kicker>
           <h2 id="hs-why-title" className={styles.bigTitle}>
             <T>Ba trụ cột tại lớp học cô Minh Thư</T>

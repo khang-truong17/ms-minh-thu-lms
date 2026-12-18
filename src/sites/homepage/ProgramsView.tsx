@@ -36,7 +36,6 @@ const STAGES = [
   { stage: "THPT / IELTS", target: "Theo mục tiêu band" },
 ] as const;
 
-const TONES = ["pink", "mint", "sky"] as const;
 
 export function ProgramsView() {
   const t = useT();
@@ -92,7 +91,7 @@ export function ProgramsView() {
                 alt=""
                 width={640}
                 height={425}
-                priority
+                preload
                 unoptimized
                 className={styles.listHeroImg}
               />
@@ -103,7 +102,7 @@ export function ProgramsView() {
                 alt=""
                 width={406}
                 height={640}
-                priority
+                preload
                 unoptimized
                 className={styles.listHeroImg}
               />
@@ -147,12 +146,12 @@ export function ProgramsView() {
           </div>
 
           <div className={styles.listCards3}>
-            {PROGRAMS.map((p, idx) => {
+            {PROGRAMS.map((p) => {
               const facts = programFacts(p.slug, CLASSES);
               const sessions = rangeText(facts.sessionsPerWeek);
               const minFee = fromPerLesson(TUITION_PLANS.filter((pl) => pl.programSlug === p.slug));
               const isSelected = selectedSlug === p.slug;
-              const tone = TONES[idx % TONES.length];
+              const tone = p.tone;
 
               return (
                 <article
@@ -172,7 +171,6 @@ export function ProgramsView() {
                         alt=""
                         width={960}
                         height={640}
-                        loading="eager"
                         unoptimized
                         className={styles.twoLayerDay}
                       />
@@ -181,7 +179,6 @@ export function ProgramsView() {
                         alt=""
                         width={960}
                         height={640}
-                        loading="eager"
                         unoptimized
                         className={styles.twoLayerEvening}
                       />

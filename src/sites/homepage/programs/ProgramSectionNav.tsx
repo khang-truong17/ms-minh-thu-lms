@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useT } from "@/shared/i18n/I18nProvider";
 import { T } from "@/shared/i18n/T";
-import type { ProgramTone } from "./programModel";
+import { prefersReducedMotion } from "@/shared/motion";
 import styles from "./Programs.module.css";
 
 const SECTIONS = [
@@ -13,7 +13,7 @@ const SECTIONS = [
   { id: "hoi-dap", label: "Hỏi đáp" },
 ] as const;
 
-export function ProgramSectionNav({ tone }: { tone: ProgramTone }) {
+export function ProgramSectionNav() {
   const t = useT();
   const [activeId, setActiveId] = useState<string>(SECTIONS[0].id);
   const navRef = useRef<HTMLElement | null>(null);
@@ -59,28 +59,24 @@ export function ProgramSectionNav({ tone }: { tone: ProgramTone }) {
       if (!rafId) rafId = window.requestAnimationFrame(computeActive);
     };
 
-    const onResize = () => {
-      updateStickyTop();
-      schedule();
-    };
-
     updateStickyTop();
     computeActive();
 
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", onResize, { passive: true });
 
-    const mo = new MutationObserver(() => {
+    // header height changes and late-mounted chapters (body grows) both re-measure; also covers window resize
+    const ro = new ResizeObserver(() => {
       updateStickyTop();
       schedule();
     });
-    mo.observe(document.body, { childList: true, subtree: true });
+    const header = document.querySelector("header");
+    if (header) ro.observe(header);
+    ro.observe(document.body);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", onResize);
-      mo.disconnect();
+      ro.disconnect();
     };
   }, []);
 
@@ -89,13 +85,13 @@ export function ProgramSectionNav({ tone }: { tone: ProgramTone }) {
     if (!el) return;
     e.preventDefault();
     setActiveId(id);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = prefersReducedMotion();
     el.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
     window.history.replaceState(null, "", `#${id}`);
   }
 
   return (
-    <nav ref={navRef} className={styles.detailNavWrap} data-tone={tone} aria-label={t("Mục lục trang")}>
+    <nav ref={navRef} className={styles.detailNavWrap} aria-label={t("Mục lục trang")}>
       <ul className={styles.detailNavList}>
         {SECTIONS.map((s) => {
           const isCurrent = activeId === s.id;

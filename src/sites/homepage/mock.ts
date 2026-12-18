@@ -300,6 +300,7 @@ export interface RunningClass {
   id: string;
   name: string;
   programName: string;
+  programSlug: ProgramSlug;
   format: ClassFormat;
   schedule: string;
   /** first lesson, ISO YYYY-MM-DD */
@@ -315,6 +316,7 @@ export const RUNNING_CLASSES: readonly RunningClass[] = [
     id: "run-kids-flyers",
     name: "Kids Flyers C (8–10 tuổi)",
     programName: "Thiếu nhi",
+    programSlug: "kids",
     format: "Offline",
     schedule: "Thứ 3 – Thứ 5 · 9:45 – 11:00 sáng",
     startedOn: "2026-10-06",
@@ -327,6 +329,7 @@ export const RUNNING_CLASSES: readonly RunningClass[] = [
     id: "run-ielts-pre",
     name: "IELTS Pre-Intermediate",
     programName: "IELTS",
+    programSlug: "ielts",
     format: "Online",
     schedule: "Thứ 3 & Thứ 6 · 20:00 – 21:30",
     startedOn: "2026-11-03",

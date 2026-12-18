@@ -20,7 +20,6 @@ import homeStyles from "../Homepage.module.css";
 import { CONTACT_INFO, FAQS, PROGRAMS, type ProgramItem } from "../mock";
 import { TESTIMONIALS } from "../testimonials";
 import { PROGRAM_ART } from "./programArt";
-import { programTone } from "./programModel";
 import { testimonialsForProgram } from "./programTestimonials";
 import styles from "./Programs.module.css";
 
@@ -39,7 +38,6 @@ const PARENT_TILES = [
 
 export function ProgramBottomSections({ program }: { program: ProgramItem }) {
   const t = useT();
-  const tone = programTone(program.slug);
   const quotes = testimonialsForProgram(program.slug, TESTIMONIALS);
   const kidsPhotos =
     program.slug === "kids"
@@ -69,7 +67,7 @@ export function ProgramBottomSections({ program }: { program: ProgramItem }) {
       {/* Chapter 4: Ở lớp & ở nhà (mosaic gallery + parent tracking + conditional testimonials) */}
       <section id="o-lop" className={styles.chapterSection} aria-labelledby="prog-parent-title">
         <div className={styles.chapterHead}>
-          <p className={styles.chapterKicker} data-tone={tone}>
+          <p className={styles.chapterKicker}>
             <Sparkles size={14} aria-hidden="true" />
             <T>Ở lớp & ở nhà</T>
           </p>
@@ -114,7 +112,6 @@ export function ProgramBottomSections({ program }: { program: ProgramItem }) {
                     alt={t(photo.image.alt)}
                     width={photo.image.width}
                     height={photo.image.height}
-                    loading="eager"
                     unoptimized
                     className={styles.mosaicImg}
                   />
@@ -162,11 +159,10 @@ export function ProgramBottomSections({ program }: { program: ProgramItem }) {
       <section
         id="hoi-dap"
         className={`${styles.chapterSection} ${styles.chapterTinted}`}
-        data-tone={tone}
         aria-labelledby="prog-start-title"
       >
         <div className={styles.chapterHead}>
-          <p className={styles.chapterKicker} data-tone={tone}>
+          <p className={styles.chapterKicker}>
             <Sparkles size={14} aria-hidden="true" />
             <T>Bắt đầu</T>
           </p>
@@ -178,7 +174,7 @@ export function ProgramBottomSections({ program }: { program: ProgramItem }) {
         <ol className={styles.stepperGrid}>
           {startSteps.map((step, idx) => (
             <li key={step} className={styles.stepperCard}>
-              <span className={styles.unitNum} data-tone={tone} aria-hidden="true">
+              <span className={styles.unitNum} aria-hidden="true">
                 {idx + 1}
               </span>
               <p className={styles.glanceValue}>
@@ -227,7 +223,7 @@ export function ProgramBottomSections({ program }: { program: ProgramItem }) {
           </h3>
           <div className={styles.cards2}>
             {otherPrograms.map((other) => {
-              const otherTone = programTone(other.slug);
+              const otherTone = other.tone;
               const otherArt = PROGRAM_ART[other.slug];
               return (
                 <article key={other.slug} className={`${styles.twoLayerCard} ${styles.detailOtherCard}`} data-tone={otherTone}>
@@ -238,7 +234,6 @@ export function ProgramBottomSections({ program }: { program: ProgramItem }) {
                         alt=""
                         width={960}
                         height={640}
-                        loading="eager"
                         unoptimized
                         className={styles.twoLayerDay}
                       />
@@ -247,7 +242,6 @@ export function ProgramBottomSections({ program }: { program: ProgramItem }) {
                         alt=""
                         width={960}
                         height={640}
-                        loading="eager"
                         unoptimized
                         className={styles.twoLayerEvening}
                       />

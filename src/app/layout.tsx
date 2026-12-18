@@ -15,7 +15,8 @@ const body = localFont({
   ],
   variable: "--nf-body",
 });
-const mono = localFont({ src: "./fonts/JetBrainsMono-Variable.woff2", weight: "100 800", variable: "--nf-mono" });
+// preload off: mono is only used in the student/teacher apps, not on marketing pages
+const mono = localFont({ src: "./fonts/JetBrainsMono-Variable.woff2", weight: "100 800", variable: "--nf-mono", preload: false });
 
 export const metadata: Metadata = {
   title: { default: "MS. MINH THƯ – English Learning World", template: "%s · MS. MINH THƯ" },

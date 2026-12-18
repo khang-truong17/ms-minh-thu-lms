@@ -11,7 +11,7 @@ import { FormatBadge } from "../formats/FormatKit";
 import homeStyles from "../Homepage.module.css";
 import type { ProgramItem } from "../mock";
 import { PROGRAM_ART } from "./programArt";
-import { programTone, rangeText, type ProgramFacts } from "./programModel";
+import { rangeText, type ProgramFacts } from "./programModel";
 import styles from "./Programs.module.css";
 
 export function ProgramHero({
@@ -22,7 +22,6 @@ export function ProgramHero({
   facts: ProgramFacts;
 }) {
   const t = useT();
-  const tone = programTone(program.slug);
   const art = PROGRAM_ART[program.slug];
   const sessions = rangeText(facts.sessionsPerWeek);
   const minutes = rangeText(facts.minutesPerSession);
@@ -43,7 +42,7 @@ export function ProgramHero({
         </span>
       </nav>
 
-      <section className={styles.detailHero} data-tone={tone} aria-labelledby="prog-hero-title">
+      <section className={styles.detailHero} aria-labelledby="prog-hero-title">
         <div className={styles.detailHeroSplit}>
           <div className={styles.detailHeroText}>
             <div>
@@ -79,8 +78,7 @@ export function ProgramHero({
               alt=""
               width={960}
               height={640}
-              priority
-              loading="eager"
+              fetchPriority="high"
               unoptimized
               className={`${styles.detailHeroImg} ${styles.twoLayerDay}`}
             />
@@ -89,8 +87,7 @@ export function ProgramHero({
               alt=""
               width={960}
               height={640}
-              priority
-              loading="eager"
+              fetchPriority="high"
               unoptimized
               className={`${styles.detailHeroImg} ${styles.twoLayerEvening}`}
             />

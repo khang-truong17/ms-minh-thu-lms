@@ -43,14 +43,6 @@ export function hoursPerWeek(facts: ProgramFacts): number {
   return (sessions * minutes) / 60;
 }
 
-export type ProgramTone = "pink" | "mint" | "sky";
-
-export function programTone(slug: ProgramSlug): ProgramTone {
-  if (slug === "kids") return "pink";
-  if (slug === "secondary") return "mint";
-  return "sky";
-}
-
 /** The grade picker on /programs. Grade 1–5 → kids, 6–9 → secondary, 10+ or adult → ielts (from each program's ageRange). */
 export type GradeChoice = "primary" | "lower-secondary" | "upper-secondary-adult";
 export const GRADE_TO_PROGRAM: Readonly<Record<GradeChoice, ProgramSlug>> = {

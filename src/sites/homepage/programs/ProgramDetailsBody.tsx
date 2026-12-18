@@ -13,7 +13,7 @@ import { FormatBadge } from "../formats/FormatKit";
 import homeStyles from "../Homepage.module.css";
 import { CLASSES, TUITION_PLANS, type ClassFormat, type ClassItem, type ProgramItem } from "../mock";
 import { CYCLE_LABEL, formatVnd, perLesson } from "../tuition/tuitionModel";
-import { programTone, type ProgramFacts } from "./programModel";
+import { type ProgramFacts } from "./programModel";
 import { ProgramRoadmap } from "./ProgramRoadmapView";
 import styles from "./Programs.module.css";
 
@@ -71,7 +71,6 @@ export function ProgramDetailsBody({
   facts: ProgramFacts;
 }) {
   const t = useT();
-  const tone = programTone(program.slug);
   const plans = TUITION_PLANS.filter((p) => p.programSlug === program.slug);
   const programClasses = CLASSES.filter((c) => c.programSlug === program.slug);
   const formats: readonly ("Tất cả" | ClassFormat)[] = ["Tất cả", "Offline", "Online", "1-1"];
@@ -92,7 +91,7 @@ export function ProgramDetailsBody({
       {/* Chapter 2: Hành trình học (Lộ trình tương tác + Ví dụ chủ đề) */}
       <section id="hoc-gi" className={styles.chapterSection} aria-labelledby="prog-learn-title">
         <div className={styles.chapterHead}>
-          <p className={styles.chapterKicker} data-tone={tone}>
+          <p className={styles.chapterKicker}>
             <Sparkles size={14} aria-hidden="true" />
             <T>Hành trình học</T>
           </p>
@@ -111,7 +110,7 @@ export function ProgramDetailsBody({
             <ol className={styles.unitList}>
               {program.sampleUnits.slice(0, 3).map((u, idx) => (
                 <li key={u.unit} className={styles.unitRow}>
-                  <span className={styles.unitNum} data-tone={tone} aria-hidden="true">
+                  <span className={styles.unitNum} aria-hidden="true">
                     {idx + 1}
                   </span>
                   <div>
@@ -144,11 +143,10 @@ export function ProgramDetailsBody({
       <section
         id="lop-hoc-phi"
         className={`${styles.chapterSection} ${styles.chapterTinted}`}
-        data-tone={tone}
         aria-labelledby="prog-classes-title"
       >
         <div className={styles.chapterHead}>
-          <p className={styles.chapterKicker} data-tone={tone}>
+          <p className={styles.chapterKicker}>
             <Sparkles size={14} aria-hidden="true" />
             <T>Lớp & học phí</T>
           </p>

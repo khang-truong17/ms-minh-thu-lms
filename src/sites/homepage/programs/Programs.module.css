@@ -1,11 +1,5 @@
 /* T-080 /programs & /programs/[program] — Persuade mode, semantic tokens only */
 
-.pageWrap {
-  display: grid;
-  gap: var(--space-8);
-  min-width: 0;
-}
-
 .section {
   display: grid;
   gap: var(--space-4);
@@ -47,79 +41,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Day / Evening illustration swap ---------- */
-.illustration {
-  display: block;
-  width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-}
-
-.illustration img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.illEvening { display: none !important; }
-:root[data-theme="dark"] .illDay { display: none !important; }
-:root[data-theme="dark"] .illEvening { display: block !important; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .illDay { display: none !important; }
-  :root:not([data-theme="light"]) .illEvening { display: block !important; }
-}
-
 /* ---------- Hero ---------- */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  align-items: center;
-}
-
-@media (min-width: 1024px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: var(--space-8);
-  }
-}
-
-.heroText {
-  display: grid;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.heroTitle {
-  margin: 0;
-  font-family: var(--nf-display), var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
-  font-weight: var(--weight-extrabold);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: var(--color-semantic-text-primary);
-}
-
-.heroLead {
-  margin: 0;
-  max-width: 62ch;
-  font-size: var(--text-base-size);
-  line-height: 1.65;
-  color: var(--color-semantic-text-secondary);
-}
-
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   margin-top: var(--space-1);
-}
-
-.heroArt {
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
 }
 
 /* ---------- Glance strip ---------- */
@@ -255,18 +183,6 @@
   }
 }
 
-.cards3 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-}
-
-@media (min-width: 768px) {
-  .cards3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .tiles4 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -287,11 +203,6 @@
   border-radius: var(--radius-lg);
   background: var(--color-semantic-bg-card);
   border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 22%, transparent);
-}
-
-.infoCardSelected {
-  border-color: var(--color-semantic-action-primary-bg);
-  box-shadow: var(--shadow-sm);
 }
 
 .scaleRow {
@@ -336,32 +247,6 @@
 }
 
 /* ---------- Tuition rows & Photos & FAQ ---------- */
-.tuitionRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-semantic-bg-card);
-  border: 1px solid color-mix(in srgb, var(--color-semantic-border-default) 20%, transparent);
-}
-
-.photoCard {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-}
-
-.photoImg {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-}
-
 .detailsItem {
   border-radius: var(--radius-lg);
   background: var(--color-semantic-bg-card);
@@ -409,12 +294,6 @@
 }
 
 /* ---------- /programs Grade picker & comparison ---------- */
-.chipsRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
 .chip {
   display: inline-flex;
   align-items: center;
@@ -433,18 +312,6 @@
   background: var(--color-semantic-action-primary-bg);
   border-color: var(--color-semantic-action-primary-bg);
   color: var(--color-semantic-text-on-primary);
-}
-
-.stageTrack {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-3);
-}
-
-@media (min-width: 768px) {
-  .stageTrack {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 .desktopOnly { display: none; }
