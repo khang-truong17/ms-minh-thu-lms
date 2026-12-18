@@ -1243,7 +1243,7 @@
   color: var(--color-semantic-text-primary);
 }
 
-.roadmapChip[aria-checked="true"] {
+.roadmapChip[aria-pressed="true"] {
   background: var(--prog-pill);
   border-color: var(--prog-accent);
   color: var(--prog-accent);

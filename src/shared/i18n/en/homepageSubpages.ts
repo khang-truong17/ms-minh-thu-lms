@@ -1119,6 +1119,8 @@ export const HOMEPAGE_SUBPAGES: Record<string, string> = {
   "Trọng tâm ở lớp": "In-class focus",
   "Chặng trước": "Previous stage",
   "Chặng tiếp theo": "Next stage",
+  "≈ {hours} giờ": "≈ {hours} hrs",
+  "≈ {hours} giờ · ≈ {months} tháng": "≈ {hours} hrs · ≈ {months} months",
   "≈ {hours} giờ · ≈ {months} tháng với nhịp {sessions} buổi/tuần":
     "≈ {hours} hrs · ≈ {months} months at {sessions} sessions/week",
   "Chương trình GDPT môn Tiếng Anh 2018 (Thông tư 32/2018/TT-BGDĐT)":

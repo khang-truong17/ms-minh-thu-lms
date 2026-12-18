@@ -78,13 +78,23 @@ function StepDetailContent({
 }) {
   const t = useT();
   const hpw = hoursPerWeek(facts);
+  const hours = formatRange(step.hours);
   const months = estimateMonths(step.hours, hpw);
-  const sessions = rangeText(facts.sessionsPerWeek) ?? "2";
-  const durationText = t("≈ {hours} giờ · ≈ {months} tháng với nhịp {sessions} buổi/tuần", {
-    hours: formatRange(step.hours),
-    months: formatRange(months),
-    sessions,
-  });
+  const sessions = rangeText(facts.sessionsPerWeek);
+  const isUnderOneMonth = step.hours[1] < hpw * 4.33;
+
+  const durationText = isUnderOneMonth
+    ? t("≈ {hours} giờ", { hours })
+    : sessions
+      ? t("≈ {hours} giờ · ≈ {months} tháng với nhịp {sessions} buổi/tuần", {
+          hours,
+          months: formatRange(months),
+          sessions,
+        })
+      : t("≈ {hours} giờ · ≈ {months} tháng", {
+          hours,
+          months: formatRange(months),
+        });
 
   return (
     <div className={styles.roadmapPanelBody}>
@@ -217,6 +227,7 @@ export function ProgramRoadmap({
   const [selectedEntry, setSelectedEntry] = useState<string | null>(null);
   const [recommendedId, setRecommendedId] = useState<string | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const mobileTriggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const activeIndex = Math.max(
     0,
@@ -246,9 +257,9 @@ export function ProgramRoadmap({
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
     let nextIdx: number | null = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+    if (e.key === "ArrowRight") {
       nextIdx = (idx + 1) % steps.length;
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+    } else if (e.key === "ArrowLeft") {
       nextIdx = (idx - 1 + steps.length) % steps.length;
     } else if (e.key === "Home") {
       nextIdx = 0;
@@ -302,17 +313,16 @@ export function ProgramRoadmap({
         </span>
         <div
           className={styles.roadmapEntryChips}
-          role="radiogroup"
+          role="group"
           aria-label={t(roadmap.entryQuestion)}
         >
           {roadmap.entryOptions.map((opt) => {
-            const checked = selectedEntry === opt.label;
+            const pressed = selectedEntry === opt.label;
             return (
               <button
                 key={opt.label}
                 type="button"
-                role="radio"
-                aria-checked={checked}
+                aria-pressed={pressed}
                 className={styles.roadmapChip}
                 onClick={() => handleEntrySelect(opt.label)}
               >
@@ -392,8 +402,20 @@ export function ProgramRoadmap({
             nextProgram={roadmap.next}
             hasPrev={activeIndex > 0}
             hasNext={activeIndex < steps.length - 1}
-            onPrev={() => activeIndex > 0 && selectStep(steps[activeIndex - 1].id)}
-            onNext={() => activeIndex < steps.length - 1 && selectStep(steps[activeIndex + 1].id)}
+            onPrev={() => {
+              if (activeIndex > 0) {
+                const nextIdx = activeIndex - 1;
+                selectStep(steps[nextIdx].id);
+                window.requestAnimationFrame(() => tabRefs.current[nextIdx]?.focus());
+              }
+            }}
+            onNext={() => {
+              if (activeIndex < steps.length - 1) {
+                const nextIdx = activeIndex + 1;
+                selectStep(steps[nextIdx].id);
+                window.requestAnimationFrame(() => tabRefs.current[nextIdx]?.focus());
+              }
+            }}
           />
         </div>
       </div>
@@ -408,6 +430,9 @@ export function ProgramRoadmap({
           return (
             <div key={step.id} className={styles.roadmapMobileItem} data-open={isOpen ? "true" : undefined}>
               <button
+                ref={(el) => {
+                  mobileTriggerRefs.current[idx] = el;
+                }}
                 type="button"
                 className={styles.roadmapMobileTrigger}
                 aria-expanded={isOpen}
@@ -452,8 +477,20 @@ export function ProgramRoadmap({
                     nextProgram={roadmap.next}
                     hasPrev={idx > 0}
                     hasNext={idx < steps.length - 1}
-                    onPrev={() => idx > 0 && selectStep(steps[idx - 1].id)}
-                    onNext={() => idx < steps.length - 1 && selectStep(steps[idx + 1].id)}
+                    onPrev={() => {
+                      if (idx > 0) {
+                        const nextIdx = idx - 1;
+                        selectStep(steps[nextIdx].id);
+                        window.requestAnimationFrame(() => mobileTriggerRefs.current[nextIdx]?.focus());
+                      }
+                    }}
+                    onNext={() => {
+                      if (idx < steps.length - 1) {
+                        const nextIdx = idx + 1;
+                        selectStep(steps[nextIdx].id);
+                        window.requestAnimationFrame(() => mobileTriggerRefs.current[nextIdx]?.focus());
+                      }
+                    }}
                   />
                 </div>
               )}
