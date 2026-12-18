@@ -21,7 +21,7 @@ const mono = localFont({ src: "./fonts/JetBrainsMono-Variable.woff2", weight: "1
 export const metadata: Metadata = {
   title: { default: "MS. MINH THƯ – English Learning World", template: "%s · MS. MINH THƯ" },
   description: "Lớp tiếng Anh của cô Minh Thư: Thiếu nhi, THCS, IELTS.",
-  // demo: keep out of search results until launch (see src/proxy.ts, src/app/robots.ts)
+  // demo: keep out of search results until launch (see src/app/robots.ts)
   robots: { index: false, follow: false },
 };
 

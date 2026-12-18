@@ -45,3 +45,6 @@ next-env.d.ts
 
 # local screenshot scratch
 /shots/
+
+# Netlify CLI local state
+.netlify
