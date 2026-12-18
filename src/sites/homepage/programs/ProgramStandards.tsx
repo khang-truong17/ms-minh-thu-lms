@@ -9,15 +9,17 @@ import styles from "./Programs.module.css";
 const CAMBRIDGE_SOURCE =
   "https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/";
 
-export function ProgramStandards({ slug }: { slug: ProgramSlug }) {
+export function ProgramStandards({
+  slug,
+  embedded = false,
+}: {
+  slug: ProgramSlug;
+  embedded?: boolean;
+}) {
   const school = SCHOOL_TARGET[slug];
 
-  return (
-    <section className={styles.section} aria-labelledby="prog-standards-title">
-      <h2 id="prog-standards-title" className={styles.sectionTitle}>
-        <T>Đặt trong chuẩn chung</T>
-      </h2>
-
+  const inner = (
+    <>
       {slug === "kids" && school && (
         <div className={styles.cards2}>
           <article className={styles.infoCard}>
@@ -98,24 +100,16 @@ export function ProgramStandards({ slug }: { slug: ProgramSlug }) {
             <table className={styles.dataTable}>
               <thead>
                 <tr>
-                  <th>
-                    <T>Kỹ năng</T>
-                  </th>
-                  <th>
-                    <T>Thời lượng</T>
-                  </th>
-                  <th>
-                    <T>Nội dung</T>
-                  </th>
+                  <th><T>Kỹ năng</T></th>
+                  <th><T>Thời lượng</T></th>
+                  <th><T>Nội dung</T></th>
                 </tr>
               </thead>
               <tbody>
                 {IELTS_SECTIONS.map((row) => (
                   <tr key={row.skill}>
                     <td>
-                      <strong>
-                        <T>{row.skill}</T>
-                      </strong>
+                      <strong><T>{row.skill}</T></strong>
                     </td>
                     <td className={styles.num}>
                       <T>{row.minutes}</T>
@@ -141,6 +135,26 @@ export function ProgramStandards({ slug }: { slug: ProgramSlug }) {
           </p>
         </article>
       )}
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div className={styles.standardsEmbedded}>
+        <h3 className={styles.subTitle}>
+          <T>Đặt trong chuẩn chung</T>
+        </h3>
+        {inner}
+      </div>
+    );
+  }
+
+  return (
+    <section className={styles.section} aria-labelledby="prog-standards-title">
+      <h2 id="prog-standards-title" className={styles.sectionTitle}>
+        <T>Đặt trong chuẩn chung</T>
+      </h2>
+      {inner}
     </section>
   );
 }

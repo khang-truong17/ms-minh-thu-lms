@@ -35,6 +35,22 @@ export function rangeText(xs: readonly number[]): string | null {
   return xs.length === 1 ? String(xs[0]) : `${xs[0]}–${xs[xs.length - 1]}`;
 }
 
+/** Weekly guided hours from programFacts (sessions × minutes / 60), falling back to 3 h/week. */
+export function hoursPerWeek(facts: ProgramFacts): number {
+  const sessions = facts.sessionsPerWeek[0];
+  const minutes = facts.minutesPerSession[0];
+  if (!sessions || !minutes) return 3;
+  return (sessions * minutes) / 60;
+}
+
+export type ProgramTone = "pink" | "mint" | "sky";
+
+export function programTone(slug: ProgramSlug): ProgramTone {
+  if (slug === "kids") return "pink";
+  if (slug === "secondary") return "mint";
+  return "sky";
+}
+
 /** The grade picker on /programs. Grade 1–5 → kids, 6–9 → secondary, 10+ or adult → ielts (from each program's ageRange). */
 export type GradeChoice = "primary" | "lower-secondary" | "upper-secondary-adult";
 export const GRADE_TO_PROGRAM: Readonly<Record<GradeChoice, ProgramSlug>> = {

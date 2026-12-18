@@ -1,16 +1,19 @@
 "use client";
 
+import { ArrowRight, Sparkles } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { SampleDataBadge } from "@/shared/components/brand/SampleDataBadge";
+import { PhotoCta } from "@/shared/components/marketing/PhotoCta";
 import { ButtonLink } from "@/shared/components/ui/Button";
 import { useT } from "@/shared/i18n/I18nProvider";
 import { T } from "@/shared/i18n/T";
 import { HomepageStateGate } from "./HomepageStateGate";
 import homeStyles from "./Homepage.module.css";
 import { CLASSES, PROGRAMS, TUITION_PLANS, type ProgramSlug } from "./mock";
-import { ProgramIllustration } from "./programs/programArt";
+import { PROGRAM_ART } from "./programs/programArt";
 import {
   GRADE_LABEL,
   GRADE_TO_PROGRAM,
@@ -32,6 +35,8 @@ const STAGES = [
   { stage: "THCS", target: "Bậc 2 (A2)" },
   { stage: "THPT / IELTS", target: "Theo mục tiêu band" },
 ] as const;
+
+const TONES = ["pink", "mint", "sky"] as const;
 
 export function ProgramsView() {
   const t = useT();
@@ -64,27 +69,54 @@ export function ProgramsView() {
 
   return (
     <HomepageStateGate>
-      <div className={styles.pageWrap}>
-        <div className={homeStyles.pageHeader}>
-          <div>
-            <p className={homeStyles.eyebrow}>
+      <div className={styles.listPageWrap}>
+        {/* 1. Centered Edefy Hero */}
+        <header className={styles.listHero}>
+          <div className={styles.listHeroMeta}>
+            <span className={styles.listHeroPill}>
               <T>Đào tạo</T>
-            </p>
-            <h1 className={homeStyles.pageTitle}>
-              <T>Ba chương trình, một lộ trình theo từng độ tuổi</T>
-            </h1>
-            <p className={homeStyles.pageLead}>
-              <T>Tiếng Anh Thiếu nhi → THCS (Lớp 6 – 9) → IELTS nối tiếp nhau.</T>
-            </p>
+            </span>
+            <SampleDataBadge />
           </div>
-          <SampleDataBadge />
-        </div>
+          <h1 className={styles.listHeroTitle}>
+            <T>Ba chương trình, một lộ trình theo từng độ tuổi</T>
+          </h1>
+          <p className={styles.listHeroLead}>
+            <T>Tiếng Anh Thiếu nhi → THCS (Lớp 6 – 9) → IELTS nối tiếp nhau.</T>
+          </p>
 
-        <section className={styles.section} aria-labelledby="grade-picker-title">
-          <h2 id="grade-picker-title" className={styles.sectionTitle}>
+          <div className={styles.listHeroMedia} aria-hidden="true">
+            <div className={styles.listHeroFrame}>
+              <Image
+                src="/illustrations/storybook/study-kit.webp"
+                alt=""
+                width={640}
+                height={425}
+                priority
+                unoptimized
+                className={styles.listHeroImg}
+              />
+            </div>
+            <div className={styles.listHeroFrame}>
+              <Image
+                src="/illustrations/storybook/student-thinking.webp"
+                alt=""
+                width={406}
+                height={640}
+                priority
+                unoptimized
+                className={styles.listHeroImg}
+              />
+            </div>
+          </div>
+        </header>
+
+        {/* 2. Grade Picker (preserves ?grade= URL sync) */}
+        <section className={styles.listPickerSection} aria-labelledby="grade-picker-title">
+          <h2 id="grade-picker-title" className={styles.listCenteredTitle}>
             <T>Con bạn đang học…</T>
           </h2>
-          <div className={styles.chipsRow} role="group" aria-labelledby="grade-picker-title">
+          <div className={styles.listChipsRow} role="group" aria-labelledby="grade-picker-title">
             {GRADE_CHOICES.map((g) => (
               <button
                 key={g}
@@ -97,74 +129,127 @@ export function ProgramsView() {
               </button>
             ))}
           </div>
-          <p className={styles.mutedText} aria-live="polite">
+          <p className={styles.listPickerNote} aria-live="polite">
             {selectedProgram ? t("Gợi ý: {name}", { name: t(selectedProgram.name) }) : ""}
           </p>
         </section>
 
-        <section className={styles.cards3} aria-label={t("Danh sách 3 chương trình")}>
-          {PROGRAMS.map((p) => {
-            const facts = programFacts(p.slug, CLASSES);
-            const sessions = rangeText(facts.sessionsPerWeek);
-            const minFee = fromPerLesson(TUITION_PLANS.filter((pl) => pl.programSlug === p.slug));
-            const isSelected = selectedSlug === p.slug;
-            return (
-              <article
-                key={p.slug}
-                ref={(el) => {
-                  cardRefs.current[p.slug] = el;
-                }}
-                aria-current={isSelected ? "true" : undefined}
-                className={`${styles.infoCard} ${isSelected ? styles.infoCardSelected : ""}`}
-              >
-                <ProgramIllustration slug={p.slug} />
-                <div>
-                  <span className={homeStyles.pill}>
-                    <T>{p.ageRange}</T>
-                  </span>
-                </div>
-                <h2 className={styles.subTitle}>
-                  <T>{p.name}</T>
-                </h2>
-                <p className={styles.mutedText}>
-                  <T>{p.summary}</T>
-                </p>
-                <ul className={`${styles.checkList} ${styles.num}`}>
-                  {sessions && (
-                    <li className={styles.metaSource}>
-                      {t("{sessions} buổi/tuần", { sessions })}
-                    </li>
-                  )}
-                  {minFee != null && (
-                    <li className={styles.metaSource}>
-                      {t("Từ {price} / buổi (mẫu)", { price: formatVnd(minFee) })}
-                    </li>
-                  )}
-                  <li className={styles.metaSource}>
-                    {t("{n} lớp đang mở", { n: facts.openClasses })}
-                  </li>
-                </ul>
-                <div style={{ marginTop: "auto", paddingTop: "var(--space-2)" }}>
-                  <ButtonLink href={`/programs/${p.slug}`} variant="primary">
-                    <T>Xem chương trình</T>
-                    <span className={styles.srOnly}>
-                      {" "}
-                      <T>{p.name}</T>
+        {/* 3. Programs Overview: 3 Two-Layer Cards */}
+        <section className={styles.listOverviewSection} aria-labelledby="prog-overview-title">
+          <div className={styles.listSectionHead}>
+            <p className={styles.listKicker}>
+              <Sparkles size={14} aria-hidden="true" />
+              <T>Đào tạo</T>
+            </p>
+            <h2 id="prog-overview-title" className={styles.listSectionTitle}>
+              <T>Danh sách 3 chương trình</T>
+            </h2>
+          </div>
+
+          <div className={styles.listCards3}>
+            {PROGRAMS.map((p, idx) => {
+              const facts = programFacts(p.slug, CLASSES);
+              const sessions = rangeText(facts.sessionsPerWeek);
+              const minFee = fromPerLesson(TUITION_PLANS.filter((pl) => pl.programSlug === p.slug));
+              const isSelected = selectedSlug === p.slug;
+              const tone = TONES[idx % TONES.length];
+
+              return (
+                <article
+                  key={p.slug}
+                  ref={(el) => {
+                    cardRefs.current[p.slug] = el;
+                  }}
+                  aria-current={isSelected ? "true" : undefined}
+                  data-tone={tone}
+                  data-selected={isSelected ? "true" : "false"}
+                  className={styles.twoLayerCard}
+                >
+                  <div className={styles.twoLayerMedia} aria-hidden="true">
+                    <span className={styles.twoLayerArt}>
+                      <Image
+                        src={PROGRAM_ART[p.slug].day}
+                        alt=""
+                        width={960}
+                        height={640}
+                        loading="eager"
+                        unoptimized
+                        className={styles.twoLayerDay}
+                      />
+                      <Image
+                        src={PROGRAM_ART[p.slug].evening}
+                        alt=""
+                        width={960}
+                        height={640}
+                        loading="eager"
+                        unoptimized
+                        className={styles.twoLayerEvening}
+                      />
                     </span>
-                  </ButtonLink>
-                </div>
-              </article>
-            );
-          })}
+                  </div>
+
+                  <div className={styles.twoLayerBody}>
+                    <div className={styles.twoLayerPills}>
+                      <span className={homeStyles.pill}>
+                        <T>{p.ageRange}</T>
+                      </span>
+                      {isSelected && (
+                        <span className={styles.recommendedPill}>
+                          <T>Gợi ý</T>
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className={styles.subTitle}>
+                      <T>{p.name}</T>
+                    </h3>
+                    <p className={styles.mutedText}>
+                      <T>{p.summary}</T>
+                    </p>
+
+                    <ul className={`${styles.twoLayerFacts} ${styles.num}`}>
+                      {sessions && (
+                        <li className={styles.metaSource}>
+                          {t("{sessions} buổi/tuần", { sessions })}
+                        </li>
+                      )}
+                      {minFee != null && (
+                        <li className={styles.metaSource}>
+                          {t("Từ {price} / buổi (mẫu)", { price: formatVnd(minFee) })}
+                        </li>
+                      )}
+                      <li className={styles.metaSource}>
+                        {t("{n} lớp đang mở", { n: facts.openClasses })}
+                      </li>
+                    </ul>
+
+                    <div className={styles.twoLayerAction}>
+                      <ButtonLink href={`/programs/${p.slug}`} variant="outline">
+                        <T>Xem chương trình</T>
+                        <ArrowRight size={15} aria-hidden="true" />
+                        <span className={styles.srOnly}>
+                          {" "}
+                          <T>{p.name}</T>
+                        </span>
+                      </ButtonLink>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="prog-path-title">
-          <h2 id="prog-path-title" className={styles.sectionTitle}>
-            <T>Lộ trình nối tiếp</T>
-          </h2>
-          <div className={styles.stageTrack}>
+        {/* 4. Sequence Roadmap */}
+        <section className={styles.listSection} aria-labelledby="prog-path-title">
+          <div className={styles.listSectionHead}>
+            <h2 id="prog-path-title" className={styles.listSectionTitle}>
+              <T>Lộ trình nối tiếp</T>
+            </h2>
+          </div>
+          <div className={styles.listStageTrack}>
             {STAGES.map((s) => (
-              <div key={s.stage} className={styles.infoCard}>
+              <div key={s.stage} className={styles.listStageCard}>
                 <span className={styles.glanceLabel}>
                   <T>{s.stage}</T>
                 </span>
@@ -174,16 +259,20 @@ export function ProgramsView() {
               </div>
             ))}
           </div>
-          <p className={styles.metaSource}>
+          <p className={`${styles.metaSource} ${styles.listCenteredSource}`}>
             <T>Nguồn:</T> <T>Thông tư 32/2018/TT-BGDĐT</T>
           </p>
         </section>
 
-        <section className={styles.section} aria-labelledby="prog-compare-title">
-          <h2 id="prog-compare-title" className={styles.sectionTitle}>
-            <T>So sánh 3 chương trình</T>
-          </h2>
-          <div className={`${styles.tableWrap} ${styles.desktopOnly}`}>
+        {/* 5. Comparison Table / Mobile Cards */}
+        <section className={styles.listSection} aria-labelledby="prog-compare-title">
+          <div className={styles.listSectionHead}>
+            <h2 id="prog-compare-title" className={styles.listSectionTitle}>
+              <T>So sánh 3 chương trình</T>
+            </h2>
+          </div>
+
+          <div className={`${styles.listTableWrap} ${styles.desktopOnly}`}>
             <table className={styles.dataTable}>
               <thead>
                 <tr>
@@ -235,7 +324,7 @@ export function ProgramsView() {
                 TUITION_PLANS.filter((pl) => pl.programSlug === p.slug),
               );
               return (
-                <article key={p.slug} className={styles.infoCard}>
+                <article key={p.slug} className={styles.listStageCard}>
                   <h3 className={styles.subTitle}><T>{p.name}</T></h3>
                   <p className={styles.mutedText}><T>{p.ageRange}</T> · <T>{p.goal}</T></p>
                   {sessions && (
@@ -257,15 +346,24 @@ export function ProgramsView() {
           </div>
         </section>
 
-        <section className={styles.infoCard} aria-labelledby="prog-bottom-cta">
-          <h2 id="prog-bottom-cta" className={styles.subTitle}>
-            <T>Chưa chắc chọn chương trình nào?</T>
-          </h2>
-          <div>
-            <ButtonLink href="/admissions/placement-test" variant="primary">
-              <T>Đặt lịch kiểm tra đầu vào</T>
-            </ButtonLink>
-          </div>
+        {/* 6. Full-bleed Edefy Closing CTA Band */}
+        <section className={styles.listClosingBand} aria-labelledby="prog-bottom-cta">
+          <PhotoCta photo="/illustrations/photo/hero/consult.webp">
+            <h2 id="prog-bottom-cta" className={styles.listClosingTitle}>
+              <T>Chưa chắc chọn chương trình nào?</T>
+            </h2>
+            <p className={styles.listClosingLead}>
+              <T>Tiếng Anh Thiếu nhi → THCS (Lớp 6 – 9) → IELTS nối tiếp nhau.</T>
+            </p>
+            <div className={styles.listClosingActions}>
+              <ButtonLink href="/admissions/placement-test" variant="primary">
+                <T>Đặt lịch kiểm tra đầu vào</T>
+              </ButtonLink>
+              <ButtonLink href="/classes/schedule" variant="accent">
+                <T>Xem lịch khai giảng</T>
+              </ButtonLink>
+            </div>
+          </PhotoCta>
         </section>
       </div>
     </HomepageStateGate>

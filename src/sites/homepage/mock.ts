@@ -102,6 +102,8 @@ export interface ArticleItem {
   cover?: ArticleCover;
   body: readonly ArticleBlock[];
   published: boolean;
+  /** cô Thư pins one article as "Tin nổi bật"; without a pin the newest one leads */
+  featured?: boolean;
 }
 
 export interface FaqItem {
@@ -292,6 +294,49 @@ export const CLASSES: readonly ClassItem[] = [
   },
 ];
 
+/** HS-03 "Đang học": classes already under way. SAMPLE ONLY (shown with SampleDataBadge) until cô Thư sends the real roster;
+ *  kept apart from CLASSES so running classes never appear in enrolment, calendar or class-detail lists. */
+export interface RunningClass {
+  id: string;
+  name: string;
+  programName: string;
+  format: ClassFormat;
+  schedule: string;
+  /** first lesson, ISO YYYY-MM-DD */
+  startedOn: string;
+  sessionsDone: number;
+  sessionsTotal: number;
+  seatsTaken: number;
+  seatsTotal: number;
+}
+
+export const RUNNING_CLASSES: readonly RunningClass[] = [
+  {
+    id: "run-kids-flyers",
+    name: "Kids Flyers C (8–10 tuổi)",
+    programName: "Thiếu nhi",
+    format: "Offline",
+    schedule: "Thứ 3 – Thứ 5 · 9:45 – 11:00 sáng",
+    startedOn: "2026-10-06",
+    sessionsDone: 18,
+    sessionsTotal: 32,
+    seatsTaken: 12,
+    seatsTotal: 15,
+  },
+  {
+    id: "run-ielts-pre",
+    name: "IELTS Pre-Intermediate",
+    programName: "IELTS",
+    format: "Online",
+    schedule: "Thứ 3 & Thứ 6 · 20:00 – 21:30",
+    startedOn: "2026-11-03",
+    sessionsDone: 11,
+    sessionsTotal: 24,
+    seatsTaken: 8,
+    seatsTotal: 10,
+  },
+];
+
 export const TUITION_PLANS: readonly TuitionPlan[] = [
   {
     id: "plan-kids-offline",
@@ -377,11 +422,10 @@ export const TEACHER_PROFILE: TeacherProfile = {
   name: "Cô Minh Thư",
   role: "Giáo viên phụ trách & sáng lập lớp học",
   philosophy: "Truyền cảm hứng học tập – Đào tạo bài bản – Tiến bộ mỗi ngày.",
-  // owner-provided 2026-12-10 (tuyển sinh posters); certificate scans still pending for LS-16 (D-31)
+  // owner-provided 2026-12-10 (tuyển sinh posters); certificate scans received 2026-12-13 (LS-16, D-31)
   d31Verified: false,
   verifiedSummary: "IELTS 7.0 · Chứng chỉ TESOL · 4 năm kinh nghiệm giảng dạy",
   pendingItems: [
-    "Bản chụp chứng chỉ IELTS và TESOL (đang chờ cô Thư gửi để đăng ở mục chứng chỉ)",
     "Ảnh chân dung chính thức của giáo viên (đang chờ cung cấp)",
   ],
 };

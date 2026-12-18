@@ -113,13 +113,22 @@
   }
 }
 
-/* up to 5 photos: one level row; tiles shrink in proportion to their basis, so every photo keeps its ratio */
+/* section variant (home, landing): rows sized from the gallery's own width so about two photos share a row
+   and read large; three landscape photos never fit, so the row wraps instead of shrinking them */
 @media (min-width: 768px) {
-  .grid:not(:has(> li:nth-child(6))) {
+  .grid:not(.gridPage) {
+    container-type: inline-size;
+    --row-h: 30cqw;
+  }
+}
+
+/* page variant with up to 5 photos: one level row; tiles shrink in proportion to their basis, so every photo keeps its ratio */
+@media (min-width: 768px) {
+  .gridPage:not(:has(> li:nth-child(6))) {
     flex-wrap: nowrap;
   }
 
-  .grid:not(:has(> li:nth-child(6)))::after {
+  .gridPage:not(:has(> li:nth-child(6)))::after {
     display: none;
   }
 }

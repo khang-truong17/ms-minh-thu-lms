@@ -93,8 +93,8 @@ export function BlogListView() {
 
   const visible =
     cat === "Tất cả" ? published : published.filter((a) => a.category === cat);
-  const featured = cat === "Tất cả" ? visible[0] : undefined;
-  const gridArticles = featured ? visible.slice(1) : visible;
+  const featured = cat === "Tất cả" ? (visible.find((a) => a.featured) ?? visible[0]) : undefined;
+  const gridArticles = featured ? visible.filter((a) => a !== featured) : visible;
 
   return (
     <HomepageStateGate

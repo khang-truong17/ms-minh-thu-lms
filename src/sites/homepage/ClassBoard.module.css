@@ -1,0 +1,486 @@
+/* HS-03 class board: hook strip, tabs, upcoming + running cards, closing CTA band. Tokens only. */
+.board {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  color: var(--color-semantic-text-brand-strong);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+}
+
+.kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(var(--text-2xl-size), 3vw, var(--text-3xl-size));
+  color: var(--color-semantic-text-primary);
+}
+
+.headAside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  color: var(--color-semantic-text-brand-strong);
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- hook: the next class to open, with a real countdown ---------- */
+.hook {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(110deg, var(--color-semantic-bg-card-pastel-pink), var(--color-semantic-bg-card-peach));
+  border: 1px solid var(--color-semantic-decorative-blush);
+}
+
+.hookIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-brand-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.hookText {
+  min-width: 0;
+}
+
+.hookLabel {
+  margin: 0;
+  color: var(--color-semantic-text-brand-strong);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+}
+
+.hookName {
+  margin: 2px 0 0;
+  color: var(--color-semantic-text-primary);
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-bold);
+}
+
+.hookCount {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  line-height: 1.1;
+}
+
+.hookCount strong {
+  color: var(--color-semantic-text-brand-strong);
+  font-size: var(--text-3xl-size);
+  font-weight: var(--weight-extrabold);
+  font-variant-numeric: tabular-nums;
+}
+
+.hookCount span {
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+}
+
+/* CTA arrow nudges forward on hover */
+.cta svg {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.cta:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- tabs + cards ---------- */
+/* grid/flex parents default to min-content width; let them shrink so the phone swipe row scrolls inside */
+.board > *,
+.tabs,
+.tabs [role="tabpanel"] {
+  min-width: 0;
+}
+
+.tabs [role="tablist"] {
+  border-bottom-color: var(--color-semantic-decorative-sky);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* at most three per row: five upcoming classes read 3 + 2, never 4 + an orphan */
+  grid-template-columns: repeat(auto-fill, minmax(max(280px, calc((100% - 2 * var(--space-4)) / 3)), 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    var(--cls-bg-tint, var(--color-semantic-bg-card)) 0%,
+    var(--color-semantic-bg-card) 48%
+  );
+  border: 1.5px solid var(--cls-border, var(--color-semantic-decorative-sky));
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--cls-accent, var(--color-semantic-text-accent-sky));
+}
+
+.card[data-program="kids"] {
+  --cls-accent: var(--color-semantic-text-brand-strong);
+  --cls-border: var(--color-semantic-decorative-blush);
+  --cls-bg-tint: var(--color-semantic-bg-subtle);
+  --cls-pill-bg: var(--color-semantic-bg-card-pastel-pink);
+}
+
+.card[data-program="secondary"] {
+  --cls-accent: var(--color-semantic-text-accent-mint);
+  --cls-border: var(--color-semantic-decorative-mint);
+  --cls-bg-tint: var(--color-semantic-bg-subtle-mint);
+  --cls-pill-bg: var(--color-semantic-bg-card-mint);
+}
+
+.card[data-program="ielts"] {
+  --cls-accent: var(--color-semantic-text-accent-sky);
+  --cls-border: var(--color-semantic-decorative-sky);
+  --cls-bg-tint: var(--color-semantic-bg-subtle-sky);
+  --cls-pill-bg: var(--color-semantic-bg-card-sky);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cardBadges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.programTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--cls-pill-bg, var(--color-semantic-bg-subtle-sky));
+  border: 1px solid var(--cls-border, var(--color-semantic-decorative-sky));
+  color: var(--cls-accent, var(--color-semantic-text-accent-sky));
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+}
+
+.hot {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning-text);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--text-lg-size);
+  line-height: 1.3;
+}
+
+.cardTitle a {
+  color: var(--color-semantic-text-primary);
+  text-decoration: none;
+}
+
+.cardTitle a:hover {
+  color: var(--color-semantic-text-brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+}
+
+.facts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.facts svg {
+  flex-shrink: 0;
+  color: var(--cls-accent, var(--color-semantic-text-accent-sky));
+}
+
+.countdown {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--cls-pill-bg, var(--color-semantic-bg-subtle-sky));
+  color: var(--cls-accent, var(--color-semantic-text-accent-sky));
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- seat / progress meter ---------- */
+.meter {
+  --meter-ink: var(--cls-accent, var(--color-semantic-text-accent-sky));
+  display: grid;
+  gap: var(--space-1);
+  margin-top: auto;
+}
+
+.meter[data-state="few"],
+.meter[data-state="full"] {
+  --meter-ink: var(--color-semantic-text-brand-strong);
+}
+
+.meter[data-state="progress"] {
+  --meter-ink: var(--color-semantic-text-accent-mint);
+}
+
+.meterTrack {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-subtle);
+  overflow: hidden;
+}
+
+/* fills from zero when the card first renders */
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--meter-ink);
+  transform-origin: left;
+  animation: meterGrow 900ms var(--ease-standard) both;
+}
+
+@keyframes meterGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.meterText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.meterText strong {
+  margin-left: auto;
+  color: var(--meter-ink);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* ---------- running classes ---------- */
+.running {
+  /* Inherits program border/tint from [data-program] */
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-semantic-text-accent-mint);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.liveDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.liveDot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  animation: livePulse 1.8s ease-out infinite;
+}
+
+@keyframes livePulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.runningNote,
+.empty {
+  margin: 0 0 var(--space-4);
+  max-width: 72ch;
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+}
+
+/* ---------- closing call to action ---------- */
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-subtle-sky);
+}
+
+.bandTitle {
+  margin: 0;
+  color: var(--color-semantic-text-primary);
+  font-weight: var(--weight-bold);
+}
+
+.bandText {
+  margin: 2px 0 0;
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-sm-size);
+}
+
+.bandActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+@media (max-width: 899px) {
+  .hook {
+    grid-template-columns: auto 1fr;
+    padding: var(--space-5);
+  }
+
+  .hookCount {
+    justify-items: start;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .hook .cta {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* phones: one swipeable row; the next card peeks in so it reads as more to see */
+@media (max-width: 599px) {
+  .grid {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 85%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-2);
+    scrollbar-width: thin;
+  }
+
+  .grid > li {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cta svg {
+    transition: none;
+  }
+
+  .card:hover,
+  .cta:hover svg {
+    transform: none;
+  }
+
+  .meterFill,
+  .liveDot::after {
+    animation: none;
+  }
+}

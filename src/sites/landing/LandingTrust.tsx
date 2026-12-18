@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Expand, ExternalLink, ImageIcon, MessageCircleHeart, Pause, Play, ShieldCheck } from "lucide-react";
+import { Check, Copy, EyeOff, Expand, ExternalLink, FileText, ImageIcon, MessageCircleHeart, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { useState, type PointerEvent, type ReactNode } from "react";
 import { Dialog } from "@/shared/components/ui/Dialog";
@@ -8,7 +8,7 @@ import { Tabs } from "@/shared/components/ui/Tabs";
 import {
   DRAFT_SHOW_EMPTY_FRAMES,
   getPublishableFeedback,
-  getVerifiedCredentials,
+  getPublishableCredentials,
   safeVerifyUrl,
   type Credential,
   type FeedbackItem,
@@ -39,11 +39,23 @@ function ZoomDialog({ zoom, onClose }: { zoom: Zoom; onClose: () => void }) {
   );
 }
 
-function ZoomButton({ image, caption, onZoom, className }: { image: MediaImage; caption: string; onZoom: (z: Zoom) => void; className: string }) {
+function ZoomButton({
+  image,
+  caption,
+  onZoom,
+  className,
+  sizes = "(max-width: 640px) 92vw, 380px",
+}: {
+  image: MediaImage;
+  caption: string;
+  onZoom: (z: Zoom) => void;
+  className: string;
+  sizes?: string;
+}) {
   const t = useT();
   return (
     <button type="button" className={className} onClick={() => onZoom({ image, caption })} aria-label={t("Xem ảnh lớn: {caption}", { caption })}>
-      <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 640px) 92vw, 380px" />
+      <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={sizes} />
       <span aria-hidden="true" className={styles.zoomHint}>
         <Expand size={16} />
       </span>
@@ -52,7 +64,7 @@ function ZoomButton({ image, caption, onZoom, className }: { image: MediaImage; 
 }
 
 /** Certificate matte: double rule + corner ornaments (after the MOS certificate frame), tilt + glare on mouse only. */
-function CertFrame({ children, empty = false }: { children: ReactNode; empty?: boolean }) {
+function CertFrame({ children, empty = false, stage = false }: { children: ReactNode; empty?: boolean; stage?: boolean }) {
   function tilt(e: PointerEvent<HTMLDivElement>) {
     if (e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -69,7 +81,7 @@ function CertFrame({ children, empty = false }: { children: ReactNode; empty?: b
     ["--rx", "--ry", "--gx", "--gy"].forEach((k) => st.removeProperty(k));
   }
   return (
-    <div className={`${styles.certFrame} ${empty ? "" : styles.certFrameLive}`} onPointerMove={empty ? undefined : tilt} onPointerLeave={empty ? undefined : reset}>
+    <div className={`${styles.certFrame} ${empty ? "" : styles.certFrameLive} ${stage ? styles.stageFrame : ""}`} onPointerMove={empty ? undefined : tilt} onPointerLeave={empty ? undefined : reset}>
       <span aria-hidden="true" className={styles.corners}>
         <span />
         <span />
@@ -115,46 +127,70 @@ function VerifyStrip({ credential }: { credential: Credential }) {
   );
 }
 
-function VerifiedCredentialCard({
-  c,
-  onZoom,
-  clone = false,
-}: {
-  c: Credential;
-  onZoom: (z: Zoom) => void;
-  clone?: boolean;
-}) {
+/** One credential on the 3D stage (after MOS InteractiveCert3DPreview): tilting scan + the facts printed on it. */
+function CredentialStage({ c, onZoom }: { c: Credential; onZoom: (z: Zoom) => void }) {
+  const t = useT();
   return (
-    <li className={styles.certCard} aria-hidden={clone || undefined}>
-      <CertFrame empty={clone}>
-        {clone ? (
-          <div className={styles.certImage}>
-            <Image src={c.image.src} alt="" width={c.image.width} height={c.image.height} sizes="(max-width: 640px) 92vw, 320px" />
-          </div>
-        ) : (
-          <ZoomButton image={c.image} caption={c.title} onZoom={onZoom} className={styles.certImage} />
-        )}
+    <div className={styles.stage}>
+      <CertFrame stage>
+        <ZoomButton
+          image={c.image}
+          caption={t(c.title)}
+          onZoom={onZoom}
+          className={`${styles.certImage} ${styles.stageImage}`}
+          sizes="(max-width: 899px) 92vw, 640px"
+        />
       </CertFrame>
-      <div className={styles.certBody}>
-        <h3 className={styles.certTitle}><T>{c.title}</T></h3>
-        <p className={styles.certMeta}>
-          {c.issuer}
-          {c.issued ? ` · ${c.issued}` : ""}
-        </p>
-        <p className={styles.verified}>
-          <ShieldCheck size={16} aria-hidden="true" />
-          <T>Đã đối chiếu bản gốc</T>
-        </p>
-        {!clone && <VerifyStrip credential={c} />}
+      <div className={styles.stageInfo}>
+        <p className={styles.stageIssuer}>{c.issuer}</p>
+        <h3 className={styles.stageTitle}><T>{c.title}</T></h3>
+        {c.issued && (
+          <p className={styles.certMeta}>
+            <T>Ngày cấp</T> {c.issued}
+          </p>
+        )}
+        {c.facts && c.facts.length > 0 && (
+          <dl className={styles.facts}>
+            {c.facts.map((f) => (
+              <div key={f.label} className={styles.fact}>
+                <dt><T>{f.label}</T></dt>
+                <dd><T>{f.value}</T></dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {c.note && (
+          <p className={styles.stageNote}>
+            <FileText size={16} aria-hidden="true" />
+            <T>{c.note}</T>
+          </p>
+        )}
+        <div className={styles.badges}>
+          <p className={styles.verified}>
+            <ShieldCheck size={16} aria-hidden="true" />
+            <T>{c.verifiedOn ? "Đã đối chiếu bản gốc" : "Bản chụp do cô Thư cung cấp"}</T>
+          </p>
+          {c.covered && c.covered.length > 0 && (
+            <p className={styles.covered}>
+              <EyeOff size={16} aria-hidden="true" />
+              {t("Đã che: {items}", { items: c.covered.map((x) => t(x)).join(", ") })}
+            </p>
+          )}
+        </div>
+        <VerifyStrip credential={c} />
+        <button type="button" className={styles.stageZoom} onClick={() => onZoom({ image: c.image, caption: t(c.title) })}>
+          <Expand size={16} aria-hidden="true" />
+          <T>Xem ảnh lớn</T>
+        </button>
       </div>
-    </li>
+    </div>
   );
 }
 
-function EmptyCredentialCard({ n, clone = false }: { n: number; clone?: boolean }) {
+function EmptyCredentialCard({ n }: { n: number }) {
   const t = useT();
   return (
-    <li className={`${styles.certCard} ${styles.frame}`} aria-hidden={clone || undefined}>
+    <li className={`${styles.certCard} ${styles.frame}`}>
       <CertFrame empty>
         <div className={`${styles.certImage} ${styles.frameImage}`}>
           <ImageIcon size={28} aria-hidden="true" />
@@ -169,28 +205,13 @@ function EmptyCredentialCard({ n, clone = false }: { n: number; clone?: boolean 
   );
 }
 
-/** LS-16: teacher certificates and degrees. Shows only items verified against the original (D-31). */
+/** LS-16: teacher certificates and degrees: tabs + 3D stage + thumbnail deck (MOS pattern). Scans only, personal data covered (D-31). */
 export function CredentialsSection({ items }: { items: readonly Credential[] }) {
   const t = useT();
-  const verified = getVerifiedCredentials(items);
+  const shown = getPublishableCredentials(items);
   const [zoom, setZoom] = useState<Zoom>(null);
-  const [paused, setPaused] = useState(false);
-  if (verified.length === 0 && !DRAFT_SHOW_EMPTY_FRAMES) return null;
-
-  const renderGroup = (clone: boolean) => (
-    <ul
-      className={styles.certMarqueeGroup}
-      data-marquee-clone={clone ? "true" : undefined}
-      aria-hidden={clone || undefined}
-      aria-label={clone ? undefined : t(verified.length > 0 ? "Danh sách chứng chỉ" : "Khung chờ chứng chỉ")}
-    >
-      {verified.length > 0
-        ? verified.map((c) => (
-            <VerifiedCredentialCard key={`${clone ? "c-" : ""}${c.id}`} c={c} onZoom={setZoom} clone={clone} />
-          ))
-        : [1, 2, 3].map((n) => <EmptyCredentialCard key={`${clone ? "c-" : ""}${n}`} n={n} clone={clone} />)}
-    </ul>
-  );
+  const [active, setActive] = useState(shown[0]?.id ?? "");
+  if (shown.length === 0 && !DRAFT_SHOW_EMPTY_FRAMES) return null;
 
   return (
     <section id="ls-16" className={landing.sectionSky} aria-labelledby="ls-16-title">
@@ -201,32 +222,50 @@ export function CredentialsSection({ items }: { items: readonly Credential[] }) 
               <T>Chứng chỉ & bằng cấp của cô Minh Thư</T>
             </h2>
             <p className={landing.sectionSubtitle}>
-              <T>Mỗi chứng chỉ được đối chiếu với bản gốc trước khi đăng. Bấm vào ảnh để xem rõ.</T>
+              <T>Bản chụp chứng chỉ thật do cô Thư gửi. Ngày sinh, số định danh và số hiệu văn bằng đã được che. Bấm vào ảnh để xem rõ.</T>
             </p>
           </div>
-          <button
-            type="button"
-            className={styles.marqueeToggle}
-            aria-pressed={paused}
-            aria-label={t(paused ? "Tiếp tục chạy chứng chỉ" : "Tạm dừng chạy chứng chỉ")}
-            title={t(paused ? "Tiếp tục" : "Tạm dừng")}
-            onClick={() => setPaused((p) => !p)}
-          >
-            {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-          </button>
         </div>
 
-        <div className={`${styles.certMarqueeViewport} ${paused ? styles.certMarqueePaused : ""}`}>
-          <div className={styles.certMarqueeTrack}>
-            {renderGroup(false)}
-            {renderGroup(true)}
-          </div>
-        </div>
-
-        {verified.length === 0 && (
-          <p className={styles.frameNote}>
-            <T>Khung chờ: chứng chỉ thật hiện ở đây sau khi cô Thư gửi bản chụp và đội dự án đối chiếu bản gốc (D-31). Chưa đăng bất kỳ thông tin bằng cấp nào.</T>
-          </p>
+        {shown.length > 0 ? (
+          <>
+            <Tabs
+              ariaLabel={t("Danh sách chứng chỉ")}
+              className={styles.certTabs}
+              value={active}
+              onValueChange={setActive}
+              items={shown.map((c) => ({ value: c.id, label: t(c.tab), content: <CredentialStage c={c} onZoom={setZoom} /> }))}
+            />
+            <ul className={styles.deck} aria-label={t("Chọn nhanh chứng chỉ")}>
+              {shown.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    className={styles.deckItem}
+                    aria-current={c.id === active || undefined}
+                    onClick={() => setActive(c.id)}
+                  >
+                    <span className={styles.deckThumb}>
+                      <Image src={c.image.src} alt="" width={c.image.width} height={c.image.height} sizes="72px" />
+                    </span>
+                    <span className={styles.deckText}>
+                      <span className={styles.deckTitle}><T>{c.tab}</T></span>
+                      <span className={styles.deckMeta}>{c.issued}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <>
+            <ul className={styles.deck} aria-label={t("Khung chờ chứng chỉ")}>
+              {[1, 2, 3].map((n) => <EmptyCredentialCard key={n} n={n} />)}
+            </ul>
+            <p className={styles.frameNote}>
+              <T>Khung chờ: chứng chỉ thật hiện ở đây sau khi cô Thư gửi bản chụp và đội dự án đối chiếu bản gốc (D-31). Chưa đăng bất kỳ thông tin bằng cấp nào.</T>
+            </p>
+          </>
         )}
       </div>
       <ZoomDialog zoom={zoom} onClose={() => setZoom(null)} />

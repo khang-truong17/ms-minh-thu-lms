@@ -9,12 +9,22 @@ export type MediaImage = { src: string; width: number; height: number; alt: stri
 
 export type Credential = {
   id: string;
-  /** e.g. the certificate name exactly as printed */
+  /** short tab label */
+  tab: string;
+  /** the certificate name as printed (Vietnamese side when bilingual) */
   title: string;
   issuer: string;
-  /** YYYY or YYYY-MM as printed */
+  /** MM/YYYY as printed */
   issued?: string;
+  /** printed facts worth reading at a glance: grade, scores, course dates */
+  facts?: readonly { label: string; value: string }[];
+  /** status the document itself states, e.g. a completion letter awaiting the certificate */
+  note?: string;
   image: MediaImage;
+  /** date cô Thư (via the owner) sent the scan; required to publish */
+  providedOn?: string;
+  /** what was covered on the scan before publishing; must be set (may be empty) to publish */
+  covered?: readonly string[];
   /** set only after the project team compared the scan with the original (D-31) */
   verifiedOn?: string;
   /** issuer's public verification page + code printed on the certificate (e.g. Cambridge/British Council/ETS lookup) */
@@ -42,8 +52,57 @@ export type FeedbackItem = {
   };
 };
 
-// Empty until real, verified material arrives. Do not add sample entries here.
-export const CREDENTIALS: readonly Credential[] = [];
+// LS-16 / D-31: scans sent by the owner 2026-12-13. Facts below are copied from the scans, nothing added.
+// Covered before publishing (public repo + public page): date/place of birth, national ID, candidate photo,
+// serial/register numbers, IELTS candidate & TRF numbers. Originals are kept outside the repo.
+const SCAN = "2026-12-13";
+const DOB = "ngày sinh";
+export const CREDENTIALS: readonly Credential[] = [
+  {
+    id: "ielts", tab: "IELTS 7.0", title: "IELTS Academic, Overall Band 7.0 (CEFR C1)",
+    issuer: "IDP Education Việt Nam (British Council, IDP, Cambridge English)", issued: "08/2024",
+    facts: [
+      { label: "Listening", value: "7.0" }, { label: "Reading", value: "7.5" }, { label: "Writing", value: "6.5" },
+      { label: "Speaking", value: "6.0" }, { label: "Overall", value: "7.0" },
+    ],
+    image: { src: "/images/credentials/ielts-academic-trf.webp", width: 1318, height: 1800,
+      alt: "Phiếu điểm IELTS Academic của Huỳnh Quốc Minh Thư, thi ngày 18/08/2024: Nghe 7.0, Đọc 7.5, Viết 6.5, Nói 6.0, tổng 7.0, CEFR C1. Số định danh, ngày sinh, ảnh thẻ, số báo danh và số phiếu điểm đã được che." },
+    providedOn: SCAN, covered: ["số định danh", DOB, "ảnh thẻ", "số báo danh", "số phiếu điểm"],
+  },
+  {
+    id: "cu-nhan", tab: "Cử nhân Ngôn ngữ Anh", title: "Bằng Cử nhân Ngôn ngữ Anh",
+    issuer: "Trường Đại học Kinh tế – Tài chính TP.HCM (UEF)", issued: "07/2022",
+    facts: [{ label: "Hạng tốt nghiệp", value: "Xuất sắc" }],
+    image: { src: "/images/credentials/bang-cu-nhan-ngon-ngu-anh.webp", width: 1800, height: 1304,
+      alt: "Bằng Cử nhân Ngôn ngữ Anh, Trường Đại học Kinh tế – Tài chính TP.HCM cấp cho Huỳnh Quốc Minh Thư ngày 30/07/2022, hạng tốt nghiệp Xuất sắc. Ngày sinh, số hiệu và số vào sổ đã được che." },
+    providedOn: SCAN, covered: [DOB, "số hiệu", "số vào sổ"],
+  },
+  {
+    id: "tesol", tab: "TESOL", title: "Chứng chỉ TESOL – Phương pháp giảng dạy tiếng Anh (Module 2)",
+    issuer: "Trường ĐH Khoa học Xã hội và Nhân văn, ĐHQG TP.HCM", issued: "03/2023",
+    facts: [{ label: "Xếp loại", value: "Giỏi" }],
+    image: { src: "/images/credentials/tesol-module-2.webp", width: 1800, height: 1272,
+      alt: "Chứng chỉ TESOL Module 2, Trường Đại học Khoa học Xã hội và Nhân văn cấp cho Huỳnh Quốc Minh Thư ngày 09/03/2023, xếp loại Giỏi. Ngày sinh, nơi sinh và số vào sổ đã được che." },
+    providedOn: SCAN, covered: [DOB, "nơi sinh", "số vào sổ"],
+  },
+  {
+    id: "nvsp", tab: "Nghiệp vụ sư phạm", title: "Chứng chỉ Bồi dưỡng nghiệp vụ sư phạm cho giáo viên Tiếng Anh cấp THCS",
+    issuer: "Trường Đại học Sư phạm Hà Nội 2", issued: "12/2025",
+    facts: [{ label: "Thời gian học", value: "11/2024 – 12/2025" }, { label: "Xếp loại", value: "Giỏi" }],
+    image: { src: "/images/credentials/boi-duong-nghiep-vu-su-pham.webp", width: 1800, height: 1220,
+      alt: "Chứng chỉ Bồi dưỡng nghiệp vụ sư phạm cho giáo viên Tiếng Anh cấp Trung học cơ sở, Trường Đại học Sư phạm Hà Nội 2 cấp cho Huỳnh Quốc Minh Thư ngày 11/12/2025, xếp loại Giỏi. Ngày sinh, nơi sinh, số hiệu và số vào sổ đã được che." },
+    providedOn: SCAN, covered: [DOB, "nơi sinh", "số hiệu", "số vào sổ"],
+  },
+  {
+    id: "itm", tab: "Phương pháp dạy IELTS", title: "Xác nhận hoàn thành khóa Methods of Teaching IELTS (ITM 40)",
+    issuer: "TESOL Simple Education", issued: "06/2026",
+    facts: [{ label: "Thời gian học", value: "04/2026 – 06/2026" }],
+    note: "Giấy xác nhận hoàn thành khóa học. Chứng chỉ từ ALAP đang chờ cấp.",
+    image: { src: "/images/credentials/methods-of-teaching-ielts-itm.webp", width: 1644, height: 1800,
+      alt: "Giấy xác nhận Huỳnh Quốc Minh Thư đã hoàn thành khóa Methods of Teaching IELTS (ITM 40) từ 18/04/2026 đến 06/06/2026 tại TESOL Simple Education, đang chờ chứng chỉ từ ALAP. Ngày sinh đã được che." },
+    providedOn: SCAN, covered: [DOB],
+  },
+];
 // LS-17: full chat screenshots sent by the owner (2026-12-10), owner asked for the whole conversation (2026-12-10).
 // Covered: chat-title and reply-quote names, avatars, the child's nickname, a sticker made from a real face photo;
 // cut off: notification banners (names, links), input bar, keyboard. Owner confirmed consent to publish
@@ -77,8 +136,9 @@ export function safeVerifyUrl(url: string | undefined): string | null {
   }
 }
 
-export function getVerifiedCredentials(items: readonly Credential[]): Credential[] {
-  return items.filter((c) => Boolean(c.verifiedOn) && Boolean(c.image?.src));
+/** D-31: shown once cô Thư sent the scan and its personal data was covered; verifiedOn only adds the "checked against original" badge. */
+export function getPublishableCredentials(items: readonly Credential[]): Credential[] {
+  return items.filter((c) => Boolean(c.providedOn) && Array.isArray(c.covered) && Boolean(c.image?.src));
 }
 
 /** ADR-005 / BR-PRO-005: guardian consent always; child consent unless not required; images must be redacted. */

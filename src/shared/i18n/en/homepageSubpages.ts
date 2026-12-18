@@ -24,6 +24,15 @@ export const HOMEPAGE_SUBPAGES: Record<string, string> = {
   "Tổng quan 3 chương trình đào tạo: Tiếng Anh Thiếu nhi, THCS (6–9) và IELTS.":
     "Overview of 3 programmes: Kids, Lower Secondary (Grades 6–9) and IELTS.",
   "Danh sách 3 chương trình": "List of 3 programmes",
+  "Gợi ý": "Recommended",
+  "Mục lục trang": "Page sections",
+  "Học gì": "Curriculum",
+  "Lớp & học phí": "Classes & tuition",
+  "Ở lớp": "In class",
+  "Hỏi đáp": "FAQ",
+  "Hành trình học": "Learning journey",
+  "Ở lớp & ở nhà": "In class & at home",
+  "Bắt đầu": "Get started",
   "So sánh nhanh lộ trình": "Quick path comparison",
   "Đối tượng": "Audience",
   "Mục tiêu chính": "Main goal",
@@ -514,8 +523,6 @@ export const HOMEPAGE_SUBPAGES: Record<string, string> = {
   "Lịch học tại lớp:": "In-class schedule:",
   "Truyền cảm hứng học tập – Đào tạo bài bản – Tiến bộ mỗi ngày.": "Inspire learning, teach it properly, improve every day.",
   "IELTS 7.0 · Chứng chỉ TESOL · 4 năm kinh nghiệm giảng dạy": "IELTS 7.0 · TESOL certificate · 4 years of teaching",
-  "Bản chụp chứng chỉ IELTS và TESOL (đang chờ cô Thư gửi để đăng ở mục chứng chỉ)":
-    "Scans of the IELTS and TESOL certificates (waiting for Ms. Thu to send them)",
   "Xã An Phước, Đồng Nai": "An Phuoc commune, Dong Nai",
   "Sáng 8:00 – 11:00 · Thứ 3 – Thứ 5 hoặc Thứ 6 – Thứ 7": "Mornings 8:00 – 11:00 · Tue – Thu or Fri – Sat",
   "Thứ 3 – Thứ 5 · 8:00 – 9:30 sáng": "Tue – Thu · 8:00 – 9:30 am",
@@ -1098,4 +1105,169 @@ export const HOMEPAGE_SUBPAGES: Record<string, string> = {
     "Learners and parents keep login details private and do not share internal materials",
   "Mọi thắc mắc về điều khoản gửi qua trang Liên hệ":
     "Questions about these terms can be sent through the Contact page",
+
+  // T-109 Interactive Roadmap UI & Data
+  "Ví dụ chủ đề": "Sample topics",
+  "Lộ trình học theo chặng": "Step-by-step learning roadmap",
+  "Lộ trình tham khảo": "Reference roadmap",
+  "Các chặng trong lộ trình": "Roadmap stages",
+  "Gợi ý bắt đầu": "Recommended start",
+  "Ai học": "Who it is for",
+  "Đích": "Target",
+  "Kiểm tra": "Checkpoint",
+  "Sau chặng này làm được": "What you can do after this stage",
+  "Trọng tâm ở lớp": "In-class focus",
+  "Chặng trước": "Previous stage",
+  "Chặng tiếp theo": "Next stage",
+  "≈ {hours} giờ · ≈ {months} tháng với nhịp {sessions} buổi/tuần":
+    "≈ {hours} hrs · ≈ {months} months at {sessions} sessions/week",
+  "Chương trình GDPT môn Tiếng Anh 2018 (Thông tư 32/2018/TT-BGDĐT)":
+    "2018 General Education English Curriculum (Circular 32/2018/TT-BGDDT)",
+  "British Council: Cambridge English Starters, Movers, Flyers":
+    "British Council: Cambridge English Starters, Movers, Flyers",
+  "Cambridge English: Guided learning hours": "Cambridge English: Guided learning hours",
+  "Cambridge University Press: How long does it take to learn a language?":
+    "Cambridge University Press: How long does it take to learn a language?",
+  "IELTS: IELTS and the CEFR": "IELTS: IELTS and the CEFR",
+  "British Council: IELTS test format": "British Council: IELTS test format",
+  "Ba chặng theo khung Cambridge cho thiếu nhi (Pre A1 → A1 → A2), khớp mục tiêu Bậc 1 cuối tiểu học của Bộ GD&ĐT.":
+    "Three stages aligned to Cambridge Young Learners (Pre A1 → A1 → A2), matching MOET Level 1 by the end of primary school.",
+  "Bé đang ở đâu?": "Where is your child now?",
+  "Bé chưa học tiếng Anh": "New to English",
+  "Bé đã biết chào hỏi, màu sắc, con vật": "Knows greetings, colours & animals",
+  "Bé đọc được câu chuyện ngắn": "Can read short stories",
+  "Pre A1": "Pre A1",
+  "Làm quen: nghe, nhận biết và nói câu đầu tiên": "First steps: listen, recognise and speak",
+  "Thường 6 – 8 tuổi, chưa học hoặc mới làm quen": "Typically ages 6–8, beginner",
+  "Pre A1 (tương đương Cambridge Starters)": "Pre A1 (Cambridge Starters level)",
+  "Nhận biết màu sắc, đồ vật, con vật quen thuộc": "Recognise familiar colours, objects and animals",
+  "Trả lời câu hỏi rất đơn giản về bản thân": "Answer very simple questions about themselves",
+  "Viết câu trả lời một từ cho câu hỏi cơ bản": "Write one-word answers to basic questions",
+  "Phát âm và ngữ âm qua bài hát, hình ảnh": "Pronunciation and phonics through songs and visuals",
+  "Từ vựng chủ đề lớp học, gia đình, con vật": "Vocabulary for classroom, family and animals",
+  "Phản xạ nghe – làm theo chỉ dẫn trong lớp": "Listening response and following class instructions",
+  "Cô Thư đánh giá nghe – nói cuối chặng trước khi lên chặng tiếp theo":
+    "Ms. Thu's end-of-stage listening & speaking check before advancing",
+  "A1": "A1",
+  "Giao tiếp trong tình huống quen thuộc": "Communicate in familiar situations",
+  "Thường 8 – 11 tuổi": "Typically ages 8–11",
+  "A1 (tương đương Cambridge Movers, Bậc 1 Việt Nam)": "A1 (Cambridge Movers / Vietnam Level 1)",
+  "Hiểu chỉ dẫn cơ bản bằng tiếng Anh": "Understand basic instructions in English",
+  "Điền mẫu đơn đơn giản, trả lời câu hỏi về bản thân": "Fill in simple forms and answer personal questions",
+  "Nghe hoặc đọc truyện thiếu nhi và ghi lại thông tin đơn giản (ngày, giờ, tên)":
+    "Listen to or read children's stories and note simple facts (days, times, names)",
+  "Câu đơn hoàn chỉnh, thì hiện tại đơn và hiện tại tiếp diễn":
+    "Complete simple sentences, present simple and present continuous",
+  "Kể về gia đình, trường lớp, hoạt động hằng ngày": "Talk about family, school and daily routines",
+  "Đọc truyện tranh ngắn, viết câu ngắn": "Read short picture stories and write short sentences",
+  "Bài đánh giá 4 kỹ năng cuối chặng, báo kết quả cho phụ huynh":
+    "End-of-stage 4-skill assessment with report to parents",
+  "A2": "A2",
+  "Kể chuyện, so sánh và dùng thì quá khứ": "Tell stories, compare and use past tenses",
+  "Thường 9 – 12 tuổi, đã học khoảng 2 – 3 năm": "Typically ages 9–12, with 2–3 years of prior study",
+  "A2 (tương đương Cambridge Flyers)": "A2 (Cambridge Flyers level)",
+  "Nêu điểm khác nhau giữa hai câu chuyện hoặc hai bức tranh":
+    "Describe differences between two stories or pictures",
+  "Viết hoặc kể một câu chuyện ngắn": "Write or tell a short story",
+  "Đặt câu hỏi và dùng thì quá khứ": "Ask questions and use the past tense",
+  "Thì quá khứ đơn, so sánh tính từ": "Past simple tense and comparative adjectives",
+  "Viết đoạn kể chuyện ngắn theo tranh": "Write short picture-based narrative paragraphs",
+  "Chuẩn bị chuyển cấp lên chương trình THCS": "Prepare for transition to Lower Secondary",
+  "Đánh giá cuối chặng và tư vấn lộ trình THCS cho phụ huynh":
+    "End-of-stage review and Lower Secondary pathway advice for parents",
+  "Tiếp theo: Tiếng Anh THCS": "Next: Lower Secondary English",
+  "Bốn chặng theo từng lớp, bám chủ điểm của chương trình Tiếng Anh 2018, hướng tới Bậc 2 (A2) khi hết lớp 9.":
+    "Four grade-by-grade stages following the 2018 English Curriculum towards Level 2 (A2) by Grade 9.",
+  "Con đang học lớp mấy?": "Which grade is your child in?",
+  "Lớp 6": "Grade 6",
+  "Lớp 7": "Grade 7",
+  "Lớp 8": "Grade 8",
+  "Lớp 9": "Grade 9",
+  "Nối tiếp tiểu học, vững nền câu và thì": "Bridge from primary, solid sentence & tense foundation",
+  "Học sinh lớp 6": "Grade 6 students",
+  "Củng cố Bậc 1, bắt đầu hướng tới Bậc 2": "Consolidate Level 1, start building towards Level 2",
+  "Nói và viết về trường, nơi sinh sống, bạn bè": "Speak and write about school, hometown and friends",
+  "Dùng đúng các thì cơ bản trong câu đơn": "Use core tenses accurately in simple sentences",
+  "Chủ đề gợi ý: Ngôi trường của tôi, Nơi tôi sinh sống, Lễ hội, Các thành phố trên thế giới":
+    "Suggested topics: My School, My Neighbourhood, Festivals, Cities of the World",
+  "Phân biệt và vận dụng các thì cơ bản": "Distinguish and apply core tenses",
+  "Đối chiếu điểm kiểm tra trên lớp và bài đánh giá của cô mỗi học kỳ":
+    "Cross-check school test scores with Ms. Thu's termly assessment",
+  "Đọc hiểu có chiến lược": "Strategic reading comprehension",
+  "Học sinh lớp 7": "Grade 7 students",
+  "Hướng tới A2": "Building towards A2",
+  "Đọc lướt tìm ý chính, trả lời câu hỏi suy luận": "Skim for main ideas and answer inference questions",
+  "Trao đổi thông tin về sở thích, sức khoẻ, ăn uống": "Exchange information on hobbies, health and food",
+  "Chủ đề gợi ý: Sở thích, Những vấn đề về sức khoẻ, Âm nhạc và nghệ thuật, Các quốc gia nói tiếng Anh":
+    "Suggested topics: Hobbies, Health Issues, Music & Arts, English-Speaking Countries",
+  "Chiến lược đọc: đọc lướt, đọc tìm chi tiết": "Reading strategies: skimming and scanning",
+  "Viết đoạn văn mạch lạc": "Write coherent paragraphs",
+  "Học sinh lớp 8": "Grade 8 students",
+  "A2 vững (mốc tham khảo: A2 Key for Schools)": "Solid A2 (benchmark: A2 Key for Schools)",
+  "Viết đoạn văn 100 – 120 từ mạch lạc, đúng ngữ pháp":
+    "Write coherent 100–120 word paragraphs with accurate grammar",
+  "Mô tả đơn giản bản thân, môi trường xung quanh": "Describe yourself and your surroundings simply",
+  "Chủ đề gợi ý: Tuổi thiếu niên, Phong tục và tập quán, Bảo vệ môi trường, Khoa học và công nghệ":
+    "Suggested topics: Teenagers, Customs & Traditions, Protecting the Environment, Science & Technology",
+  "Câu ghép, câu điều kiện loại 1, mệnh đề quan hệ": "Compound sentences, first conditionals and relative clauses",
+  "Tổng ôn và sẵn sàng thi chuyển cấp": "Comprehensive review & Grade 10 entrance readiness",
+  "Học sinh lớp 9": "Grade 9 students",
+  "Bậc 2 (A2) theo chương trình 2018": "Level 2 (A2) under the 2018 Curriculum",
+  "Hiểu câu và cấu trúc thường dùng trong giao tiếp cơ bản":
+    "Understand common sentences and expressions in everyday communication",
+  "Trao đổi thông tin về chủ đề đơn giản, quen thuộc hằng ngày":
+    "Exchange information on simple, familiar daily topics",
+  "Chủ đề gợi ý: Cuộc sống đô thị, Việt Nam – xưa và nay, Nghề nghiệp tương lai, Tiếng Anh trên thế giới":
+    "Suggested topics: City Life, Vietnam Then & Now, Future Careers, English Around the World",
+  "Ôn theo cấu trúc đề tuyển sinh lớp 10 do Sở GD&ĐT công bố hằng năm":
+    "Practise with the annual provincial Grade 10 entrance exam format",
+  "Thi thử theo cấu trúc đề tuyển sinh, tư vấn hướng tiếp theo":
+    "Mock entrance exam and advice on next-step study options",
+  "Tiếp theo: Luyện thi IELTS": "Next: IELTS Preparation",
+  "Bốn chặng theo band mục tiêu, quy đổi sang khung CEFR theo IELTS. Mỗi bậc CEFR thường cần khoảng 100 – 200 giờ học có hướng dẫn.":
+    "Four stages by target band, mapped to CEFR via IELTS. Each CEFR level typically requires ~100–200 guided learning hours.",
+  "Bạn đang ở band nào?": "What is your current band?",
+  "Chưa biết / chưa thi": "Not sure / haven't taken it",
+  "Dưới 4.0": "Below 4.0",
+  "4.0 – 5.0": "4.0 – 5.0",
+  "5.5 – 6.5": "5.5 – 6.5",
+  "Đầu vào": "Placement",
+  "Kiểm tra đầu vào và chốt band mục tiêu": "Placement check & target band plan",
+  "Mọi học viên mới": "All new learners",
+  "Biết band hiện tại và chặng bắt đầu": "Know your current band and starting stage",
+  "Biết điểm mạnh, điểm yếu theo từng kỹ năng": "Identify strengths and gaps across each skill",
+  "Có mục tiêu band và thời hạn rõ ràng": "Set a clear target band and timeline",
+  "Bài kiểm tra Nghe, Đọc, Viết và trao đổi ngắn": "Listening, Reading, Writing check and short speaking chat",
+  "Làm quen 4 phần thi: Listening 30 phút, Reading 60 phút, Writing 60 phút, Speaking 11 – 14 phút":
+    "Get familiar with all 4 papers: Listening 30m, Reading 60m, Writing 60m, Speaking 11–14m",
+  "Cô Thư tư vấn chặng phù hợp sau buổi kiểm tra":
+    "Ms. Thu recommends the right starting stage after your check",
+  "Nền tảng: ngữ pháp, từ vựng và dạng bài": "Foundation: grammar, vocabulary & task types",
+  "Band dưới 4.0 hoặc mất gốc": "Below Band 4.0 or rebuilding basics",
+  "B1 (khoảng band 4.0 – 5.0)": "B1 (approx. Band 4.0 – 5.0)",
+  "Viết câu và đoạn đúng ngữ pháp": "Write grammatically accurate sentences and paragraphs",
+  "Ngữ pháp và từ vựng nền tảng": "Core grammar and foundation vocabulary",
+  "Phát âm và phản xạ Speaking Part 1": "Pronunciation and Speaking Part 1 fluency",
+  "Thi thử Listening và Reading cuối chặng": "End-of-stage Listening & Reading mock test",
+  "Tăng tốc: chiến lược làm bài và Writing": "Acceleration: exam strategies & Writing",
+  "Band 4.0 – 5.0": "Band 4.0 – 5.0",
+  "B2 (khoảng band 5.5 – 6.5)": "B2 (approx. Band 5.5 – 6.5)",
+  "Writing Task 1 và Task 2 (Task 2 tính gấp đôi Task 1)":
+    "Writing Task 1 & Task 2 (Task 2 carries twice the weight of Task 1)",
+  "Chấm chữa Writing/Speaking theo tiêu chí chấm của IELTS":
+    "Writing/Speaking feedback against official IELTS band descriptors",
+  "Thi thử 4 kỹ năng, chấm Writing/Speaking chi tiết":
+    "4-skill mock test with detailed Writing/Speaking feedback",
+  "7.0+": "7.0+",
+  "Về đích: band 7.0 trở lên": "Finish line: Band 7.0 and above",
+  "Band 5.5 – 6.5, cần 7.0+": "Band 5.5 – 6.5, aiming for 7.0+",
+  "C1 (band 7.0 – 8.0)": "C1 (Band 7.0 – 8.0)",
+  "Viết và nói với lập luận chặt, từ vựng chính xác":
+    "Write and speak with tight reasoning and precise vocabulary",
+  "Làm trọn đề thi trong thời gian thật (khoảng 2 giờ 45 phút)":
+    "Complete full mock tests under real timing (~2h 45m)",
+  "Nâng độ chính xác ngữ pháp và độ rộng từ vựng": "Refine grammatical accuracy and lexical range",
+  "Thi thử trọn đề theo thời gian thật": "Full timed mock tests",
+  "Thi thử trọn đề, tư vấn thời điểm đăng ký thi":
+    "Full mock test and advice on when to book the official exam",
 };

@@ -86,6 +86,10 @@ blockquote {
 }
 
 :root {
+  /* tokens.css names families ('Nunito'…) that no @font-face declares; put the self-hosted next/font faces first */
+  --font-display: var(--nf-display), "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-body: var(--nf-body), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--nf-mono), ui-monospace, SFMono-Regular, monospace;
   accent-color: var(--color-semantic-text-brand);
   caret-color: var(--color-semantic-text-brand);
 }

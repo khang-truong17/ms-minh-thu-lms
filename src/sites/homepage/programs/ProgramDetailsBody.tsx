@@ -1,25 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarDays, Check, ClipboardCheck, MessageSquare, UserCheck } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { SampleDataBadge } from "@/shared/components/brand/SampleDataBadge";
 import { ButtonLink } from "@/shared/components/ui/Button";
 import { EmptyState } from "@/shared/components/ui/Feedback";
 import { Tabs, type TabItem } from "@/shared/components/ui/Tabs";
 import { useT } from "@/shared/i18n/I18nProvider";
 import { T } from "@/shared/i18n/T";
-import homeStyles from "../Homepage.module.css";
+import { dayMonth } from "../calendar/calendarModel";
 import { FormatBadge } from "../formats/FormatKit";
+import homeStyles from "../Homepage.module.css";
 import { CLASSES, TUITION_PLANS, type ClassFormat, type ClassItem, type ProgramItem } from "../mock";
 import { CYCLE_LABEL, formatVnd, perLesson } from "../tuition/tuitionModel";
+import { programTone, type ProgramFacts } from "./programModel";
+import { ProgramRoadmap } from "./ProgramRoadmapView";
 import styles from "./Programs.module.css";
-
-const PARENT_TILES = [
-  { key: "Lịch học", Icon: CalendarDays },
-  { key: "Chuyên cần", Icon: UserCheck },
-  { key: "Bài tập", Icon: ClipboardCheck },
-  { key: "Nhắn cô", Icon: MessageSquare },
-] as const;
 
 function ProgramClassList({
   classes,
@@ -44,7 +40,7 @@ function ProgramClassList({
     <div className={styles.cards2}>
       {classes.map((cls) => (
         <article key={cls.id} className={styles.infoCard}>
-          <div style={{ display: "flex", justifyContent: "space-between", gap: "var(--space-2)", alignItems: "center" }}>
+          <div className={styles.classCardTop}>
             <FormatBadge format={cls.format} size="sm" />
             <span className={`${styles.mutedText} ${styles.num}`}>
               <T>Sĩ số:</T> {cls.seatsTaken}/{cls.seatsTotal}
@@ -56,7 +52,7 @@ function ProgramClassList({
           <p className={styles.mutedText}>
             <T>{cls.schedule}</T> · <T>{cls.startDate}</T>
           </p>
-          <div>
+          <div style={{ marginTop: "auto" }}>
             <ButtonLink href={`/classes/${cls.slug}`} variant="secondary">
               <T>Xem chi tiết lớp</T>
             </ButtonLink>
@@ -67,8 +63,15 @@ function ProgramClassList({
   );
 }
 
-export function ProgramDetailsBody({ program }: { program: ProgramItem }) {
+export function ProgramDetailsBody({
+  program,
+  facts,
+}: {
+  program: ProgramItem;
+  facts: ProgramFacts;
+}) {
   const t = useT();
+  const tone = programTone(program.slug);
   const plans = TUITION_PLANS.filter((p) => p.programSlug === program.slug);
   const programClasses = CLASSES.filter((c) => c.programSlug === program.slug);
   const formats: readonly ("Tất cả" | ClassFormat)[] = ["Tất cả", "Offline", "Online", "1-1"];
@@ -86,111 +89,141 @@ export function ProgramDetailsBody({ program }: { program: ProgramItem }) {
 
   return (
     <>
-      <section className={styles.section} aria-labelledby="prog-learn-title">
-        <h2 id="prog-learn-title" className={styles.sectionTitle}>
-          <T>Con sẽ học gì</T>
-        </h2>
-        <p className={styles.mutedText}>
-          <T>Ví dụ 3 chủ đề đầu tiên</T>
-        </p>
-        <div className={styles.curriculumGrid}>
-          <ol className={styles.unitList}>
-            {program.sampleUnits.slice(0, 3).map((u, idx) => (
-              <li key={u.unit} className={styles.unitRow}>
-                <span className={styles.unitNum} aria-hidden="true">
-                  {idx + 1}
-                </span>
-                <div>
-                  <h3 className={styles.subTitle}>
-                    {u.unit}: <span lang="en">{u.topic}</span>
-                  </h3>
-                  <p className={styles.mutedText}>
-                    <T>{u.outcome}</T>
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <ul className={styles.checkList}>
-            {program.highlights.map((h) => (
-              <li key={h} className={styles.checkItem}>
-                <Check size={16} className={styles.checkIcon} aria-hidden="true" />
-                <span>
-                  <T>{h}</T>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="prog-parent-title">
-        <h2 id="prog-parent-title" className={styles.sectionTitle}>
-          {program.slug === "ielts" ? (
-            <T>Theo dõi tiến bộ</T>
-          ) : (
-            <T>Phụ huynh theo dõi thế nào</T>
-          )}
-        </h2>
-        <p className={styles.mutedText}>
-          <T>
-            Mỗi phụ huynh có chế độ Phụ huynh riêng trên LMS để xem lịch học, điểm chuyên cần, kết quả bài tập và trao đổi với cô Minh Thư.
-          </T>
-        </p>
-        <div className={styles.tiles4}>
-          {PARENT_TILES.map(({ key, Icon }) => (
-            <div key={key} className={styles.glanceCell}>
-              <Icon size={18} className={styles.checkIcon} aria-hidden="true" />
-              <p className={styles.glanceValue}>
-                <T>{key}</T>
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="prog-tuition-title">
-        <div className={styles.sampleNote}>
-          <h2 id="prog-tuition-title" className={styles.sectionTitle}>
-            <T>Học phí</T>
+      {/* Chapter 2: Hành trình học (Lộ trình tương tác + Ví dụ chủ đề) */}
+      <section id="hoc-gi" className={styles.chapterSection} aria-labelledby="prog-learn-title">
+        <div className={styles.chapterHead}>
+          <p className={styles.chapterKicker} data-tone={tone}>
+            <Sparkles size={14} aria-hidden="true" />
+            <T>Hành trình học</T>
+          </p>
+          <h2 id="prog-learn-title" className={styles.chapterTitle}>
+            <T>Con sẽ học gì</T>
           </h2>
-          <SampleDataBadge />
         </div>
-        <div className={styles.section} style={{ gap: "var(--space-2)" }}>
-          {plans.map((p) => {
-            const lessonFee = perLesson(p);
-            return (
-              <div key={p.id} className={styles.tuitionRow}>
-                <FormatBadge format={p.format} size="sm" />
-                <span className={`${styles.glanceValue} ${styles.num}`}>
-                  {p.feeVnd != null ? (
-                    <>
-                      {formatVnd(p.feeVnd)} / <T>{CYCLE_LABEL[p.cycle]}</T>
-                    </>
-                  ) : (
-                    <T>Báo giá theo mục tiêu</T>
-                  )}
-                </span>
-                {lessonFee != null && (
-                  <span className={`${styles.mutedText} ${styles.num}`}>
-                    {t("≈ {price} / buổi", { price: formatVnd(lessonFee) })}
+
+        <ProgramRoadmap slug={program.slug} facts={facts} />
+
+        <div className={styles.curriculumBlock}>
+          <h3 className={styles.subTitle}>
+            <T>Ví dụ chủ đề</T>
+          </h3>
+          <div className={styles.curriculumGrid}>
+            <ol className={styles.unitList}>
+              {program.sampleUnits.slice(0, 3).map((u, idx) => (
+                <li key={u.unit} className={styles.unitRow}>
+                  <span className={styles.unitNum} data-tone={tone} aria-hidden="true">
+                    {idx + 1}
                   </span>
-                )}
-              </div>
-            );
-          })}
+                  <div>
+                    <h4 className={styles.subTitle}>
+                      {u.unit}: <span lang="en">{u.topic}</span>
+                    </h4>
+                    <p className={styles.mutedText}>
+                      <T>{u.outcome}</T>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <ul className={styles.checkList}>
+              {program.highlights.map((h) => (
+                <li key={h} className={styles.checkItem}>
+                  <Check size={16} className={styles.checkIcon} aria-hidden="true" />
+                  <span>
+                    <T>{h}</T>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <Link href={`/tuition?p=${program.slug}`} className={homeStyles.strongLink}>
-          <T>Xem chi tiết học phí</T> →
-        </Link>
       </section>
 
-      <section className={styles.section} aria-labelledby="prog-classes-title">
-        <h2 id="prog-classes-title" className={styles.sectionTitle}>
-          <T>Lớp đang mở</T>
-        </h2>
-        <Tabs items={tabItems} ariaLabel={t("Lọc lớp theo hình thức học")} />
+      {/* Chapter 3: Lớp & học phí (tinted band, sticky summary on desktop) */}
+      <section
+        id="lop-hoc-phi"
+        className={`${styles.chapterSection} ${styles.chapterTinted}`}
+        data-tone={tone}
+        aria-labelledby="prog-classes-title"
+      >
+        <div className={styles.chapterHead}>
+          <p className={styles.chapterKicker} data-tone={tone}>
+            <Sparkles size={14} aria-hidden="true" />
+            <T>Lớp & học phí</T>
+          </p>
+          <div className={styles.sampleNote}>
+            <h2 id="prog-classes-title" className={styles.chapterTitle}>
+              <T>Lớp đang mở</T>
+            </h2>
+            <SampleDataBadge />
+          </div>
+        </div>
+
+        <div className={styles.classesTuitionSplit}>
+          <div className={styles.classesCol}>
+            <Tabs items={tabItems} ariaLabel={t("Lọc lớp theo hình thức học")} />
+          </div>
+
+          <aside className={styles.stickySummaryCard} aria-labelledby="prog-tuition-title">
+            <div className={styles.sampleNote}>
+              <h3 id="prog-tuition-title" className={styles.subTitle}>
+                <T>Học phí</T>
+              </h3>
+              <SampleDataBadge />
+            </div>
+
+            <div className={styles.summaryRows}>
+              {plans.map((p) => {
+                const lessonFee = perLesson(p);
+                return (
+                  <div key={p.id} className={styles.summaryTuitionItem}>
+                    <FormatBadge format={p.format} size="sm" />
+                    <div className={styles.summaryFeeStack}>
+                      <span className={`${styles.glanceValue} ${styles.num}`}>
+                        {p.feeVnd != null ? (
+                          <>
+                            {formatVnd(p.feeVnd)} / <T>{CYCLE_LABEL[p.cycle]}</T>
+                          </>
+                        ) : (
+                          <T>Báo giá theo mục tiêu</T>
+                        )}
+                      </span>
+                      {lessonFee != null && (
+                        <span className={`${styles.metaSource} ${styles.num}`}>
+                          {t("≈ {price} / buổi", { price: formatVnd(lessonFee) })}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {facts.nextStart && (
+              <div className={styles.summaryNextStart}>
+                <span className={styles.glanceLabel}>
+                  <T>Khai giảng gần nhất</T>
+                </span>
+                <strong className={`${styles.glanceValue} ${styles.num}`}>
+                  {`${dayMonth(facts.nextStart)}/${facts.nextStart.slice(0, 4)}`}
+                </strong>
+              </div>
+            )}
+
+            <div className={styles.summaryActions}>
+              <ButtonLink
+                href={`/admissions/placement-test?program=${program.slug}`}
+                variant="primary"
+              >
+                <T>Đặt lịch kiểm tra đầu vào</T>
+              </ButtonLink>
+              <Link href={`/tuition?p=${program.slug}`} className={homeStyles.strongLink}>
+                <T>Xem chi tiết học phí</T> →
+              </Link>
+            </div>
+          </aside>
+        </div>
       </section>
     </>
   );

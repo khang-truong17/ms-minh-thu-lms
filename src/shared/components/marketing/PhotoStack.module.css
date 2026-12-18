@@ -37,6 +37,21 @@
   object-fit: cover;
 }
 
+/* the photo melts into the card colour, so photo and caption read as one block (follows the theme) */
+.photoWrap::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-semantic-bg-card) 55%, transparent) 55%,
+    var(--color-semantic-bg-card)
+  );
+  pointer-events: none;
+}
+
 .label {
   position: absolute;
   top: var(--space-3);

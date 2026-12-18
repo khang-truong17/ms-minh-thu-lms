@@ -42,3 +42,6 @@ next-env.d.ts
 
 # agent preview screenshots (large, regenerable)
 /11_AI_AGENT_WORKSPACE/previews/
+
+# local screenshot scratch
+/shots/

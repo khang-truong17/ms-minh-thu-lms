@@ -55,3 +55,26 @@ Human Owner chọn thêm bảng xếp hạng tuần cá nhân trên landing (LS-
 
 - D-29: số buổi/tuần, mốc huy hiệu, cách tính sao do cô Thư chốt. Các số trong demo là mẫu.
 - Kết quả nghiên cứu chủ yếu từ học sinh lớn và sinh viên; với trẻ tiểu học cần cô Thư quan sát thực tế sau khi chạy thử.
+
+## Cập nhật 2026-12-17: "Bảng vàng tuần này" trên trang chủ (D-68)
+
+**Yêu cầu của owner:** mục động lực trên trang chủ phải vinh danh các bạn hoàn thành bài tập, đạt huy hiệu tuần, giữ chuỗi tuần, cập nhật theo tài khoản thật. Thẻ hiện tại chỉ là góc nhìn của một tài khoản nên chuyển vào khu đã đăng nhập.
+
+### Nguồn mới
+
+| Nguồn | Điều rút ra |
+|---|---|
+| Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, hiệu lực 01/01/2026. Tóm tắt của Bộ Công an: bocongan.gov.vn/chinh-sach-phap-luat/bai-viet/bao-ve-du-lieu-ca-nhan-trong-mot-so-hoat-dong-1754989261 | Công bố thông tin của trẻ **từ đủ 7 tuổi** cần **đồng ý của cả bé và người đại diện**. Rút lại đồng ý thì phải ngừng xử lý. Điều 16: chỉ công khai với mục đích cụ thể, phạm vi và loại dữ liệu phải vừa với mục đích. |
+| Park & Kim (2021), *Leaderboard Design Principles…*, JMIR Serious Games 9(2):e14746, doi:10.2196/14746 | Mục tiêu thiết kế: giảm cảm giác thua kém, giảm trải nghiệm thất bại, tăng trải nghiệm thành công. Dùng bảng nhỏ (nhóm gần mình) cùng bảng lớn; tính cả nhiều loại thành tích, không chỉ điểm. |
+| University of San Diego PCE, *Gamification in Education* (bài hướng dẫn, không bình duyệt) | Để điểm cá nhân riêng tư; vinh danh công khai dành cho thử thách nhóm và mốc chung cả lớp; có hạng mục "tiến bộ nhất", "chăm chỉ". |
+| Hanus & Fox (2015), đã dẫn ở trên | Bảng xếp hạng công khai làm giảm động lực tự thân và điểm thi. |
+
+### Kết luận thiết kế
+
+1. **Vinh danh theo mốc, không xếp hạng.** Ai đạt mốc (nộp đủ bài tuần, nhận huy hiệu, chuỗi 4/8/12 tuần) đều được lên bảng. Thứ tự theo thời gian đạt, không có số hạng, không so điểm giữa các bé. Bảng xếp hạng sao (D-44) vẫn chỉ ở landing bản mẫu và trong lớp đã đăng nhập.
+2. **Số liệu chung cả lớp đứng đầu** (bài đã nộp, huy hiệu đã trao, số bạn giữ chuỗi) và hũ mục tiêu chung. Phần này không có tên nên luôn hiện được.
+3. **Chỉ hiện bé đã đồng ý** (bé và phụ huynh, rút lại được). Bé chưa đồng ý vẫn được đếm vào "+N bạn khác cũng đã cố gắng tuần này". Tên hiện là biệt danh và hình linh vật, không ảnh thật (cách hiện tên: D-45).
+4. **"Thời gian thật" là làm mới vài phút một lần**, không cần kết nối trực tiếp: dữ liệu đổi theo lượt nộp bài, làm mới bảng vào thứ Hai. Có trạng thái rỗng đầu tuần và trạng thái lỗi giữ dữ liệu cũ.
+5. **Chuyển động chỉ để chúc mừng:** thẻ mới trượt vào một lần, `aria-live="polite"`, tắt khi giảm chuyển động.
+
+**Sửa theo D-69 (cùng ngày):** owner chọn hiện tên thật và ảnh đại diện của bé (có đồng ý qua form nhập học), và bảng là các bé điểm cao trong **từng phần**. Cách này khớp nguyên tắc 2 của Park & Kim (2021): mỗi loại thành tích có bảng nhỏ riêng, nên nhiều bé có cơ hội lên bảng hơn một bảng tổng. Rủi ro còn lại: bé điểm thấp ở mọi phần không bao giờ lên bảng. Gợi ý cho cô Thư: thêm phần "Tiến bộ nhất" hoặc "Chăm chỉ nhất" (Hanus & Fox 2015; USD PCE).

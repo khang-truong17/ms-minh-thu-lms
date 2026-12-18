@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import { SkipLink } from "@/shared/components/a11y/SkipLink";
 import { PREPAINT_SCRIPT } from "@/shared/i18n/locale";
 import "./globals.css";
 
-const display = Nunito({ subsets: ["latin", "vietnamese"], weight: ["700", "800"], variable: "--nf-display" });
-const body = Be_Vietnam_Pro({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted (OFL, Latin + Vietnamese subset): next/font/google failed offline and crashed Turbopack in dev
+const display = localFont({ src: "./fonts/Nunito-Variable.woff2", weight: "200 1000", variable: "--nf-display" });
+const body = localFont({
+  src: [
+    { path: "./fonts/BeVietnamPro-400.woff2", weight: "400" },
+    { path: "./fonts/BeVietnamPro-500.woff2", weight: "500" },
+    { path: "./fonts/BeVietnamPro-600.woff2", weight: "600" },
+    { path: "./fonts/BeVietnamPro-700.woff2", weight: "700" },
+  ],
   variable: "--nf-body",
 });
-const mono = JetBrains_Mono({ subsets: ["latin", "vietnamese"], weight: ["500"], variable: "--nf-mono" });
+const mono = localFont({ src: "./fonts/JetBrainsMono-Variable.woff2", weight: "100 800", variable: "--nf-mono" });
 
 export const metadata: Metadata = {
   title: { default: "MS. MINH THƯ – English Learning World", template: "%s · MS. MINH THƯ" },

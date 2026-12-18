@@ -4,7 +4,7 @@ import {
   CREDENTIALS,
   FEEDBACK,
   getPublishableFeedback,
-  getVerifiedCredentials,
+  getPublishableCredentials,
   isFeedbackPublishable,
   safeVerifyUrl,
   type Credential,
@@ -23,18 +23,25 @@ const fb = (over: Partial<FeedbackItem>): FeedbackItem => ({
   ...over,
 });
 
-test("shipped lists start empty: no invented credentials or feedback", () => {
-  assert.equal(CREDENTIALS.length, 0);
+test("shipped credentials and feedback are real, redacted material", () => {
+  assert.equal(getPublishableCredentials(CREDENTIALS).length, CREDENTIALS.length);
+  for (const c of CREDENTIALS) {
+    assert.ok(c.image.src.startsWith("/images/credentials/") && c.image.alt.length > 40, c.id);
+    // public page + public repo: birth date must always be covered on the scan
+    assert.ok(c.covered?.includes("ngày sinh"), `${c.id}: date of birth covered`);
+  }
+  assert.equal(new Set(CREDENTIALS.map((c) => c.id)).size, CREDENTIALS.length);
   assert.equal(getPublishableFeedback(FEEDBACK).length, FEEDBACK.length);
   for (const f of FEEDBACK) assert.ok(f.redacted && f.image && f.image.alt.length > 20, f.id);
 });
 
-test("only credentials checked against the original are shown (D-31)", () => {
+test("credentials need a provided scan with personal data covered (D-31)", () => {
   const items: Credential[] = [
-    { id: "a", title: "A", issuer: "X", image: img, verifiedOn: "2026-12-10" },
-    { id: "b", title: "B", issuer: "X", image: img },
+    { id: "a", tab: "A", title: "A", issuer: "X", image: img, providedOn: "2026-12-13", covered: ["ngày sinh"] },
+    { id: "b", tab: "B", title: "B", issuer: "X", image: img, providedOn: "2026-12-13" },
+    { id: "c", tab: "C", title: "C", issuer: "X", image: img, covered: [] },
   ];
-  assert.deepEqual(getVerifiedCredentials(items).map((c) => c.id), ["a"]);
+  assert.deepEqual(getPublishableCredentials(items).map((c) => c.id), ["a"]);
 });
 
 test("feedback needs guardian consent, child consent for students, and redacted images", () => {

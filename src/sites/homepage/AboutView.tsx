@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SampleDataBadge } from "@/shared/components/brand/SampleDataBadge";
 import { ButtonLink } from "@/shared/components/ui/Button";
+import { cycleThreeTones } from "@/shared/components/ui/Card";
 import { Reveal } from "@/shared/motion";
 import { useT } from "@/shared/i18n/I18nProvider";
 import { T } from "@/shared/i18n/T";
@@ -39,6 +40,9 @@ const PROGRAM_PHOTOS: Record<string, { src: string; position?: string }> = {
 const PRINCIPLE_ICONS = [Users, BookOpenCheck, Target] as const;
 
 /** /about laid out after the Edefy "About" page (docs/03-brand/edefy-reference.md); every fact comes from aboutData.ts. */
+/** programme names in the hero lead, Vietnamese and English (the capture group keeps them in split()) */
+const PROGRAM_TERMS = /(THCS|Thiếu nhi|IELTS|Lower Secondary|Kids)/;
+
 export function AboutView() {
   const t = useT();
   const featuredQuote = getFeaturedTestimonial();
@@ -73,7 +77,18 @@ export function AboutView() {
               ))}
             </ul>
             <p className={styles.posterLead}>
-              <T>{ABOUT_HERO.lead}</T>
+              {/* the three programmes are marked in the brand tone order (pink, mint, sky) as they appear */}
+              {t(ABOUT_HERO.lead)
+                .split(PROGRAM_TERMS)
+                .map((part, i) =>
+                  i % 2 ? (
+                    <mark key={i} className={styles.leadMark} data-tone={cycleThreeTones((i - 1) / 2)}>
+                      {part}
+                    </mark>
+                  ) : (
+                    part
+                  ),
+                )}
             </p>
             <div className={styles.posterActions}>
               <Link href="/admissions/consultation" className={styles.posterCta}>

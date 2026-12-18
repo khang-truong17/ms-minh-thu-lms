@@ -8,59 +8,7 @@
   margin-bottom: var(--space-8);
 }
 
-.marqueeToggle {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-semantic-border-default);
-  background: var(--color-semantic-bg-card);
-  color: var(--color-semantic-text-primary);
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-.marqueeToggle:hover {
-  background: var(--color-semantic-bg-subtle);
-  border-color: var(--color-semantic-text-brand-strong);
-  color: var(--color-semantic-text-brand-strong);
-}
-
-/* ---------- credentials marquee (right -> left) ---------- */
-.certMarqueeViewport {
-  overflow: hidden;
-  padding: var(--space-2) 0;
-  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-}
-
-.certMarqueeTrack {
-  display: flex;
-  width: max-content;
-  animation: certMarqueeScroll 36s linear infinite;
-}
-
-.certMarqueeViewport:hover .certMarqueeTrack,
-.certMarqueeViewport:focus-within .certMarqueeTrack,
-.certMarqueePaused .certMarqueeTrack {
-  animation-play-state: paused;
-}
-
-.certMarqueeGroup {
-  list-style: none;
-  margin: 0;
-  padding: 0 var(--space-6) 0 0;
-  display: flex;
-  gap: var(--space-6);
-}
-
 .certCard {
-  flex: 0 0 clamp(300px, 34vw, 400px);
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-xl);
@@ -69,15 +17,6 @@
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
-}
-
-@keyframes certMarqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .certCard:not(.frame):hover {
@@ -218,6 +157,246 @@
   color: var(--color-status-success-text);
   font-size: var(--text-xs-size);
   font-weight: var(--weight-bold);
+}
+
+/* ---------- credentials: tabs + 3D stage + thumbnail deck (after MOS InteractiveCert3DPreview) ---------- */
+.certTabs [role="tablist"] {
+  border-bottom-color: var(--color-semantic-decorative-sky);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-2);
+}
+
+/* deeper perspective and bigger tilt than the small cards */
+.stageFrame {
+  margin: 0;
+  padding: var(--space-3);
+  box-shadow: inset 0 0 0 2px var(--color-semantic-text-accent-sky), inset 0 0 0 6px var(--color-semantic-bg-card),
+    inset 0 0 0 7px var(--color-semantic-decorative-sky), var(--shadow-lg);
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+/* one fixed box for every scan, so switching tabs never moves the layout */
+.stageImage {
+  aspect-ratio: 4 / 3;
+  background: var(--color-semantic-bg-subtle-sky);
+}
+
+.stageInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.stageIssuer {
+  margin: 0;
+  color: var(--color-semantic-text-accent-sky);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+}
+
+.stageTitle {
+  margin: 0;
+  font-size: var(--text-2xl-size);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.stageInfo .certMeta {
+  margin: 0;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.fact {
+  min-width: 72px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-semantic-decorative-sky);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card);
+}
+
+.fact dt {
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--color-semantic-text-primary);
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.stageNote {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-semantic-bg-card-peach);
+  color: var(--color-semantic-text-primary);
+  font-size: var(--text-sm-size);
+}
+
+.stageNote svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.covered {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-subtle);
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+}
+
+.stageInfo .verifyStrip {
+  margin-top: 0;
+}
+
+.stageZoom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-semantic-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: zoom-in;
+}
+
+.stageZoom:hover {
+  border-color: var(--color-semantic-text-brand-strong);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.deck {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.deckItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-2);
+  border: 1.5px solid var(--color-semantic-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+.deckItem:hover {
+  border-color: var(--color-semantic-text-accent-sky);
+  transform: translateY(-2px);
+}
+
+/* same ink as the selected tab */
+.deckItem[aria-current="true"] {
+  border-color: var(--color-semantic-text-brand-strong);
+  box-shadow: inset 0 0 0 1px var(--color-semantic-text-brand-strong);
+}
+
+.deckThumb {
+  flex-shrink: 0;
+  width: 56px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-semantic-bg-subtle-sky);
+}
+
+.deckThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deckText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.deckTitle {
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+}
+
+.deckMeta {
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 899px) {
+  .stage {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+/* phones: one scrolling row of tabs; the thumbnail deck would only repeat them */
+@media (max-width: 599px) {
+  .certTabs [role="tablist"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .certTabs [role="tab"] {
+    flex-shrink: 0;
+  }
+
+  .deck:has(.deckItem) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deckItem:hover {
+    transform: none;
+  }
 }
 
 /* ---------- feedback wall (masonry by CSS columns) ---------- */
@@ -443,30 +622,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .certMarqueeViewport {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .certMarqueeTrack {
-    width: auto;
-    animation: none;
-  }
-
-  .certMarqueeGroup {
-    padding-right: 0;
-    flex-wrap: wrap;
-  }
-
-  .certMarqueeGroup[data-marquee-clone="true"] {
-    display: none;
-  }
-
   .certCard,
   .note,
   .certFrame,
   .glare,
-  .marqueeToggle {
+  .deckItem {
     transition: none;
   }
 

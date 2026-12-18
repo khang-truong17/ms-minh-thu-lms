@@ -466,3 +466,1329 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* ==========================================================================
+   T-107: /programs list page (Edefy Program layout — isolated from /programs/[program])
+   ========================================================================== */
+
+.listPageWrap {
+  display: grid;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+/* ---------- 1. Centered Edefy Hero ---------- */
+.listHero {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  min-width: 0;
+}
+
+.listHeroMeta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.listHeroPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card-pastel-pink);
+  border: 1px solid var(--color-semantic-decorative-blush);
+  color: var(--color-semantic-text-brand-strong);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.listHeroTitle {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(2.2rem, 4.4vw, var(--text-5xl-size));
+  font-weight: var(--weight-extrabold);
+  font-style: normal;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--color-semantic-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.listHeroLead {
+  margin: 0;
+  max-width: 40rem;
+  font-size: var(--text-lg-size);
+  line-height: 1.55;
+  color: var(--color-semantic-text-secondary);
+}
+
+.listHeroMedia {
+  width: 100%;
+  max-width: 900px;
+  margin-top: var(--space-3);
+  display: grid;
+  /* column widths follow each image's aspect ratio (640/425, 406/640) so both frames share one height with no crop */
+  grid-template-columns: minmax(0, 1.506fr) minmax(0, 0.634fr);
+  gap: var(--space-2);
+}
+
+@media (min-width: 700px) {
+  .listHeroMedia {
+    gap: 10px;
+  }
+}
+
+.listHeroFrame {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-subtle);
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 640 / 425;
+  animation: listHeroIn var(--duration-slow) var(--ease-standard) both;
+}
+
+.listHeroFrame:nth-child(2) {
+  aspect-ratio: 406 / 640;
+  animation-delay: 80ms;
+}
+
+@keyframes listHeroIn {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.listHeroImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 2. Centered Grade Picker ---------- */
+.listPickerSection {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-subtle);
+  border: 1px solid var(--color-semantic-decorative-blush);
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.listCenteredTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-xl-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.listChipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.listPickerNote {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+/* ---------- 3. Centered Section Heads & Two-Layer Program Cards ---------- */
+.listOverviewSection,
+.listSection {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.listSectionHead {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.listKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-semantic-text-brand-strong);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.listSectionTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(var(--text-2xl-size), 2.8vw, var(--text-3xl-size));
+  font-weight: var(--weight-extrabold);
+  font-style: normal;
+  color: var(--color-semantic-text-primary);
+  line-height: 1.15;
+}
+
+.listCards3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .listCards3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.twoLayerCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 500px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1.5px solid var(--prog-border);
+  background: var(--prog-tint);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.twoLayerCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.twoLayerCard[data-tone="pink"] {
+  --prog-tint: var(--color-semantic-bg-subtle);
+  --prog-border: var(--color-semantic-decorative-blush);
+  --prog-accent: var(--color-semantic-text-brand-strong);
+}
+
+.twoLayerCard[data-tone="mint"] {
+  --prog-tint: var(--color-semantic-bg-subtle-mint);
+  --prog-border: var(--color-semantic-decorative-mint);
+  --prog-accent: var(--color-semantic-text-accent-mint);
+}
+
+.twoLayerCard[data-tone="sky"] {
+  --prog-tint: var(--color-semantic-bg-subtle-sky);
+  --prog-border: var(--color-semantic-decorative-sky);
+  --prog-accent: var(--color-semantic-text-accent-sky);
+}
+
+.twoLayerCard[data-selected="true"] {
+  border-width: 2.5px;
+  border-color: var(--color-semantic-text-brand-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.twoLayerMedia {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 58%;
+  overflow: hidden;
+}
+
+.twoLayerArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.twoLayerDay,
+.twoLayerEvening {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.twoLayerDay { display: block; }
+.twoLayerEvening { display: none; }
+
+:global(:root[data-theme="dark"]) .twoLayerDay { display: none; }
+:global(:root[data-theme="dark"]) .twoLayerEvening { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .twoLayerDay { display: none; }
+  :global(:root:not([data-theme="light"])) .twoLayerEvening { display: block; }
+}
+
+.twoLayerBody {
+  position: relative;
+  z-index: 1;
+  margin: auto 10px 10px;
+  padding: var(--space-5);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--prog-tint) 24%, var(--color-semantic-bg-card));
+  border: 1px solid var(--prog-border);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.twoLayerPills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.recommendedPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-action-primary-bg);
+  color: var(--color-semantic-text-on-primary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.twoLayerFacts {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-2) 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--prog-border) 55%, transparent);
+  display: grid;
+  gap: 2px;
+}
+
+.twoLayerAction {
+  padding-top: var(--space-2);
+}
+
+/* ---------- 4 & 5. Sequence Roadmap & Comparison Table ---------- */
+.listStageTrack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .listStageTrack {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.listStageCard {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.listCenteredSource {
+  text-align: center;
+}
+
+.listTableWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- 6. Full-bleed Closing CTA Band ---------- */
+.listClosingBand {
+  margin-inline: calc(50% - 50vw);
+  padding: 0 clamp(var(--space-4), 4vw, var(--space-10));
+}
+
+:global(html):has(.listClosingBand) {
+  overflow-x: clip;
+}
+
+.listClosingTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(var(--text-2xl-size), 3vw, var(--text-3xl-size));
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.listClosingLead {
+  margin: 0;
+  font-size: var(--text-base-size);
+  color: var(--color-semantic-text-secondary);
+}
+
+.listClosingActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listHeroFrame,
+  .twoLayerCard {
+    animation: none;
+    transition: none;
+  }
+  .twoLayerCard:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   T-108: /programs/[program] 5-Chapter Detail Layout
+   ========================================================================== */
+
+.detailPageWrap {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Tone mapping shared across Hero, Nav, Chapters */
+.detailPageWrap[data-tone="pink"] {
+  --prog-tint: var(--color-semantic-bg-subtle);
+  --prog-pill: var(--color-semantic-bg-card-pastel-pink);
+  --prog-border: var(--color-semantic-decorative-blush);
+  --prog-accent: var(--color-semantic-text-brand-strong);
+}
+
+.detailPageWrap[data-tone="mint"] {
+  --prog-tint: var(--color-semantic-bg-subtle-mint);
+  --prog-pill: var(--color-semantic-bg-card-mint);
+  --prog-border: var(--color-semantic-decorative-mint);
+  --prog-accent: var(--color-semantic-text-accent-mint);
+}
+
+.detailPageWrap[data-tone="sky"] {
+  --prog-tint: var(--color-semantic-bg-subtle-sky);
+  --prog-pill: var(--color-semantic-bg-card-sky);
+  --prog-border: var(--color-semantic-decorative-sky);
+  --prog-accent: var(--color-semantic-text-accent-sky);
+}
+
+/* ---------- 1. Split Hero + Merged 4-Fact Strip ---------- */
+.detailHero {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(155deg, var(--prog-tint) 0%, var(--color-semantic-bg-card) 75%);
+  border: 1.5px solid var(--prog-border);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .detailHero {
+    padding: var(--space-5);
+  }
+}
+
+.detailHeroSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .detailHeroSplit {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+    gap: var(--space-8);
+  }
+}
+
+.detailHeroText {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.detailAgePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--prog-pill);
+  border: 1px solid var(--prog-border);
+  color: var(--prog-accent);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.detailHeroTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, var(--text-5xl-size));
+  font-weight: var(--weight-extrabold);
+  font-style: normal;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--color-semantic-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.detailHeroLead {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--text-lg-size);
+  line-height: 1.55;
+  color: var(--color-semantic-text-secondary);
+}
+
+.detailHeroMedia {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1.5px solid var(--prog-border);
+  background: var(--prog-tint);
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 3 / 2;
+  animation: listHeroIn var(--duration-slow) var(--ease-standard) both;
+}
+
+.detailHeroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detailGlanceBar {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--prog-border) 60%, transparent);
+}
+
+/* ---------- 2. Sticky In-Page Navigation ---------- */
+.detailNavWrap {
+  position: sticky;
+  top: calc(var(--site-header-h, 72px) + var(--space-2));
+  z-index: 15;
+  padding: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  border: 1.5px solid var(--prog-border);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.detailNavWrap::-webkit-scrollbar {
+  display: none;
+}
+
+.detailNavList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: max-content;
+}
+
+@media (min-width: 700px) {
+  .detailNavList {
+    justify-content: center;
+    min-width: 0;
+  }
+}
+
+.detailNavLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.detailNavLink:hover {
+  color: var(--color-semantic-text-primary);
+  background: var(--prog-tint);
+}
+
+.detailNavLink[aria-current="true"] {
+  background: var(--prog-pill);
+  color: var(--prog-accent);
+  font-weight: var(--weight-bold);
+}
+
+/* ---------- 3. Chapters (Alternating Neutral / Tinted Bands) ---------- */
+.chapterSection {
+  display: grid;
+  gap: var(--space-3);
+  scroll-margin-top: calc(var(--site-header-h, 72px) + 68px);
+  min-width: 0;
+}
+
+.chapterTinted {
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: var(--prog-tint);
+  border: 1px solid var(--prog-border);
+}
+
+@media (min-width: 1024px) {
+  .chapterTinted {
+    padding: var(--space-5);
+  }
+}
+
+.chapterHead {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.chapterKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--prog-accent);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chapterTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: clamp(var(--text-2xl-size), 2.8vw, var(--text-3xl-size));
+  font-weight: var(--weight-extrabold);
+  font-style: normal;
+  color: var(--color-semantic-text-primary);
+  line-height: 1.15;
+}
+
+.standardsEmbedded {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-semantic-border-default);
+}
+
+/* ---------- 4. Classes + Sticky Summary Card ---------- */
+.classesTuitionSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .classesTuitionSplit {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+.classesCol {
+  min-width: 0;
+}
+
+.classCardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.stickySummaryCard {
+  order: -1;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1.5px solid var(--prog-border);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 1024px) {
+  .stickySummaryCard {
+    order: 0;
+    position: sticky;
+    top: 76px;
+  }
+}
+
+.summaryRows {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.summaryTuitionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--prog-tint);
+}
+
+.summaryFeeStack {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.summaryNextStart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, var(--prog-border) 50%, transparent);
+}
+
+.summaryActions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ---------- 5. Asymmetric Mosaic Gallery ---------- */
+.mosaicGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .mosaicGrid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .mosaicLead {
+    grid-row: 1 / 3;
+  }
+}
+
+.mosaicItem {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+}
+
+.mosaicImg {
+  display: block;
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 768px) {
+  .mosaicLead .mosaicImg {
+    height: 100%;
+    min-height: 230px;
+    flex: 1;
+  }
+}
+
+/* Compact 2-layer height for "Chương trình khác" on detail pages */
+.detailOtherCard {
+  min-height: 290px;
+}
+
+/* ---------- 6. Horizontal 3-Step Stepper & 2-Col FAQ ---------- */
+.stepperGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .stepperGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stepperCard {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--prog-border);
+}
+
+.faqGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .faqGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailHeroMedia,
+  .detailNavLink {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   T-109: Interactive Program Roadmap
+   ========================================================================== */
+
+.curriculumBlock {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-semantic-border-default);
+}
+
+.roadmapWrap {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: var(--color-semantic-bg-card);
+  border: 1.5px solid var(--prog-border);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .roadmapWrap {
+    padding: var(--space-5);
+  }
+}
+
+.roadmapHeader {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.roadmapTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.roadmapDraftBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--prog-pill);
+  border: 1px solid var(--prog-border);
+  color: var(--prog-accent);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.roadmapEntryBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--prog-tint);
+  border: 1px solid var(--prog-border);
+}
+
+.roadmapEntryLabel {
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.roadmapEntryChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.roadmapChip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.roadmapChip:hover {
+  border-color: var(--prog-accent);
+  color: var(--color-semantic-text-primary);
+}
+
+.roadmapChip[aria-checked="true"] {
+  background: var(--prog-pill);
+  border-color: var(--prog-accent);
+  color: var(--prog-accent);
+  font-weight: var(--weight-bold);
+}
+
+.roadmapChip:focus-visible,
+.roadmapStepBtn:focus-visible,
+.roadmapMobileTrigger:focus-visible,
+.roadmapNavBtn:focus-visible,
+.roadmapNextCard:focus-visible {
+  outline: 2.5px solid var(--color-semantic-border-focus);
+  outline-offset: 2px;
+}
+
+/* Desktop track + panel (>= 700px) */
+.roadmapDesktop {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .roadmapDesktop {
+    display: grid;
+    gap: var(--space-4);
+  }
+}
+
+.roadmapTrack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--step-count, 3), minmax(0, 1fr));
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.roadmapTrackLine {
+  position: absolute;
+  top: 15px;
+  left: calc(50% / var(--step-count, 3));
+  right: calc(50% / var(--step-count, 3));
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-border-default);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.roadmapTrackFill {
+  height: 100%;
+  width: var(--step-progress, 0%);
+  background: var(--prog-accent);
+  border-radius: var(--radius-pill);
+  transition: width var(--duration-normal) var(--ease-standard);
+}
+
+.roadmapStepBtn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--space-2) var(--space-2);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  color: var(--color-semantic-text-secondary);
+}
+
+.roadmapNodeDot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  border: 2px solid var(--color-semantic-border-default);
+  color: var(--color-semantic-text-secondary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-extrabold);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.roadmapStepBtn[data-passed="true"] .roadmapNodeDot {
+  border-color: var(--prog-accent);
+  color: var(--prog-accent);
+  background: var(--prog-tint);
+}
+
+.roadmapStepBtn[data-selected="true"] .roadmapNodeDot,
+.roadmapMobileItem[data-open="true"] .roadmapNodeDot {
+  background: var(--prog-pill);
+  border-color: var(--prog-accent);
+  color: var(--prog-accent);
+  transform: scale(1.06);
+}
+
+.roadmapStepMarker {
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-base-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+  line-height: 1.2;
+}
+
+.roadmapStepBtn[data-selected="true"] .roadmapStepMarker {
+  color: var(--prog-accent);
+}
+
+.roadmapStepName {
+  font-size: var(--text-xs-size);
+  line-height: 1.35;
+  color: var(--color-semantic-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.roadmapRecBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--prog-pill);
+  border: 1px solid var(--prog-border);
+  color: var(--prog-accent);
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+
+@keyframes roadmapPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.roadmapPanel {
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--prog-tint);
+  border: 1px solid var(--prog-border);
+  animation: roadmapPanelIn 200ms var(--ease-standard) both;
+}
+
+.roadmapPanelBody {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.roadmapPanelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.roadmapMarkerPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--prog-pill);
+  border: 1px solid var(--prog-border);
+  color: var(--prog-accent);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+}
+
+.roadmapStepTitle {
+  margin: 0;
+  font-family: var(--nf-display), var(--font-display);
+  font-size: var(--text-lg-size);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-semantic-text-primary);
+}
+
+.roadmapMetaGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+@media (min-width: 700px) {
+  .roadmapMetaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .roadmapMetaGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.roadmapMetaItem {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+}
+
+.roadmapMetaItem dt {
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  color: var(--prog-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.roadmapMetaItem dd {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  line-height: 1.45;
+  color: var(--color-semantic-text-primary);
+}
+
+.roadmapCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .roadmapCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.roadmapCol {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+}
+
+.roadmapColTitle {
+  margin: 0;
+  font-size: var(--text-sm-size);
+  font-weight: var(--weight-bold);
+  color: var(--color-semantic-text-primary);
+}
+
+.roadmapFocusList {
+  margin: 0;
+  padding-left: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.roadmapFocusItem {
+  font-size: var(--text-sm-size);
+  line-height: 1.5;
+  color: var(--color-semantic-text-secondary);
+}
+
+.roadmapPanelFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.roadmapNavBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.roadmapNavBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-semantic-bg-card);
+  border: 1px solid var(--color-semantic-border-default);
+  color: var(--color-semantic-text-primary);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.roadmapNavBtn:hover:not(:disabled) {
+  border-color: var(--prog-accent);
+  color: var(--prog-accent);
+}
+
+.roadmapNavBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.roadmapNextCard {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 38px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--prog-pill);
+  border: 1px solid var(--prog-border);
+  color: var(--prog-accent);
+  font-size: var(--text-xs-size);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+}
+
+.roadmapNextCard:hover {
+  border-color: var(--prog-accent);
+}
+
+.roadmapSources {
+  margin: 0;
+  font-size: var(--text-xs-size);
+  line-height: 1.5;
+  color: var(--color-semantic-text-secondary);
+}
+
+.roadmapSourceLink {
+  color: var(--prog-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Mobile Accordion (< 700px) */
+.roadmapMobile {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 700px) {
+  .roadmapMobile {
+    display: none;
+  }
+}
+
+.roadmapMobileItem {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-semantic-border-default);
+  background: var(--prog-tint);
+  overflow: hidden;
+}
+
+.roadmapMobileItem[data-open="true"] {
+  border-color: var(--prog-border);
+}
+
+.roadmapMobileTrigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 0;
+  background: var(--color-semantic-bg-card);
+  text-align: left;
+  cursor: pointer;
+}
+
+.roadmapMobileHeadText {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  justify-items: start;
+}
+
+.roadmapChevron {
+  flex-shrink: 0;
+  color: var(--color-semantic-text-secondary);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.roadmapMobileItem[data-open="true"] .roadmapChevron {
+  transform: rotate(180deg);
+  color: var(--prog-accent);
+}
+
+.roadmapMobileBody {
+  padding: var(--space-3);
+  border-top: 1px solid var(--prog-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmapTrackFill,
+  .roadmapNodeDot,
+  .roadmapChip,
+  .roadmapChevron,
+  .roadmapPanel {
+    animation: none;
+    transition: none;
+  }
+}
