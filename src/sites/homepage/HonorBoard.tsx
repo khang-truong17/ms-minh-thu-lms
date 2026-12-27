@@ -3,6 +3,8 @@
 import {
   Award,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   Crown,
   Ear,
@@ -16,17 +18,26 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { BADGE_TIER_ASSETS, SampleDataBadge, StreakFlame } from "@/shared/components/brand";
 import { useT } from "@/shared/i18n/I18nProvider";
 import { T } from "@/shared/i18n/T";
 import { prefersReducedMotion } from "@/shared/motion";
 import {
+  defaultHonorCategoryId,
   formatUpdatedTime,
   initials,
   isHonorEmpty,
   layoutSlots,
   leaders,
+  nextHonorTabIndex,
   topScorers,
   type HonorCategoryIcon,
   type HonorProgram,
@@ -160,6 +171,84 @@ export function HonorBoard({
   const empty = isHonorEmpty(snapshot);
   const slots = layoutSlots(snapshot.categories, snapshot.students);
 
+  // Mobile (<900px) WAI-ARIA Tabs state
+  const [selectedId, setSelectedId] = useState<string | null>(() =>
+    defaultHonorCategoryId(snapshot.categories),
+  );
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [indicator, setIndicator] = useState<{ x: number; w: number; ready: boolean }>({
+    x: 0,
+    w: 0,
+    ready: false,
+  });
+
+  const foundIndex = snapshot.categories.findIndex((c) => c.id === selectedId);
+  const activeIndex = foundIndex >= 0 ? foundIndex : 0;
+  const activeCat = snapshot.categories[activeIndex] ?? null;
+  const activeTone = TONES[activeIndex % TONES.length];
+
+  useEffect(() => {
+    const list = tabListRef.current;
+    const activeBtn = tabRefs.current[activeIndex];
+    if (!list || !activeBtn) return;
+    const update = () => {
+      setIndicator({
+        x: activeBtn.offsetLeft,
+        w: activeBtn.offsetWidth,
+        ready: true,
+      });
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(update);
+    ro.observe(list);
+    ro.observe(activeBtn);
+    return () => ro.disconnect();
+  }, [activeIndex, snapshot.categories.length]);
+
+  const selectTab = (idx: number, shouldFocus = false) => {
+    const target = snapshot.categories[idx];
+    if (!target) return;
+    setSelectedId(target.id);
+    const btn = tabRefs.current[idx];
+    if (btn) {
+      btn.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+      if (shouldFocus) btn.focus();
+    }
+  };
+
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const nextIdx = nextHonorTabIndex(idx, e.key, snapshot.categories.length);
+    if (nextIdx === null) return;
+    e.preventDefault();
+    selectTab(nextIdx, true);
+  };
+
+  const handlePanelPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    swipeStartRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePanelPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || snapshot.categories.length <= 1) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    const nextIdx =
+      dx < 0
+        ? (activeIndex + 1) % snapshot.categories.length
+        : (activeIndex - 1 + snapshot.categories.length) % snapshot.categories.length;
+    selectTab(nextIdx, false);
+  };
+
   const toggleExpand = (catId: string) => {
     setExpanded((prev) => ({ ...prev, [catId]: !prev[catId] }));
   };
@@ -228,7 +317,298 @@ export function HonorBoard({
           </p>
         </div>
       ) : (
-        <div ref={gridRef} className={styles.grid}>
+        <>
+          {activeCat && (
+            <div className={styles.mobileFrame} data-tone={activeTone}>
+              <div
+                ref={tabListRef}
+                role="tablist"
+                aria-label={t("Các hạng mục bảng vàng")}
+                className={styles.tabList}
+              >
+                {snapshot.categories.map((cat, idx) => {
+                  const Icon = CATEGORY_ICONS[cat.icon] ?? Award;
+                  const isActive = idx === activeIndex;
+                  const tone = TONES[idx % TONES.length];
+                  return (
+                    <button
+                      key={cat.id}
+                      ref={(el) => {
+                        tabRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`honor-tab-${cat.id}`}
+                      aria-selected={isActive}
+                      aria-controls={`honor-panel-${cat.id}`}
+                      tabIndex={isActive ? 0 : -1}
+                      data-tone={tone}
+                      className={styles.tabBtn}
+                      onClick={() => selectTab(idx, false)}
+                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    >
+                      <Icon size={15} strokeWidth={2.2} aria-hidden="true" />
+                      <span>
+                        <T>{cat.title}</T>
+                      </span>
+                    </button>
+                  );
+                })}
+                <span
+                  aria-hidden="true"
+                  className={styles.tabIndicator}
+                  data-ready={indicator.ready ? "true" : "false"}
+                  style={{
+                    transform: `translateX(${indicator.x}px)`,
+                    width: `${indicator.w}px`,
+                  }}
+                />
+              </div>
+
+              {(() => {
+                const ActiveIcon = CATEGORY_ICONS[activeCat.icon] ?? Award;
+                const { rows, moreCount } = topScorers(activeCat, snapshot.students, 5);
+                const { lead, rest } = leaders(rows, 3);
+                const leadChipText = lead.length > 1 ? "Đồng dẫn đầu" : "Dẫn đầu";
+                const isTied = lead.length > 1;
+                const prevIdx =
+                  (activeIndex - 1 + snapshot.categories.length) % snapshot.categories.length;
+                const nextIdx = (activeIndex + 1) % snapshot.categories.length;
+
+                return (
+                  <div
+                    role="tabpanel"
+                    id={`honor-panel-${activeCat.id}`}
+                    aria-labelledby={`honor-tab-${activeCat.id}`}
+                    tabIndex={0}
+                    className={styles.mobilePanel}
+                    data-tone={activeTone}
+                    onPointerDown={handlePanelPointerDown}
+                    onPointerUp={handlePanelPointerUp}
+                  >
+                    <div key={activeCat.id} className={styles.mobilePanelAnim}>
+                      <div className={styles.mobilePanelHead}>
+                        <div className={styles.cardTitleGroup}>
+                          <span className={styles.catIcon} aria-hidden="true">
+                            <ActiveIcon size={16} strokeWidth={2.2} />
+                          </span>
+                          <h3 id={`honor-mobile-cat-${activeCat.id}`} className={styles.catTitle}>
+                            <T>{activeCat.title}</T>
+                          </h3>
+                          <span className={styles.unitPill}>
+                            <T>{activeCat.unit}</T>
+                          </span>
+                        </div>
+                        {snapshot.categories.length > 1 && (
+                          <div className={styles.panelNav}>
+                            <button
+                              type="button"
+                              className={styles.panelNavBtn}
+                              aria-label={t("Hạng mục trước")}
+                              onClick={() => selectTab(prevIdx, false)}
+                            >
+                              <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.panelNavBtn}
+                              aria-label={t("Hạng mục tiếp theo")}
+                              onClick={() => selectTab(nextIdx, false)}
+                            >
+                              <ChevronRight size={16} strokeWidth={2.2} aria-hidden="true" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      {rows.length === 0 ? (
+                        <div className={styles.mobileEmpty}>
+                          <span className={styles.mobileEmptyIcon} aria-hidden="true">
+                            <ActiveIcon size={24} strokeWidth={1.8} />
+                          </span>
+                          <p className={styles.miniHint}>
+                            <T>Chưa có bạn nào, cố lên nhé</T>
+                          </p>
+                        </div>
+                      ) : (
+                        <>
+                          <ol className={styles.mobileHonorList}>
+                            <li
+                              className={[
+                                styles.spotlight,
+                                styles.mobileSpotlight,
+                                isTied ? styles.mobileSpotlightMulti : "",
+                              ]
+                                .filter(Boolean)
+                                .join(" ")}
+                              data-count={lead.length}
+                            >
+                              {lead.map((row) => {
+                                const isRising = risingKeys.has(`${activeCat.id}:${row.student.id}`);
+                                const mAvatar = isTied ? 52 : 64;
+                                return (
+                                  <div
+                                    key={row.student.id}
+                                    className={[
+                                      styles.mobileLeaderCard,
+                                      isRising ? styles.rowRising : "",
+                                    ]
+                                      .filter(Boolean)
+                                      .join(" ")}
+                                  >
+                                    <div
+                                      className={styles.leaderAvatarSlot}
+                                      style={{ width: mAvatar, height: mAvatar }}
+                                    >
+                                      <div
+                                        className={styles.leaderAvatarWrap}
+                                        style={{ width: mAvatar, height: mAvatar }}
+                                      >
+                                        {row.student.avatarUrl ? (
+                                          <Image
+                                            src={row.student.avatarUrl}
+                                            alt=""
+                                            width={mAvatar}
+                                            height={mAvatar}
+                                            className={styles.avatarImg}
+                                          />
+                                        ) : (
+                                          <span className={styles.leaderInitials} aria-hidden="true">
+                                            {initials(row.student.name)}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <span className={styles.crownBadge} aria-hidden="true">
+                                        <Crown size={12} strokeWidth={2.4} />
+                                      </span>
+                                    </div>
+
+                                    <div className={styles.mobileLeaderInfo}>
+                                      <span className={styles.leadChip}>
+                                        <T>{leadChipText}</T>
+                                      </span>
+                                      <span className={styles.mobileLeaderName}>
+                                        <T>{row.student.name}</T>
+                                      </span>
+                                      <div className={styles.mobileLeaderMeta}>
+                                        <span
+                                          className={styles.programPill}
+                                          data-program={row.student.program}
+                                        >
+                                          <T>{PROGRAM_LABEL[row.student.program]}</T>
+                                        </span>
+                                        <span className={styles.mobileLeaderScore}>
+                                          {activeCat.icon === "badge" && (
+                                            <Image
+                                              src={BADGE_TIER_ASSETS["collector"].gold}
+                                              alt=""
+                                              width={18}
+                                              height={18}
+                                              unoptimized
+                                              className={styles.inlineBadge}
+                                            />
+                                          )}
+                                          {activeCat.icon === "streak" && (
+                                            <StreakFlame size={16} className={styles.inlineFlame} />
+                                          )}
+                                          <strong>{row.score}</strong>{" "}
+                                          <span className={styles.leaderUnit}>
+                                            <T>{activeCat.unit}</T>
+                                          </span>
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </li>
+
+                            {rest.length > 0 && (
+                              <li className={styles.restGroup}>
+                                <ul className={styles.mobileRestList}>
+                                  {rest.map((row) => {
+                                    const isRising = risingKeys.has(
+                                      `${activeCat.id}:${row.student.id}`,
+                                    );
+                                    return (
+                                      <li
+                                        key={row.student.id}
+                                        className={[
+                                          styles.mobileStudentRow,
+                                          isRising ? styles.rowRising : "",
+                                        ]
+                                          .filter(Boolean)
+                                          .join(" ")}
+                                      >
+                                        <div className={styles.mobileAvatarWrap}>
+                                          {row.student.avatarUrl ? (
+                                            <Image
+                                              src={row.student.avatarUrl}
+                                              alt=""
+                                              width={38}
+                                              height={38}
+                                              className={styles.avatarImg}
+                                            />
+                                          ) : (
+                                            <span className={styles.avatarInitials} aria-hidden="true">
+                                              {initials(row.student.name)}
+                                            </span>
+                                          )}
+                                        </div>
+
+                                        <div className={styles.mobileStudentInfo}>
+                                          <span className={styles.studentName}>
+                                            <T>{row.student.name}</T>
+                                          </span>
+                                          <span
+                                            className={styles.programPill}
+                                            data-program={row.student.program}
+                                          >
+                                            <T>{PROGRAM_LABEL[row.student.program]}</T>
+                                          </span>
+                                        </div>
+
+                                        <span className={styles.scoreWrap}>
+                                          {activeCat.icon === "badge" && (
+                                            <Image
+                                              src={BADGE_TIER_ASSETS["collector"].gold}
+                                              alt=""
+                                              width={15}
+                                              height={15}
+                                              unoptimized
+                                              className={styles.inlineBadge}
+                                            />
+                                          )}
+                                          {activeCat.icon === "streak" && (
+                                            <StreakFlame size={14} className={styles.inlineFlame} />
+                                          )}
+                                          <span className={styles.scoreText}>
+                                            <strong>{row.score}</strong> <T>{activeCat.unit}</T>
+                                          </span>
+                                        </span>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              </li>
+                            )}
+                          </ol>
+
+                          {moreCount > 0 && (
+                            <p className={styles.mobileMoreText}>
+                              {t("+{n} bạn khác", { n: moreCount })}
+                            </p>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
+          <div ref={gridRef} className={styles.grid}>
           {slots.map(({ category: cat, slot, span, tabletSpan }, idx) => {
             const tone = TONES[idx % TONES.length];
             const Icon = CATEGORY_ICONS[cat.icon] ?? Award;
@@ -484,7 +864,8 @@ export function HonorBoard({
               </section>
             );
           })}
-        </div>
+          </div>
+        </>
       )}
     </div>
   );

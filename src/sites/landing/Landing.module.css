@@ -222,29 +222,126 @@
   }
 }
 
-/* phones: brand + shortcuts on row 1, language/theme switches centred on row 2 */
-@media (max-width: 640px) {
-  .quickBar {
-    flex-wrap: wrap;
-    row-gap: var(--space-1);
-    min-height: 0;
+.mobileMenuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-semantic-border-default);
+  background: var(--color-semantic-bg-card);
+  color: var(--color-semantic-text-primary);
+  cursor: pointer;
+}
+
+.mobileMenuBtn:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-semantic-text-primary);
+  opacity: 0.45;
+  z-index: var(--z-modal);
+}
+
+.drawerPanel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 88vw);
+  background: var(--color-semantic-bg-card);
+  border-left: 1px solid var(--color-semantic-decorative-blush);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-5);
+  z-index: calc(var(--z-modal) + 1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawerBackdrop {
+    animation: landingFadeIn 200ms ease-out both;
   }
 
-  .quickDisplay {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: center;
-    margin-inline-start: 0;
+  .drawerPanel {
+    animation: landingDrawerIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+}
 
-  /* the bar is two rows tall here */
-  .hero {
-    padding-top: 128px;
-  }
+@keyframes landingFadeIn {
+  from { opacity: 0; }
+  to { opacity: 0.45; }
+}
 
-  .page section[id] {
-    scroll-margin-top: 136px;
+@keyframes landingDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.drawerBrand {
+  font-family: var(--nf-display), var(--font-display);
+  font-weight: var(--weight-extrabold);
+  font-size: var(--text-lg-size);
+  color: var(--color-semantic-text-brand-strong);
+}
+
+.drawerHeader .mobileMenuBtn {
+  display: inline-flex;
+}
+
+.drawerNav {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-semantic-text-primary);
+  text-decoration: none;
+}
+
+.drawerLink:hover {
+  background: var(--color-semantic-bg-subtle-sky);
+  color: var(--color-semantic-text-accent-sky);
+}
+
+.drawerLink:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.drawerActions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-semantic-decorative-blush);
 }
 
 .quickActions {
@@ -253,6 +350,49 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+/* phones: single row <= 64px — logo left, login + menu button right */
+@media (max-width: 640px) {
+  .quickBar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-2);
+    height: 60px;
+    min-height: 60px;
+    padding: 0;
+  }
+
+  .quickEnd {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  .quickBar .quickActions,
+  .quickBar .quickDisplay {
+    display: none;
+  }
+
+  .quickBtn {
+    min-height: 40px;
+    padding-inline: var(--space-3);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mobileMenuBtn {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding-top: 76px;
+  }
+
+  .page section[id] {
+    scroll-margin-top: 76px;
+  }
 }
 
 /* ---- carousel ---- */

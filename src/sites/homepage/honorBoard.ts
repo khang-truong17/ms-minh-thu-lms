@@ -295,6 +295,33 @@ export function isHonorEmpty(snapshot: HonorSnapshot): boolean {
   );
 }
 
+/** Returns the default selected category id (first category in order), or null when empty. */
+export function defaultHonorCategoryId(categories: readonly HonorCategory[]): string | null {
+  return categories[0]?.id ?? null;
+}
+
+/** Resolves the next roving-tab index for ArrowLeft / ArrowRight / Home / End. */
+export function nextHonorTabIndex(
+  currentIndex: number,
+  key: string,
+  total: number,
+): number | null {
+  if (total <= 0) return null;
+  const clamped = Math.max(0, Math.min(total - 1, currentIndex));
+  switch (key) {
+    case "ArrowRight":
+      return (clamped + 1) % total;
+    case "ArrowLeft":
+      return (clamped - 1 + total) % total;
+    case "Home":
+      return 0;
+    case "End":
+      return total - 1;
+    default:
+      return null;
+  }
+}
+
 export const SAMPLE_STUDENTS: HonorStudent[] = [
   { id: "st-01", name: "Nguyễn Gia Hân (mẫu)", program: "kids", avatarUrl: "/images/avatars/sample/st-01.webp" },
   { id: "st-02", name: "Trần Bảo An (mẫu)", program: "kids", avatarUrl: "/images/avatars/sample/st-02.webp" },

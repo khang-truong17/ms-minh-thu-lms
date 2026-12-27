@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   SAMPLE_HONOR,
+  defaultHonorCategoryId,
   formatUpdatedTime,
   initials,
   isHonorEmpty,
   layoutSlots,
   leaders,
+  nextHonorTabIndex,
   topScorers,
   type HonorCategory,
   type HonorStudent,
@@ -215,4 +217,20 @@ test("layoutSlots leaves no holes for fewer or more than 9 categories", () => {
   );
   assert.ok(rowSums(many.map((s) => s.span), 12).every((sum) => sum === 12));
   assert.ok(rowSums(many.map((s) => s.tabletSpan), 6).every((sum) => sum === 6));
+});
+
+test("defaultHonorCategoryId returns first category id or null", () => {
+  assert.equal(defaultHonorCategoryId(SAMPLE_HONOR.categories), "weekly-badges");
+  assert.equal(defaultHonorCategoryId([]), null);
+});
+
+test("nextHonorTabIndex wraps ArrowLeft/ArrowRight and handles Home/End", () => {
+  assert.equal(nextHonorTabIndex(0, "ArrowRight", 9), 1);
+  assert.equal(nextHonorTabIndex(8, "ArrowRight", 9), 0);
+  assert.equal(nextHonorTabIndex(0, "ArrowLeft", 9), 8);
+  assert.equal(nextHonorTabIndex(4, "ArrowLeft", 9), 3);
+  assert.equal(nextHonorTabIndex(5, "Home", 9), 0);
+  assert.equal(nextHonorTabIndex(2, "End", 9), 8);
+  assert.equal(nextHonorTabIndex(2, "Enter", 9), null);
+  assert.equal(nextHonorTabIndex(0, "ArrowRight", 0), null);
 });

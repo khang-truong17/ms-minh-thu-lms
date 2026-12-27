@@ -6,11 +6,13 @@ import {
   ChevronLeft,
   ChevronRight,
   GraduationCap,
+  Menu,
   Pause,
   Play,
   Shapes,
   Sparkles,
   Star,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -82,12 +84,35 @@ export function LandingHero({ hasSession = false, today = null }: { hasSession?:
   const [dir, setDir] = useState<1 | -1>(1);
   const [userPaused, setUserPaused] = useState(false);
   const [held, setHeld] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const reduced = useReducedMotion();
   const swipeX = useRef<number | null>(null);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const loginHref = hasSession ? "/learn/student" : "/auth/login";
   const loginLabel = t(hasSession ? "Vào lớp học" : "Đăng nhập");
   const playing = count > 1 && !userPaused && !held && !reduced;
   const current = Math.min(index, count - 1);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeBtnRef.current?.focus();
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  function closeMenu() {
+    setMenuOpen(false);
+    menuBtnRef.current?.focus();
+  }
 
   function go(delta: number) {
     setDir(delta < 0 ? -1 : 1);
@@ -144,10 +169,60 @@ export function LandingHero({ hasSession = false, today = null }: { hasSession?:
                 {loginLabel}
               </ButtonLink>
               <DisplayControls className={styles.quickDisplay} />
+              <button
+                ref={menuBtnRef}
+                type="button"
+                className={styles.mobileMenuBtn}
+                aria-label={t("Mở menu điều hướng")}
+                aria-expanded={menuOpen}
+                aria-controls="landing-mobile-drawer"
+                onClick={() => setMenuOpen(true)}
+              >
+                <Menu size={20} aria-hidden="true" />
+              </button>
             </div>
           </nav>
         </div>
       </div>
+
+      {/* Sibling of .topBar so backdrop-filter does not trap position: fixed */}
+      {menuOpen ? (
+        <>
+          <div
+            className={styles.drawerBackdrop}
+            aria-hidden="true"
+            onClick={closeMenu}
+          />
+          <div
+            id="landing-mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("Menu điều hướng")}
+            className={styles.drawerPanel}
+          >
+            <div className={styles.drawerHeader}>
+              <span className={styles.drawerBrand}>MS. MINH THƯ</span>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className={styles.mobileMenuBtn}
+                aria-label={t("Đóng menu")}
+                onClick={closeMenu}
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+            <nav className={styles.drawerNav} aria-label={t("Điều hướng di động")}>
+              <Link href="/" className={styles.drawerLink} onClick={() => setMenuOpen(false)}>
+                <T>Vào trang chính</T>
+              </Link>
+            </nav>
+            <div className={styles.drawerActions}>
+              <DisplayControls />
+            </div>
+          </div>
+        </>
+      ) : null}
 
       <header className={styles.hero} aria-labelledby="landing-hero-title">
         {/* Per-slide illustrative photo as the hero background (D-64); below 1024px it moves into the slide */}
