@@ -492,13 +492,13 @@
 
 @media (min-width: 768px) {
   .footerGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .footerGrid {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -1146,7 +1146,7 @@
   --tone-bg: var(--color-semantic-bg-card-pastel-pink);
   position: relative;
   display: grid;
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: 40px minmax(0, 1fr);
   gap: var(--space-4);
   padding-bottom: var(--space-6);
 }
@@ -1346,7 +1346,7 @@
 
 .faqTrigger {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-4);
   width: 100%;

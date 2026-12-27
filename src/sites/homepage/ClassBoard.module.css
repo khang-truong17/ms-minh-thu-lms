@@ -58,7 +58,7 @@
 /* ---------- hook: the next class to open, with a real countdown ---------- */
 .hook {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: var(--space-4) var(--space-5);
   padding: var(--space-5) var(--space-6);
@@ -433,7 +433,7 @@
 
 @media (max-width: 899px) {
   .hook {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     padding: var(--space-5);
   }
 

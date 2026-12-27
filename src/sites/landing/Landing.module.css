@@ -1122,7 +1122,7 @@
 
 @media (min-width: 1024px) {
   .teacherGrid {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--space-10);
   }
 }
@@ -1251,7 +1251,7 @@
 
 @media (min-width: 768px) {
   .skillPanel {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
   }
 }
 
@@ -1472,7 +1472,7 @@
 
 @media (min-width: 1024px) {
   .enrollGrid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8);
     align-items: start;
   }
@@ -1530,7 +1530,7 @@
 
 @media (min-width: 1024px) {
   .footerGrid {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-8);
   }
 }

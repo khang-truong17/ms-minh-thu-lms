@@ -202,7 +202,7 @@
 
 .chartRow {
   display: grid;
-  grid-template-columns: 140px 1fr 110px;
+  grid-template-columns: 140px minmax(0, 1fr) 110px;
   align-items: center;
   gap: var(--space-3);
 }
