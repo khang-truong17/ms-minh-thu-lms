@@ -1062,6 +1062,33 @@
   }
 }
 
+/* Tablet (600–899px): stack copy on row 1 and the scene cleanly below on row 2 so characters never collide with copy. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .heroStage {
+    grid-template-rows: auto auto;
+    padding-bottom: 0;
+  }
+
+  .heroCopy {
+    grid-row: 1;
+  }
+
+  .heroArt {
+    grid-row: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(500px, 72vw, 580px);
+    margin-top: calc(-1 * var(--space-4));
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
+  }
+
+  .heroArt img {
+    object-position: center 58%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .heroArt img,
   .heroTitle,

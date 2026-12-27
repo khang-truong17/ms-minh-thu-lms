@@ -10,8 +10,14 @@ export function HeroSceneBackground({
   slides: readonly HeroSlide[];
   currentIndex: number;
 }) {
+  const firstDesktopSrc = slides[0] ? heroPhotoSrc(slides[0]) : null;
+
   return (
     <div aria-hidden="true" className={styles.heroScenes}>
+      {/* Preload slide 0 only on ≥1024px; below 1024px .heroScenes is display:none and StagePhoto serves the mobile asset. */}
+      {firstDesktopSrc ? (
+        <link rel="preload" as="image" href={firstDesktopSrc} media="(min-width: 1024px)" />
+      ) : null}
       {slides.map((slide, i) => (
         <div
           key={slide.id}
@@ -24,7 +30,6 @@ export function HeroSceneBackground({
             fill
             sizes="100vw"
             unoptimized
-            preload={i === 0}
             className={styles.heroPhoto}
           />
         </div>

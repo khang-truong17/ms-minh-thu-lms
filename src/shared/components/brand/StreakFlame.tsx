@@ -1,3 +1,4 @@
+import { useId } from "react";
 import styles from "./StreakFlame.module.css";
 
 /**
@@ -19,6 +20,8 @@ export function StreakFlame({
   asleep?: boolean;
   className?: string;
 }) {
+  const uid = useId().replace(/:/g, "");
+
   return (
     <svg
       // remounting restarts the one-shot CSS animation
@@ -33,7 +36,7 @@ export function StreakFlame({
       data-asleep={asleep || undefined}
     >
       <g className={styles.body}>
-        <g id="flame-outer" className={styles.outer}>
+        <g id={`flame-outer-${uid}`} className={styles.outer}>
           <path
             d="M60 140C26 140 17 118 25 92C29 77 40 71 40 54C49 60 51 66 50 75C68 58 80 40 75 22C96 41 95 66 88 81C100 79 100 69 100 66C116 98 100 140 60 140Z"
             fill="var(--color-primitive-flame)"
@@ -42,17 +45,17 @@ export function StreakFlame({
             strokeLinejoin="round"
           />
         </g>
-        <g id="flame-mid" className={styles.mid}>
+        <g id={`flame-mid-${uid}`} className={styles.mid}>
           <path
             d="M60 138C36 136 31 121 38 105C43 93 58 83 70 56C78 81 66 90 77 103C82 111 85 115 85 120C83 132 73 139 60 138Z"
             fill="var(--color-primitive-flame-hot)"
           />
         </g>
-        <g id="flame-core" className={styles.core}>
+        <g id={`flame-core-${uid}`} className={styles.core}>
           <path d="M60 137C45 136 44 125 50 117C55 111 61 104 61 96C77 111 80 130 68 136Z" fill="var(--color-primitive-gold-light)" />
         </g>
       </g>
-      <g id="embers" className={styles.embers}>
+      <g id={`embers-${uid}`} className={styles.embers}>
         {[
           [47, 29, 4],
           [65, 7, 4],
