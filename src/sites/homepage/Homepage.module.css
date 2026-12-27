@@ -1021,35 +1021,48 @@
   to { transform: none; }
 }
 
-/* Small screens: the scene becomes a band on top, copy and facts flow below on the page colour. */
+/* Small screens: same sky gradient and scene spirit as desktop — copy on top, illustration below with a vertical top fade. */
 @media (max-width: 899px) {
   .heroStage {
     min-height: 0;
-    grid-template-rows: auto auto auto;
-    background: var(--color-semantic-bg-card-pastel-pink);
-  }
-
-  .heroArt {
-    position: relative;
-    inset: auto;
-    width: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-    z-index: 0;
-    display: block;
-    aspect-ratio: 4 / 3;
-  }
-
-  .heroArt img {
-    object-position: 70% 60%;
+    grid-template-rows: auto auto;
+    padding-bottom: 0;
   }
 
   .heroStage::before {
-    content: none;
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--color-semantic-bg-page) 45%, transparent) 0%,
+        transparent 42%),
+      linear-gradient(0deg,
+        color-mix(in srgb, var(--color-semantic-bg-page) 55%, transparent) 0%,
+        transparent 18%);
   }
 
   .heroCopy {
-    padding: var(--space-6) var(--space-5) var(--space-4);
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    padding: var(--space-8) var(--space-5) var(--space-4);
+  }
+
+  .heroArt {
+    grid-row: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    z-index: -2;
+    display: block;
+    aspect-ratio: 4 / 3;
+    margin-top: calc(-1 * var(--space-4));
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+  }
+
+  .heroArt img {
+    object-position: 60% bottom;
+    transform-origin: center bottom;
   }
 }
 
