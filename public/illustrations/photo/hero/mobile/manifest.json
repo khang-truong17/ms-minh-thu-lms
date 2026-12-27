@@ -1,0 +1,50 @@
+[
+  {
+    "id": "B1",
+    "file": "public/illustrations/photo/hero/mobile/brand.webp",
+    "source": "public/illustrations/photo/hero/brand.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 74424
+  },
+  {
+    "id": "B2",
+    "file": "public/illustrations/photo/hero/mobile/play.webp",
+    "source": "public/illustrations/photo/hero/play.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 83328
+  },
+  {
+    "id": "B3",
+    "file": "public/illustrations/photo/hero/mobile/consult.webp",
+    "source": "public/illustrations/photo/hero/consult.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 84796
+  },
+  {
+    "id": "B4",
+    "file": "public/illustrations/photo/hero/mobile/teachers-day-2026.webp",
+    "source": "public/illustrations/photo/hero/teachers-day-2026.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 57230
+  },
+  {
+    "id": "B5",
+    "file": "public/illustrations/photo/hero/mobile/tet-2027.webp",
+    "source": "public/illustrations/photo/hero/tet-2027.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 65018
+  },
+  {
+    "id": "B6",
+    "file": "public/illustrations/photo/hero/mobile/children-day-2027.webp",
+    "source": "public/illustrations/photo/hero/children-day-2027.webp",
+    "width": 1200,
+    "height": 900,
+    "bytes": 133586
+  }
+]

@@ -808,6 +808,11 @@
   .stage {
     order: -1;
   }
+
+  /* the phone reframe (T-111) is 4:3 with the children centred */
+  .stage[data-mobile-photo] {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .stageSun {

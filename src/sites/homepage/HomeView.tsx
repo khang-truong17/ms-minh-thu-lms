@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, MessageCircleHeart } from "lucide-react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { SampleDataBadge } from "@/shared/components/brand/SampleDataBadge";
@@ -37,6 +37,18 @@ const JOURNEY_STAGE: Record<string, { verb: string; title: string }> = {
 /** characters: a quote longer than this would overflow the hero card */
 const HERO_QUOTE_MAX = 180;
 
+/** HS-01 scene art: phones (<900px) get the 9:16 storybook frame with open sky on top (T-111), so only one size downloads. */
+function HeroScene({ name, alt, className }: { name: "hero-day" | "hero-evening"; alt: string; className: string }) {
+  const base = "/illustrations/storybook/home/";
+  const { props } = getImageProps({ src: `${base}${name}.webp`, alt, fill: true, sizes: "(max-width: 899px) 100vw, 1760px", fetchPriority: "high", loading: "eager", unoptimized: true });
+  return (
+    <picture>
+      <source media="(max-width: 899px)" srcSet={`${base}${name}-mobile.webp`} />
+      <img {...props} alt={alt} className={className} />
+    </picture>
+  );
+}
+
 export function HomeView() {
   const t = useT();
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQS[0]?.id ?? null);
@@ -54,8 +66,8 @@ export function HomeView() {
         {/* HS-01: scene hero — storybook hill fills the frame, copy sits on the calm sky (day/evening follow the theme) */}
         <section className={styles.heroStage} aria-labelledby="hs01-title">
           <span className={styles.heroArt}>
-            <Image src="/illustrations/storybook/home/hero-day.webp" alt={t(HERO_ALT)} fill sizes="(max-width: 899px) 100vw, 1760px" fetchPriority="high" unoptimized className={styles.sceneDay} />
-            <Image src="/illustrations/storybook/home/hero-evening.webp" alt={t(HERO_ALT)} fill sizes="(max-width: 899px) 100vw, 1760px" fetchPriority="high" unoptimized className={styles.sceneEvening} />
+            <HeroScene name="hero-day" alt={t(HERO_ALT)} className={styles.sceneDay} />
+            <HeroScene name="hero-evening" alt={t(HERO_ALT)} className={styles.sceneEvening} />
           </span>
           <div className={styles.heroCopy}>
             <div className={styles.heroBadges}>

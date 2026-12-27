@@ -1021,12 +1021,14 @@
   to { transform: none; }
 }
 
-/* Small screens: same sky gradient and scene spirit as desktop — copy on top, illustration below with a vertical top fade. */
+/* Small screens: one full-bleed scene like desktop. The 9:16 phone art (T-111) is pinned to the bottom; its open sky
+   (top 45%) sits behind the copy and the characters (bottom half) sit below it, so they never cover the buttons. */
 @media (max-width: 899px) {
   .heroStage {
+    --hero-art-h: calc(100vw * 16 / 9);
     min-height: 0;
-    grid-template-rows: auto auto;
-    padding-bottom: 0;
+    grid-template-rows: auto;
+    padding-bottom: calc(var(--hero-art-h) * 0.52);
   }
 
   .heroStage::before {
@@ -1040,7 +1042,6 @@
   }
 
   .heroCopy {
-    grid-row: 1;
     position: relative;
     z-index: 1;
     max-width: 100%;
@@ -1048,20 +1049,15 @@
   }
 
   .heroArt {
-    grid-row: 2;
-    position: relative;
-    inset: auto;
+    inset: auto 0 0;
     width: 100%;
-    z-index: -2;
-    display: block;
-    aspect-ratio: 4 / 3;
-    margin-top: calc(-1 * var(--space-4));
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+    height: var(--hero-art-h);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
   }
 
   .heroArt img {
-    object-position: 60% bottom;
+    object-position: center bottom;
     transform-origin: center bottom;
   }
 }

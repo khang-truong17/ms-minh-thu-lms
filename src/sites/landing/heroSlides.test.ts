@@ -30,6 +30,7 @@ test("every slide is well formed and its hero photo exists in public/", () => {
     assert.ok(s.photo.src.startsWith("/illustrations/photo/hero/"), s.id);
     assert.ok(s.photo.alt.trim().length > 0, s.id);
     assert.ok(existsSync(join("public", s.photo.src)), `missing photo for ${s.id}: ${s.photo.src}`);
+    if (s.photo.mobileSrc) assert.ok(existsSync(join("public", s.photo.mobileSrc)), `missing mobile photo for ${s.id}: ${s.photo.mobileSrc}`);
   }
 });
 

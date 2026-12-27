@@ -14,7 +14,7 @@ import {
   Star,
   X,
 } from "lucide-react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { useReducedMotion } from "@/shared/motion";
@@ -73,6 +73,20 @@ function SlideTitle({ slide }: { slide: HeroSlide }) {
       </span>
       {after}
     </h2>
+  );
+}
+
+/** In-slide photo frame. Phones get the centred 4:3 reframe; ≥1024px (frame visually hidden, keeps the alt) reuses the background photo URL so nothing extra downloads. */
+function StagePhoto({ slide, alt, preload }: { slide: HeroSlide; alt: string; preload: boolean }) {
+  const common = { alt, fill: true, sizes: "(max-width: 1023px) 100vw, 52vw", unoptimized: true, preload } as const;
+  if (!slide.photo.mobileSrc) return <Image {...common} alt={alt} src={heroPhotoSrc(slide)} className={styles.stageImg} />;
+  const { props: { srcSet: desktop } } = getImageProps({ ...common, src: heroPhotoSrc(slide) });
+  const { props: mobile } = getImageProps({ ...common, src: heroPhotoSrc(slide, slide.photo.mobileSrc) });
+  return (
+    <picture>
+      <source media="(min-width: 1024px)" srcSet={desktop ?? heroPhotoSrc(slide)} />
+      <img {...mobile} alt={alt} className={styles.stageImg} />
+    </picture>
   );
 }
 
@@ -295,16 +309,8 @@ export function LandingHero({ hasSession = false, today = null }: { hasSession?:
                       )}
                     </div>
 
-                    <div className={styles.stage}>
-                      <Image
-                        src={heroPhotoSrc(slide)}
-                        alt={t(slide.photo.alt)}
-                        fill
-                        sizes="(max-width: 1023px) 100vw, 52vw"
-                        unoptimized
-                        preload={i === 0}
-                        className={styles.stageImg}
-                      />
+                    <div className={styles.stage} data-mobile-photo={slide.photo.mobileSrc ? "true" : undefined}>
+                      <StagePhoto slide={slide} alt={t(slide.photo.alt)} preload={i === 0} />
                       <span className={styles.photoLabel}>
                         <T>Ảnh minh họa</T>
                       </span>

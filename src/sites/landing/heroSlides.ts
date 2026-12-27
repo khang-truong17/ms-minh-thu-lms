@@ -24,7 +24,8 @@ export type HeroSlide = {
   lead: string;
   primary: HeroCta;
   secondary?: HeroCta;
-  photo: { src: string; alt: string };
+  /** mobileSrc: 4:3 reframe with the subject centred, shown in the phone frame (<1024px) */
+  photo: { src: string; mobileSrc?: string; alt: string };
 };
 
 export const HERO_SLIDES: readonly HeroSlide[] = [
@@ -38,6 +39,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     primary: { label: "Khám phá ngay", scrollTo: "ls-03" },
     photo: {
       src: "/illustrations/photo/hero/brand.webp",
+      mobileSrc: "/illustrations/photo/hero/mobile/brand.webp",
       alt: "Các bạn nhỏ quây quanh bàn gỗ, cùng xem bảng hình vẽ trong một lớp học nhỏ.",
     },
   },
@@ -51,6 +53,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     primary: { label: "Chơi thử ngay", scrollTo: "ls-08" },
     photo: {
       src: "/illustrations/photo/hero/play.webp",
+      mobileSrc: "/illustrations/photo/hero/mobile/play.webp",
       alt: "Tay các bạn nhỏ ghép thẻ hình con vật và trái cây trong trò chơi tiếng Anh.",
     },
   },
@@ -65,6 +68,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     secondary: { label: "Xem các lớp", href: "/classes" },
     photo: {
       src: "/illustrations/photo/hero/consult.webp",
+      mobileSrc: "/illustrations/photo/hero/mobile/consult.webp",
       alt: "Phụ huynh và bé ngồi trò chuyện với giáo viên bên bàn, trên bàn có sổ và tách trà.",
     },
   },
@@ -81,6 +85,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     primary: { label: "Học lời chúc", scrollTo: "ls-08" },
     photo: {
       src: "/illustrations/photo/hero/teachers-day-2026.webp",
+      mobileSrc: "/illustrations/photo/hero/mobile/teachers-day-2026.webp",
       alt: "Bàn tay em nhỏ trao bó hoa và thiệp vẽ trái tim cho giáo viên.",
     },
   },
@@ -115,6 +120,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     primary: { label: "Học lời chúc Tết", scrollTo: "ls-08" },
     photo: {
       src: "/illustrations/photo/hero/tet-2027.webp",
+      mobileSrc: "/illustrations/photo/hero/mobile/tet-2027.webp",
       alt: "Một bé mặc áo dài tô màu thiệp hoa mai bên cành đào ngày Tết.",
     },
   },
@@ -131,6 +137,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     primary: { label: "Chơi thử ngay", scrollTo: "ls-08" },
     photo: {
       src: "/illustrations/photo/hero/children-day-2027.webp",
+      mobileSrc: "/illustrations/photo/hero/mobile/children-day-2027.webp",
       alt: "Các bạn nhỏ cầm chong chóng giấy chạy dưới dây cờ và bóng bay ngày Thiếu nhi.",
     },
   },
@@ -173,4 +180,4 @@ export function stepIndex(current: number, delta: number, count: number): number
 
 /** Codex replaces hero photos under the same file names; bump this so browsers drop the cached copy. */
 const HERO_PHOTO_VERSION = 4;
-export const heroPhotoSrc = (slide: HeroSlide) => `${slide.photo.src}?v=${HERO_PHOTO_VERSION}`;
+export const heroPhotoSrc = (slide: HeroSlide, src = slide.photo.src) => `${src}?v=${HERO_PHOTO_VERSION}`;
